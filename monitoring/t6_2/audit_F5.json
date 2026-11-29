@@ -1,0 +1,730 @@
+{
+ "task": "T6.2-audit-F5",
+ "ci_level_percent": 95,
+ "scale": "toy",
+ "spectrum_model": "unreconciled",
+ "question": "Does the sensitivity step move true sensitivity, measured sensitivity s_meas, or both?",
+ "answer": {
+  "moved": "true sensitivity only, in both T6.1 and T6.2; s_meas was never stepped",
+  "rerun_needed": false,
+  "reason": "The stored T6.1 and T6.2 sensitivity-fault rows already are the true-only step with s_meas unchanged; a rerun is the same computation.",
+  "code_refs": {
+   "t61_true_step": "monitoring/t6_1/sim.py:101 (s_true = where(t >= onset, 1+off, 1)), used to generate counts at sim.py:44-47 and :54",
+   "t61_s_meas": "monitoring/t6_1/sim.py:97 (sm drawn once per interval, 2 percent check-source error), passed unchanged at :102; redrawn only after a pre-onset alarm reset (:109)",
+   "t61_statistic": "monitoring/t6_1/sim.py:54 x = counts(idx, s_true)/(s_meas*live)",
+   "t62_true_step": "monitoring/t6_2/sim.py:96 (s = where(on, 1+off, 1)) scales t7 and t4 at sim.py:57",
+   "t62_s_meas": "not present: Model.ratio (sim.py:55-62) and Model.z (:64-66) take no s_meas; ratio is n134/n137 (sim.py:62)",
+   "t62_design": "monitoring/t6_2/DESIGN.md statistic section: s_meas is not used by the statistic"
+  }
+ },
+ "instrumentation_t61": {
+  "true_sensitivity_stepped_at_onset": true,
+  "n_streams": 4000,
+  "interval": 42,
+  "offset": 0.1,
+  "s_meas_changes_after_onset": 0,
+  "s_meas_changes_before_onset_from_early_alarm_reset": 2
+ },
+ "instrumentation_t62": {
+  "ratio_uses_s_meas": false,
+  "median_abs_log_ratio_change_for_10pct_true_step": 0.00383193131578143
+ },
+ "reproduction": [
+  {
+   "throughput": 1020,
+   "cadence": "1/day",
+   "offset": 0.03,
+   "t62_n_detected_rerun": 1034,
+   "t62_n_detected_stored": 1034,
+   "t62_delay_rerun": 369.1866537717602,
+   "t62_delay_stored": 369.1866537717602,
+   "t61_n_detected_rerun": 2850,
+   "t61_n_detected_stored": 2850
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/day",
+   "offset": 0.05,
+   "t62_n_detected_rerun": 1071,
+   "t62_n_detected_stored": 1071,
+   "t62_delay_rerun": 363.8496732026144,
+   "t62_delay_stored": 363.8496732026144,
+   "t61_n_detected_rerun": 6399,
+   "t61_n_detected_stored": 6399
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/day",
+   "offset": 0.1,
+   "t62_n_detected_rerun": 1177,
+   "t62_n_detected_stored": 1177,
+   "t62_delay_rerun": 365.5819881053526,
+   "t62_delay_stored": 365.5819881053526,
+   "t61_n_detected_rerun": 14656,
+   "t61_n_detected_stored": 14656
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/day",
+   "offset": 0.03,
+   "t62_n_detected_rerun": 1001,
+   "t62_n_detected_stored": 1001,
+   "t62_delay_rerun": 1261.4145854145854,
+   "t62_delay_stored": 1261.4145854145854,
+   "t61_n_detected_rerun": 3045,
+   "t61_n_detected_stored": 3045
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/day",
+   "offset": 0.05,
+   "t62_n_detected_rerun": 1077,
+   "t62_n_detected_stored": 1077,
+   "t62_delay_rerun": 1253.9740018570103,
+   "t62_delay_stored": 1253.9740018570103,
+   "t61_n_detected_rerun": 7365,
+   "t61_n_detected_stored": 7365
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/day",
+   "offset": 0.1,
+   "t62_n_detected_rerun": 1296,
+   "t62_n_detected_stored": 1296,
+   "t62_delay_rerun": 1346.6003086419753,
+   "t62_delay_stored": 1346.6003086419753,
+   "t61_n_detected_rerun": 16195,
+   "t61_n_detected_stored": 16195
+  }
+ ],
+ "reproduction_all_identical": true,
+ "best_cadence_t62": {
+  "1020": "1/day",
+  "3800": "1/day"
+ },
+ "best_cadence_t61": {
+  "1020": "1/day",
+  "3800": "1/day"
+ },
+ "true_only_t62_ratio": [
+  {
+   "throughput": 1020,
+   "cadence": "1/h",
+   "h": 16.25,
+   "fpr_per_day": 0.075875,
+   "fpr_ci": [
+    0.06995820753028961,
+    0.08215852336494292
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.00255,
+     "tpr_ci": [
+      0.001940133015917979,
+      0.0033509306765679694
+     ],
+     "delay_mean_pebbles": 16.50980392156863,
+     "delay_ci": [
+      13.254411764705884,
+      19.68676470588235
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.0031,
+     "tpr_ci": [
+      0.002419156760327727,
+      0.003971695684734625
+     ],
+     "delay_mean_pebbles": 18.661290322580644,
+     "delay_ci": [
+      15.516129032258064,
+      21.61370967741935
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.00315,
+     "tpr_ci": [
+      0.00246302631650396,
+      0.004027806924247157
+     ],
+     "delay_mean_pebbles": 18.0,
+     "delay_ci": [
+      15.523809523809524,
+      20.746825396825393
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/shift",
+   "h": 29.0,
+   "fpr_per_day": 0.0775,
+   "fpr_ci": [
+    0.07151890466428944,
+    0.08384777445807705
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.01945,
+     "tpr_ci": [
+      0.017626273554040152,
+      0.021458299081248057
+     ],
+     "delay_mean_pebbles": 136.4910025706941,
+     "delay_ci": [
+      127.84537275064268,
+      145.12429305912596
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.02065,
+     "tpr_ci": [
+      0.018769171417042263,
+      0.02271494031477629
+     ],
+     "delay_mean_pebbles": 137.00242130750604,
+     "delay_ci": [
+      128.79733656174335,
+      144.96737288135594
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.021,
+     "tpr_ci": [
+      0.01910284907329707,
+      0.023081128228342834
+     ],
+     "delay_mean_pebbles": 147.27857142857144,
+     "delay_ci": [
+      138.71517857142857,
+      155.37398809523808
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/day",
+   "h": 33.0,
+   "fpr_per_day": 0.078,
+   "fpr_ci": [
+    0.07199925510935175,
+    0.08436740840792707
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.0517,
+     "tpr_ci": [
+      0.048716446239703386,
+      0.05485573961483769
+     ],
+     "delay_mean_pebbles": 369.1866537717602,
+     "delay_ci": [
+      354.8050531914894,
+      384.2003143133462
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.05355,
+     "tpr_ci": [
+      0.05051475121660402,
+      0.05675672407842132
+     ],
+     "delay_mean_pebbles": 363.8496732026144,
+     "delay_ci": [
+      349.19187675070026,
+      378.4285947712418
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.05885,
+     "tpr_ci": [
+      0.055672234971840505,
+      0.06219720466619382
+     ],
+     "delay_mean_pebbles": 365.5819881053526,
+     "delay_ci": [
+      351.6147196261682,
+      379.08137213254037
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/h",
+   "h": 28.5,
+   "fpr_per_day": 0.081625,
+   "fpr_ci": [
+    0.07548364018532468,
+    0.08813291449982984
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.0027,
+     "tpr_ci": [
+      0.0020700809283908774,
+      0.0035209251511613623
+     ],
+     "delay_mean_pebbles": 64.35185185185185,
+     "delay_ci": [
+      54.370370370370374,
+      74.79722222222222
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.0028,
+     "tpr_ci": [
+      0.002157017682253155,
+      0.003633949988676613
+     ],
+     "delay_mean_pebbles": 65.08928571428571,
+     "delay_ci": [
+      54.13928571428572,
+      76.91071428571429
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.00335,
+     "tpr_ci": [
+      0.0026389749467229003,
+      0.004251781476783273
+     ],
+     "delay_mean_pebbles": 69.50746268656717,
+     "delay_ci": [
+      59.163805970149255,
+      80.35820895522389
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/shift",
+   "h": 41.5,
+   "fpr_per_day": 0.082875,
+   "fpr_ci": [
+    0.07668587908101343,
+    0.08943063973506171
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.01685,
+     "tpr_ci": [
+      0.015156725648726199,
+      0.01872884561074628
+     ],
+     "delay_mean_pebbles": 457.5281899109792,
+     "delay_ci": [
+      422.8313798219584,
+      491.1640207715133
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.0209,
+     "tpr_ci": [
+      0.019007497804312858,
+      0.02297651790594951
+     ],
+     "delay_mean_pebbles": 455.99043062200957,
+     "delay_ci": [
+      426.7891746411483,
+      484.8546052631579
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.0234,
+     "tpr_ci": [
+      0.021394617870619338,
+      0.025588437624081244
+     ],
+     "delay_mean_pebbles": 466.3162393162393,
+     "delay_ci": [
+      440.5190705128205,
+      492.52040598290597
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/day",
+   "h": 43.75,
+   "fpr_per_day": 0.080875,
+   "fpr_ci": [
+    0.074762472570928,
+    0.0873541040320435
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.05005,
+     "tpr_ci": [
+      0.04711347150094427,
+      0.05315934809586758
+     ],
+     "delay_mean_pebbles": 1261.4145854145854,
+     "delay_ci": [
+      1208.5613636363637,
+      1315.3724275724276
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.05385,
+     "tpr_ci": [
+      0.05080646739708246,
+      0.05706489267207547
+     ],
+     "delay_mean_pebbles": 1253.9740018570103,
+     "delay_ci": [
+      1206.4903667595172,
+      1302.2549442896934
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.0648,
+     "tpr_ci": [
+      0.061471102677255814,
+      0.06829605164774145
+     ],
+     "delay_mean_pebbles": 1346.6003086419753,
+     "delay_ci": [
+      1297.9246334876543,
+      1394.783159722222
+     ]
+    }
+   ]
+  }
+ ],
+ "true_only_t61_cs137": [
+  {
+   "throughput": 1020,
+   "cadence": "1/h",
+   "h": 19.0,
+   "fpr_per_day": 0.0725,
+   "fpr_ci": [
+    0.06671899874162229,
+    0.07864784516661627
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.0068,
+     "tpr_ci": [
+      0.005751919028724802,
+      0.008037512297306093
+     ],
+     "delay_mean_pebbles": 23.220588235294116,
+     "delay_ci": [
+      21.551286764705882,
+      24.897426470588236
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.0137,
+     "tpr_ci": [
+      0.012179802059975245,
+      0.0154069790711051
+     ],
+     "delay_mean_pebbles": 24.266423357664234,
+     "delay_ci": [
+      23.072992700729927,
+      25.37956204379562
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.06775,
+     "tpr_ci": [
+      0.0643492882383007,
+      0.07131673303233367
+     ],
+     "delay_mean_pebbles": 25.865682656826568,
+     "delay_ci": [
+      25.46049815498155,
+      26.28708487084871
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/shift",
+   "h": 45.5,
+   "fpr_per_day": 0.079625,
+   "fpr_ci": [
+    0.07356082533705001,
+    0.08605578847854765
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.05765,
+     "tpr_ci": [
+      0.054503813880702696,
+      0.0609660866608013
+     ],
+     "delay_mean_pebbles": 165.61578490893322,
+     "delay_ci": [
+      161.10522549869904,
+      169.81359496964438
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.14155,
+     "tpr_ci": [
+      0.13678762805607667,
+      0.1464500476511735
+     ],
+     "delay_mean_pebbles": 169.7806428823737,
+     "delay_ci": [
+      167.13782232426703,
+      172.26256623101378
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.49965,
+     "tpr_ci": [
+      0.4927210878841214,
+      0.5065790465460573
+     ],
+     "delay_mean_pebbles": 136.9658761132793,
+     "delay_ci": [
+      135.83741869308517,
+      138.0163789652757
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/day",
+   "h": 66.75,
+   "fpr_per_day": 0.079625,
+   "fpr_ci": [
+    0.07356082533705001,
+    0.08605578847854765
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.1425,
+     "tpr_ci": [
+      0.13772394885535202,
+      0.14741336196998464
+     ],
+     "delay_mean_pebbles": 415.5908771929825,
+     "delay_ci": [
+      407.75837719298244,
+      423.6336140350877
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.31995,
+     "tpr_ci": [
+      0.31352034348765295,
+      0.3264488112371076
+     ],
+     "delay_mean_pebbles": 396.01328332551964,
+     "delay_ci": [
+      391.46887013595875,
+      400.4629082669167
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.7328,
+     "tpr_ci": [
+      0.726623013906621,
+      0.7388875708202647
+     ],
+     "delay_mean_pebbles": 244.0515829694323,
+     "delay_ci": [
+      242.16415461244543,
+      245.9603404748908
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/h",
+   "h": 39.25,
+   "fpr_per_day": 0.080125,
+   "fpr_ci": [
+    0.07404143899359188,
+    0.0865751598329245
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.01085,
+     "tpr_ci": [
+      0.0095052286402719,
+      0.012382647136548892
+     ],
+     "delay_mean_pebbles": 93.23502304147465,
+     "delay_ci": [
+      87.86624423963134,
+      98.03652073732717
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.0315,
+     "tpr_ci": [
+      0.029167804107873164,
+      0.03401214028840721
+     ],
+     "delay_mean_pebbles": 93.67301587301587,
+     "delay_ci": [
+      91.25214285714286,
+      96.08416666666666
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.2072,
+     "tpr_ci": [
+      0.20163931554120723,
+      0.21287314490539017
+     ],
+     "delay_mean_pebbles": 90.20270270270271,
+     "delay_ci": [
+      89.3370958011583,
+      91.02484314671814
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/shift",
+   "h": 116.75,
+   "fpr_per_day": 0.078625,
+   "fpr_ci": [
+    0.07259978154241205,
+    0.08501686267733499
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.06635,
+     "tpr_ci": [
+      0.06298312583751518,
+      0.06988343315383379
+     ],
+     "delay_mean_pebbles": 619.6706857573474,
+     "delay_ci": [
+      604.9680293896006,
+      634.2678033157498
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.1858,
+     "tpr_ci": [
+      0.18047001453865424,
+      0.19125066535315216
+     ],
+     "delay_mean_pebbles": 615.5075349838536,
+     "delay_ci": [
+      607.856377825619,
+      623.4663684068892
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.6186,
+     "tpr_ci": [
+      0.6118459514361428,
+      0.6253084959376057
+     ],
+     "delay_mean_pebbles": 422.37221144519884,
+     "delay_ci": [
+      419.5625747655997,
+      425.3840042030391
+     ]
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/day",
+   "h": 176.0,
+   "fpr_per_day": 0.08125,
+   "fpr_ci": [
+    0.0751230397397192,
+    0.0877435258665675
+   ],
+   "offsets": [
+    {
+     "offset": 0.03,
+     "tpr": 0.15225,
+     "tpr_ci": [
+      0.14733768141899234,
+      0.15729588456565335
+     ],
+     "delay_mean_pebbles": 1483.5215106732348,
+     "delay_ci": [
+      1456.5132758620691,
+      1511.7815188834152
+     ]
+    },
+    {
+     "offset": 0.05,
+     "tpr": 0.36825,
+     "tpr_ci": [
+      0.36159114713981894,
+      0.37495945622028776
+     ],
+     "delay_mean_pebbles": 1344.90916496945,
+     "delay_ci": [
+      1329.9426137135097,
+      1359.7144399185336
+     ]
+    },
+    {
+     "offset": 0.1,
+     "tpr": 0.80975,
+     "tpr_ci": [
+      0.804250962442032,
+      0.8151300668498616
+     ],
+     "delay_mean_pebbles": 707.9531954306885,
+     "delay_ci": [
+      703.2618910157456,
+      712.9636261191725
+     ]
+    }
+   ]
+  }
+ ],
+ "verdict_t62_named_cadence": null,
+ "verdict_t61_named_cadence": null,
+ "verdict_changes": false,
+ "burnup_bias_results": "unchanged; results_T6_2.json not modified (offsets_burnup_scale)",
+ "runtime_s": 60.09643197059631
+}

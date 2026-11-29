@@ -1,0 +1,2 @@
+{"test_T1_1_and_T1_2": {"passed": 19, "failed": 0, "log": "pytest_t11_t12.log"}, "test_T1_3": {"passed": 18, "failed": 0, "log": "pytest_t13.log"},
+ "test_R3_2": {"passed": 2, "failed": 1, "note": "fails by design while R3.2 fails"}}

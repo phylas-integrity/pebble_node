@@ -1,0 +1,44 @@
+{
+ "hpge_bins": 1024,
+ "nai_bins": 256,
+ "hpge_counts_total_median": 317400.0,
+ "hpge_counts_total_median_old": 317356.0,
+ "resid_new": {
+  "net_cs137_662_hpge": {
+   "resid_sd_pct": 1557.2627279703029,
+   "resid_mean_pct": 567.6514010456932,
+   "resid_median_pct": 200.25444446909918
+  },
+  "net_cs137_fit_hpge": {
+   "resid_sd_pct": 6103.124307971344,
+   "resid_mean_pct": 2219.311055153522,
+   "resid_median_pct": 868.2349776585035
+  },
+  "net_cs137_tmpl_hpge": {
+   "resid_sd_pct": 30.588228581496203,
+   "resid_mean_pct": 4.847056565544629,
+   "resid_median_pct": 0.2450847661086014
+  }
+ },
+ "resid_old_256": {
+  "net_cs137_662_hpge": {
+   "resid_sd_pct": 3978.870584695771,
+   "resid_mean_pct": 1162.1185283817197,
+   "resid_median_pct": 271.90232059678794
+  },
+  "net_cs137_fit_hpge": {
+   "resid_sd_pct": 6088.811664707011,
+   "resid_mean_pct": 2217.1601525123765,
+   "resid_median_pct": 866.400688861799
+  },
+  "net_cs137_tmpl_hpge": {
+   "resid_sd_pct": 38.29849062266036,
+   "resid_mean_pct": -10.666140237684022,
+   "resid_median_pct": -2.1416176827360656
+  }
+ },
+ "nai_columns_identical": true,
+ "rows": 10000,
+ "seed": 1303,
+ "runtime_s": 581.680725812912
+}

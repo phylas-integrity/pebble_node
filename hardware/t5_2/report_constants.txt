@@ -1,0 +1,1 @@
+Version and date strings (not results): hls4ml 1.3.0 (major.minor 1.3), clang 21.1.0 (21.1), run date 2026-11-02.

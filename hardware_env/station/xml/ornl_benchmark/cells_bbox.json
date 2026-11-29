@@ -1,0 +1,67 @@
+{
+ "params_hash": "e4d07a52aae3",
+ "variant": "ornl_benchmark",
+ "bbox_mm": {
+  "pebble_0_fuel": {
+   "lower_mm": [
+    -25.0,
+    -25.0,
+    -25.0
+   ],
+   "upper_mm": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "pebble_0_shell": {
+   "lower_mm": [
+    -30.0,
+    -30.0,
+    -30.0
+   ],
+   "upper_mm": [
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  "floor_concrete": {
+   "lower_mm": [
+    -2000.0,
+    -2000.0,
+    -1200.0
+   ],
+   "upper_mm": [
+    2000.0,
+    2000.0,
+    -1000.0
+   ]
+  },
+  "tally_bench": {
+   "lower_mm": [
+    968.7,
+    -31.299999999999997,
+    -31.299999999999997
+   ],
+   "upper_mm": [
+    1031.3,
+    31.299999999999997,
+    31.299999999999997
+   ]
+  },
+  "air": {
+   "lower_mm": [
+    -2000.0,
+    -2000.0,
+    -1000.0
+   ],
+   "upper_mm": [
+    2000.0,
+    2000.0,
+    2000.0
+   ]
+  }
+ },
+ "note": "ornl_benchmark variant: geometry only; comparison against S5 is TH.1a's job"
+}

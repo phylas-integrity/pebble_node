@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<tallies>
+  <filter id="10" type="cell">
+    <bins>50</bins>
+  </filter>
+  <filter id="9" type="particle">
+    <bins>photon</bins>
+  </filter>
+  <filter id="8" type="energy">
+    <bins>10000.0 100000.0 400000.0 660000.0 663000.0 1000000.0</bins>
+  </filter>
+  <filter id="11" type="cell">
+    <bins>51</bins>
+  </filter>
+  <filter id="12" type="cell">
+    <bins>52</bins>
+  </filter>
+  <filter id="13" type="cell">
+    <bins>53</bins>
+  </filter>
+  <filter id="14" type="cell">
+    <bins>55</bins>
+  </filter>
+  <filter id="15" type="cell">
+    <bins>54</bins>
+  </filter>
+  <tally id="7" name="spec_P1">
+    <filters>10 9 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="8" name="spec_P2">
+    <filters>11 9 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="9" name="spec_P3">
+    <filters>12 9 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="10" name="spec_P4_equipment_room">
+    <filters>13 9 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="11" name="spec_P4b">
+    <filters>14 9 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="12" name="spec_P5">
+    <filters>15 9 8</filters>
+    <scores>flux</scores>
+  </tally>
+</tallies>

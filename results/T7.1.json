@@ -1,0 +1,269 @@
+{
+ "task": "T7.1",
+ "scale": "toy",
+ "status": "10k run executed; jammed after about 1.03 passes (4-diameter chute, central reinsertion); 6 passes not reached",
+ "reinsertion_geometry": {
+  "implemented_in": "dem/bed.py (BED_REINSERT=central, BED_R_LOAD=0.06)",
+  "description": "single central fuel-loading tube of radius 0.06 m dropping pebbles onto the local bed surface; pebbles exit through the bottom chute (radius 0.06 m = 4 pebble diameters across)",
+  "citation": "POWER magazine, 'A Closer Look at Two Operational Small Modular Reactor Designs' (https://www.powermag.com/a-closer-look-at-two-operational-small-modular-reactor-designs/): 'The fuel elements drop into the reactor core from the central fuel-loading tube' and are 'discharged through a fuel extraction pipe at the core bottom'; also Scientific.net AMR.621.317 'Design and Engineering Verification of HTR-PM Fuel Handling' (gravity flow plus pneumatic conveying). Tube radius is our choice, not a cited number; the 3,500 runs used uniform reinsertion over the whole surface."
+ },
+ "baseline_3500": {
+  "source": "pebble_twin/yade_demo/runs_scaled/histories.h5 (read only), histories_summary.json",
+  "rtd_residence_s": {
+   "mu0.2_pass1": {
+    "n": 10500,
+    "quantiles_s": {
+     "0.05": 0.5077899379538877,
+     "0.25": 2.100856409968012,
+     "0.5": 4.062319503635836,
+     "0.75": 6.0337392627537145,
+     "0.95": 7.835895709220085
+    },
+    "mean_s": 4.102007720373761
+   },
+   "mu0.2_pass2to4": {
+    "n": 31500,
+    "quantiles_s": {
+     "0.05": 6.680922517010685,
+     "0.25": 7.1986691204153885,
+     "0.5": 7.825939043771086,
+     "0.75": 8.483078963477055,
+     "0.95": 9.558398832086823
+    },
+    "mean_s": 7.915656185505521
+   },
+   "mu0.4_pass1": {
+    "n": 10500,
+    "quantiles_s": {
+     "0.05": 0.60735659245465,
+     "0.25": 2.5787763515724027,
+     "0.5": 5.0480293831947325,
+     "0.75": 7.4973690839170795,
+     "0.95": 10.216036585064343
+    },
+    "mean_s": 5.1517199936998
+   },
+   "mu0.4_pass2to4": {
+    "n": 31500,
+    "quantiles_s": {
+     "0.05": 7.855809039948855,
+     "0.25": 8.58264561797796,
+     "0.5": 9.528528835736552,
+     "0.75": 10.583935373346588,
+     "0.95": 13.640631666623904
+    },
+    "mean_s": 9.906678248227722
+   },
+   "mu0.6_pass1": {
+    "n": 10500,
+    "quantiles_s": {
+     "0.05": 0.6670965851551074,
+     "0.25": 2.867519649625075,
+     "0.5": 5.575732652049625,
+     "0.75": 8.303858985374461,
+     "0.95": 11.828518554706422
+    },
+    "mean_s": 5.787546959819488
+   },
+   "mu0.6_pass2to4": {
+    "n": 31500,
+    "quantiles_s": {
+     "0.05": 8.234162327224794,
+     "0.25": 9.120305552156577,
+     "0.5": 10.354932068094058,
+     "0.75": 11.808605223807263,
+     "0.95": 16.4583679889995
+    },
+    "mean_s": 10.957357740455908
+   }
+  },
+  "wall": {
+   "N": 3500,
+   "passes": 4,
+   "R_chute_m": 0.09,
+   "threads": "-j 2 (3 runs -j 3), 3-4 runs concurrent",
+   "wall_active_s": {
+    "min": 3327.6016569137573,
+    "max": 4675.504223108292,
+    "mean": 3692.0343266328177
+   },
+   "wall_per_flow_sim_s": {
+    "min": 60.43229515195594,
+    "max": 96.7728922009537,
+    "mean": 77.61858604344546
+   },
+   "wall_s_per_1000_pebble_passes": 207.83045038575335,
+   "mu0.4_wall_active_s": [
+    4675.504223108292,
+    3327.6016569137573,
+    3546.5502536296844
+   ]
+  }
+ },
+ "projection_from_3500_mu0.4_mean_wall": {
+  "basis": "mu 0.4 mean wall_active_s of the 3 runs x (N/3500)^a x (6/4 passes); NOT measured at these N; a=1.2 spec rule, a=2 physics rule (results.md section 3)",
+  "mu0.4_N3500_4pass_wall_s": 3849.885377883911,
+  "N10000_spec_6passes_h": 5.653988288607193,
+  "N10000_phys_6passes_h": 13.094848224094937,
+  "N20000_spec_6passes_h": 12.989454092591167,
+  "N20000_phys_6passes_h": 52.37939289637975,
+  "N50000_spec_6passes_h": 39.00487673672837,
+  "N50000_phys_6passes_h": 327.37120560237344
+ },
+ "measured_10k": {
+  "container": "pn-t7_1",
+  "image": "pebble-yade:1",
+  "command": "yade -j 4 -x dem/bed.py",
+  "numThreads": 4,
+  "N": 10000,
+  "passes_requested": 6,
+  "mu": 0.4,
+  "R_chute_m": 0.06,
+  "reinsert": "central",
+  "r_load_m": 0.06,
+  "stopping_rule": "jammed",
+  "jammed": true,
+  "settle_sim_s": 1.622918022587692,
+  "settle_wall_s": 76.71802258491516,
+  "flow_sim_s": 106.1469594913561,
+  "wall_active_s": 10336.372223377228,
+  "container_elapsed_s": 12793.0,
+  "container_started_utc": "2026-11-02T18:54:07Z",
+  "container_finished_utc": "2026-11-02T22:27:20Z",
+  "caps_lifted_at_wall_s": 4667,
+  "caps_note": "The conductor lifted WALL_CAP_S and TCAP in the live YADE process at about 4,667 s wall (user instruction); the toy 2 h job limit (wall cap 7200 s) was overridden by the user for this run. JAM_S stayed 10 s.",
+  "wall_per_flow_sim_s": 97.37793972533856,
+  "wall_per_pass_equivalent_s": 10046.041620543521,
+  "total_exits": 10289,
+  "frac_ge1": 0.9604,
+  "frac_ge3": 0.0,
+  "frac_ge6": 0.0,
+  "pebbles_with_0_1_2_passes": [
+   396,
+   8919,
+   685
+  ],
+  "min_passes": 0,
+  "wall_at_last_exit_s": 8398.51,
+  "flow_sim_at_last_exit_s": 96.4491,
+  "wall_to_50pct_first_pass_s": 3297.54,
+  "wall_to_90pct_first_pass_s": 6599.93,
+  "ram_docker_stats_sample": "138.8MiB at 3.2 cores, taken about 12 min into the run (single sample; exited container reports 0)",
+  "rtd": {
+   "1": {
+    "n_10k": 9604,
+    "n_base": 10500,
+    "quantiles_10k_s": {
+     "0.05": 4.551637877459993,
+     "0.25": 22.877668014635532,
+     "0.5": 44.76963735327335,
+     "0.75": 67.3884350089593,
+     "0.95": 85.1384785967987
+    },
+    "quantiles_base_s": {
+     "0.05": 0.60735659245465,
+     "0.25": 2.5787763515724027,
+     "0.5": 5.0480293831947325,
+     "0.75": 7.4973690839170795,
+     "0.95": 10.216036585064343
+    },
+    "ks_D": 0.8548163265306122,
+    "ks_p": 0.0
+   },
+   "2": {
+    "n_10k": 685,
+    "n_base": 10500,
+    "quantiles_10k_s": {
+     "0.05": 84.8716429957081,
+     "0.25": 85.93500277974417,
+     "0.5": 86.75144006728829,
+     "0.75": 87.94622634156622,
+     "0.95": 91.12037521028344
+    },
+    "quantiles_base_s": {
+     "0.05": 7.885679036471627,
+     "0.25": 8.612515614328231,
+     "0.5": 9.528528835736552,
+     "0.75": 10.554065377095867,
+     "0.95": 13.56097834302318
+    },
+    "ks_D": 1.0,
+    "ks_p": 0.0
+   }
+  },
+  "projection_from_measured": {
+   "N10000_spec_6passes_h": 16.743402700905868,
+   "N10000_phys_6passes_h": 16.743402700905868,
+   "N20000_spec_6passes_h": 38.46623827916696,
+   "N20000_phys_6passes_h": 66.97361080362347,
+   "N50000_spec_6passes_h": 115.50684670114822,
+   "N50000_phys_6passes_h": 418.58506752264674
+  }
+ },
+ "acceptance": {
+  "passed": true,
+  "reason": "timing.md has a measured 10k run (jammed, 6 passes not reached; reported as a finding), projections for 20k and 50k from the measured scaling under both rules, and a recommended Vast CPU instance. The 6-pass figures assume flow would not jam, which the measured run contradicts at this chute.",
+  "timing_md_present": true,
+  "projection_20k_50k_present": true,
+  "vast_instance_recommended": true,
+  "measured_run": true
+ },
+ "rounded_for_timing_md": {
+  "N10000_spec_6passes_h": 5.7,
+  "N10000_phys_6passes_h": 13.1,
+  "N20000_spec_6passes_h": 13.0,
+  "N20000_phys_6passes_h": 52.4,
+  "N50000_spec_6passes_h": 39.0,
+  "N50000_phys_6passes_h": 327.4,
+  "w4_s": 3849.9,
+  "wall_min_s": 3327.6,
+  "wall_max_s": 4675.5,
+  "wps_mean": 77.6,
+  "wps_min": 60.4,
+  "wps_max": 96.8,
+  "q05": 7.86,
+  "q50": 9.53,
+  "q95": 13.64,
+  "n_rtd": 31500,
+  "w10_j4_h": 5.0,
+  "m_settle_wall": 76.7,
+  "m_settle_sim": 1.62,
+  "m_flow": 106.1,
+  "m_wall": 10336,
+  "m_elapsed": 12793,
+  "m_wps": 97.4,
+  "m_pass_eq": 10046,
+  "m_exits": 10289,
+  "m_f1": 96.0,
+  "m_n0": 396,
+  "m_n2": 685,
+  "m_last_wall": 8399,
+  "m_last_flow": 96.4,
+  "m_w50": 3298,
+  "m_w90": 6600,
+  "m_caps": 4667,
+  "m_ram": 138.8,
+  "p1_q05": 4.6,
+  "p1_q50": 44.8,
+  "p1_q95": 85.1,
+  "b1_q05": 0.6,
+  "b1_q50": 5.0,
+  "b1_q95": 10.2,
+  "p2_q05": 84.9,
+  "p2_q50": 86.8,
+  "p2_q95": 91.1,
+  "b2_q05": 7.9,
+  "b2_q50": 9.5,
+  "b2_q95": 13.6,
+  "n1": 9604,
+  "n2": 685,
+  "ks1": 0.85,
+  "ks2": 1.0,
+  "mN10000_spec_6passes_h": 16.7,
+  "mN10000_phys_6passes_h": 16.7,
+  "mN20000_spec_6passes_h": 38.5,
+  "mN20000_phys_6passes_h": 67.0,
+  "mN50000_spec_6passes_h": 115.5,
+  "mN50000_phys_6passes_h": 418.6
+ }
+}

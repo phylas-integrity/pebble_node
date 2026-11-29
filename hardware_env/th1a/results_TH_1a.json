@@ -1,0 +1,11 @@
+{
+ "scale": "toy",
+ "task": "TH.1a",
+ "status": "STOPPED at the benchmark gate",
+ "benchmark_gate_passed": false,
+ "benchmark_ratio_to_S5": 2.4604295364085913,
+ "benchmark_R_per_h": 82.42438946968781,
+ "station_cases_run": false,
+ "station": null,
+ "reason": "ornl_benchmark ratio sim/S5 is outside [0.5, 2]; stop condition of the close-out brief; nothing tuned"
+}

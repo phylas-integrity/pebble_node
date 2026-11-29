@@ -1,0 +1,246 @@
+{
+ "task": "T2.1",
+ "scale": "toy",
+ "lane": "posterior",
+ "attempt": 2,
+ "design": "logs/T2.1/REWORK2.md",
+ "model": "MLP 6-256-256-256-2, Gaussian NLL, sensitivity-corrected rate features",
+ "target": "burnup_true GWd/tHM",
+ "nll_units": "nats per row on burnup in GWd/tHM",
+ "band": [
+  0.87,
+  0.93
+ ],
+ "reported_interval": "split conformal, pebble-clustered cal",
+ "fit": {
+  "conformal_q": 1.5826410942451907,
+  "n_cal_pebbles": 1050,
+  "width": 256,
+  "epochs": 38,
+  "cal_nll": {
+   "128": 1.9267159379288206,
+   "256": 1.9263931803077028
+  },
+  "R0": 29.080371209786342,
+  "train_rows": 36054,
+  "k_aug": 6,
+  "runtime_s": 945.8832235336304
+ },
+ "per_sensitivity": {
+  "0.70": {
+   "n": 2071,
+   "coverage_gauss": 0.8903911154031868,
+   "ci_gauss": [
+    0.8754781411167873,
+    0.9040235712363693
+   ],
+   "coverage_conformal": 0.8744567841622405,
+   "ci_conformal": [
+    0.8590288702461155,
+    0.8887282937798546
+   ],
+   "nll": 2.0711238888948755,
+   "rmse": 2.024387852159061,
+   "mean_sd": 1.8971643420069417,
+   "in_band_conformal": true
+  },
+  "0.85": {
+   "n": 2071,
+   "coverage_gauss": 0.9077740222114921,
+   "ci_gauss": [
+    0.8965021387431008,
+    0.9198067632850242
+   ],
+   "coverage_conformal": 0.8947368421052632,
+   "ci_conformal": [
+    0.8813395051897603,
+    0.9076633558192532
+   ],
+   "nll": 1.977819454279087,
+   "rmse": 1.8431958428318744,
+   "mean_sd": 1.8487167684116146,
+   "in_band_conformal": true
+  },
+  "1.00": {
+   "n": 2071,
+   "coverage_gauss": 0.90246257846451,
+   "ci_gauss": [
+    0.8889948227448228,
+    0.9165878596831556
+   ],
+   "coverage_conformal": 0.8923225494929986,
+   "ci_conformal": [
+    0.8785206929577702,
+    0.9060859693784904
+   ],
+   "nll": 1.944023231766702,
+   "rmse": 1.7535331664940152,
+   "mean_sd": 1.8064220005900378,
+   "in_band_conformal": true
+  },
+  "1.15": {
+   "n": 2071,
+   "coverage_gauss": 0.9261226460647031,
+   "ci_gauss": [
+    0.9153905760743579,
+    0.9376826170248209
+   ],
+   "coverage_conformal": 0.9169483341380975,
+   "ci_conformal": [
+    0.9043954184087021,
+    0.9289547898953843
+   ],
+   "nll": 1.8878465839097047,
+   "rmse": 1.6329247967700233,
+   "mean_sd": 1.7675130209288412,
+   "in_band_conformal": true
+  },
+  "1.30": {
+   "n": 2071,
+   "coverage_gauss": 0.9159826170931917,
+   "ci_gauss": [
+    0.9025052202348121,
+    0.9284003401957974
+   ],
+   "coverage_conformal": 0.8995654273297924,
+   "ci_conformal": [
+    0.8861862798416668,
+    0.9123926006004196
+   ],
+   "nll": 1.9046863714244215,
+   "rmse": 1.649570532316878,
+   "mean_sd": 1.7322862668771188,
+   "in_band_conformal": true
+  }
+ },
+ "nll_test_mean_over_five": 1.957099906054958,
+ "attempt1_nll_test_mean_over_five": 2.360105737254176,
+ "preds_dir": "posterior/t2_1_preds_v2",
+ "test_set_files": "posterior/testsets/READY.json",
+ "acceptance": {
+  "passed": true,
+  "criterion": "conformal 90% coverage in [0.87,0.93] at all five sensitivities",
+  "failing": []
+ },
+ "superseded_attempts": [
+  {
+   "attempt": 1,
+   "model": "MLP 4-128-128-128-2, Gaussian NLL, inputs [arcsinh Cs137 tmpl, arcsinh Cs134 tmpl, pass/10, sens_measured]",
+   "fit": {
+    "conformal_q": 1.520579906822896,
+    "n_cal_pebbles": 1050,
+    "gauss_q": 1.6449,
+    "epochs": 48,
+    "best_cal_nll": 2.2444813202190574,
+    "train_rows": 36054,
+    "k_aug": 6,
+    "cal_nll_in_interval": 2.2444813202190574,
+    "runtime_s": 784.8409316539764
+   },
+   "per_sensitivity": {
+    "0.70": {
+     "n": 2071,
+     "coverage_gauss": 0.797682279092226,
+     "ci_gauss": [
+      0.7793008961190591,
+      0.8153789906353
+     ],
+     "coverage_conformal": 0.7653307580878802,
+     "ci_conformal": [
+      0.7468996871233179,
+      0.7839552450154886
+     ],
+     "nll": 2.6331741941741122,
+     "rmse": 3.5744783882470923,
+     "mean_sd": 2.545712977086909,
+     "in_band_conformal": false,
+     "in_band_gauss": false
+    },
+    "0.85": {
+     "n": 2071,
+     "coverage_gauss": 0.9164654756156446,
+     "ci_gauss": [
+      0.905151043936384,
+      0.9285067400797418
+     ],
+     "coverage_conformal": 0.895219700627716,
+     "ci_conformal": [
+      0.8813142803133097,
+      0.9081240456072482
+     ],
+     "nll": 2.256213228785818,
+     "rmse": 2.7267648518014624,
+     "mean_sd": 2.517353363701931,
+     "in_band_conformal": true,
+     "in_band_gauss": true
+    },
+    "1.00": {
+     "n": 2071,
+     "coverage_gauss": 0.8971511347175277,
+     "ci_gauss": [
+      0.8834288634573353,
+      0.9101945244956773
+     ],
+     "coverage_conformal": 0.87107677450507,
+     "ci_conformal": [
+      0.8554713906622838,
+      0.8864550057796227
+     ],
+     "nll": 2.294966352188435,
+     "rmse": 2.755883721967411,
+     "mean_sd": 2.509186954944461,
+     "in_band_conformal": true,
+     "in_band_gauss": true
+    },
+    "1.15": {
+     "n": 2071,
+     "coverage_gauss": 0.9097054563013037,
+     "ci_gauss": [
+      0.8959023596797993,
+      0.9222011439481838
+     ],
+     "coverage_conformal": 0.8845968131337518,
+     "ci_conformal": [
+      0.87033875294851,
+      0.8982734724023634
+     ],
+     "nll": 2.2848764449745524,
+     "rmse": 2.7628857659121877,
+     "mean_sd": 2.5103113836951354,
+     "in_band_conformal": true,
+     "in_band_gauss": true
+    },
+    "1.30": {
+     "n": 2071,
+     "coverage_gauss": 0.8995654273297924,
+     "ci_gauss": [
+      0.8859203804029487,
+      0.9139684895608939
+     ],
+     "coverage_conformal": 0.8725253500724288,
+     "ci_conformal": [
+      0.8579123997419205,
+      0.886850462648335
+     ],
+     "nll": 2.3312984661479628,
+     "rmse": 2.9973717180609865,
+     "mean_sd": 2.5134928064436357,
+     "in_band_conformal": true,
+     "in_band_gauss": true
+    }
+   },
+   "nll_test_mean_over_five": 2.360105737254176,
+   "acceptance": {
+    "passed": false,
+    "criterion": "conformal 90% coverage in [0.87,0.93] at all five sensitivities",
+    "failing": [
+     "0.70"
+    ]
+   },
+   "preds_dir": "posterior/t2_1_preds",
+   "reported_interval": "split conformal (q on |y-mu|/sd), pebble-clustered cal"
+  }
+ ],
+ "spectrum_model": "unreconciled",
+ "spectrum_model_note": "R3.2 failed (commit 1defbe2): Nabielek Table-1 absolute counts 2.85-17.52x the paper; relative uncertainty in band"
+}

@@ -1,0 +1,168 @@
+{
+ "F1_background_continuum_only_omega_unchanged": {
+  "omega": 1.325e-09,
+  "counts": {
+   "nb97": 539.0218129854997,
+   "cs137": 293.6524449698547,
+   "ce143": 80.72730984635854,
+   "i132": 2627.990299873727,
+   "background": 467.1783979597735,
+   "background_continuum_plus_ambient": 157.5278384187653,
+   "window_total": 4008.5702656352137,
+   "live_fraction": 0.7600622166959676,
+   "recorded_rate_cps": 14996.111456502022
+  },
+  "ratios": {
+   "nb97": 7.00028328552597,
+   "cs137": 2.8509946113578124,
+   "ce143": 6.727275820529878,
+   "i132": 17.519935332491514,
+   "background": 3.0140541803856356,
+   "background_continuum_only": 1.016308634959776
+  }
+ },
+ "A1a_common_scale_geometric_midrange": {
+  "scale_divisor": 7.0674777130367135,
+  "omega": 1.875e-10,
+  "counts": {
+   "nb97": 96.06042664862409,
+   "cs137": 52.332537330868064,
+   "ce143": 14.386615975864938,
+   "i132": 468.3407301015976,
+   "background": 83.34473723378153,
+   "background_continuum_plus_ambient": 28.161135856420135,
+   "window_total": 714.4650472907363,
+   "live_fraction": 0.9571983050256061,
+   "recorded_rate_cps": 2675.1059358996104
+  },
+  "ratios": {
+   "nb97": 1.2475380084236893,
+   "cs137": 0.5080828867074569,
+   "ce143": 1.1988846646554114,
+   "i132": 3.122271534010651,
+   "background": 0.5377079821534292,
+   "background_continuum_only": 0.18168474746077506
+  },
+  "rsd": {
+   "rsd_pct": 18.439718243623293,
+   "mean_net": 46.004869784857156,
+   "sd_net": 8.483168366673445,
+   "true_peak": 52.36685445230259,
+   "bias_pct": -12.148876868745539,
+   "rsd_vs_true_pct": 16.19949957926189,
+   "paper_approx_pct": 9.12043792243848,
+   "paper_approx_with_103_pct": 6.503173235884335,
+   "n_bins": 4096,
+   "n_window_bins": 61,
+   "ndraw": 5000,
+   "fwhm_est_keV": 1.9770103758837814,
+   "window_counts_mean": 714.4650472907363
+  }
+ },
+ "A1b_common_scale_cs137_anchor": {
+  "scale_divisor": 2.8509946113578124,
+  "omega": 4.648e-10,
+  "counts": {
+   "nb97": 223.96625902336916,
+   "cs137": 122.01405948432998,
+   "ce143": 33.54260097039096,
+   "i132": 1091.9431125661222,
+   "background": 194.17734111963546,
+   "background_continuum_plus_ambient": 65.51598502205123,
+   "window_total": 1665.6433731638476,
+   "live_fraction": 0.9002749337190887,
+   "recorded_rate_cps": 6232.816642556949
+  },
+  "ratios": {
+   "nb97": 2.90865271458921,
+   "cs137": 1.1846025192653395,
+   "ce143": 2.7952167475325798,
+   "i132": 7.279620750440815,
+   "background": 1.252757039481519,
+   "background_continuum_only": 0.42268377433581433
+  },
+  "rsd": {
+   "rsd_pct": 12.237546806874386,
+   "mean_net": 106.84609101641075,
+   "sd_net": 13.075340399448875,
+   "true_peak": 122.09407034391376,
+   "bias_pct": -12.488714058391693,
+   "rsd_vs_true_pct": 10.709234578402,
+   "paper_approx_pct": 5.9730568648643905,
+   "paper_approx_with_103_pct": 6.503173235884335,
+   "n_bins": 4096,
+   "n_window_bins": 61,
+   "ndraw": 5000,
+   "fwhm_est_keV": 1.9770103758837814,
+   "window_counts_mean": 1665.6433731638476
+  }
+ },
+ "A1c_cs137_anchor_deadtime_iterated": {
+  "omega": 3.924e-10,
+  "counts": {
+   "nb97": 192.06202573524996,
+   "cs137": 104.63302613049636,
+   "ce143": 28.764421564635093,
+   "i132": 936.3946475760026,
+   "background": 166.53177418454834,
+   "background_continuum_plus_ambient": 56.1983659573391,
+   "window_total": 1428.3858951909324,
+   "live_fraction": 0.9144736335280894,
+   "recorded_rate_cps": 5345.397904494408
+  },
+  "ratios": {
+   "nb97": 2.4943120225357136,
+   "cs137": 1.0158546226261782,
+   "ce143": 2.3970351303862576,
+   "i132": 6.242630983840018,
+   "background": 1.0743985431261183,
+   "background_continuum_only": 0.36257010295057485
+  },
+  "rsd": {
+   "rsd_pct": 13.051495532752035,
+   "mean_net": 91.47952234356254,
+   "sd_net": 11.939445772052965,
+   "true_peak": 104.70163935750426,
+   "bias_pct": -12.62837630344521,
+   "rsd_vs_true_pct": 11.403303563648768,
+   "paper_approx_pct": 6.450111092592266,
+   "paper_approx_with_103_pct": 6.503173235884335,
+   "n_bins": 4096,
+   "n_window_bins": 61,
+   "ndraw": 5000,
+   "fwhm_est_keV": 1.9770103758837814,
+   "window_counts_mean": 1428.3858951909324
+  }
+ },
+ "D1_diagnostic_last_pass_not_applied": {
+  "parent_half_life_h": {
+   "nb97": 16.749,
+   "ce143": 33.039,
+   "i132": 76.89599999999999
+  },
+  "short_over_cs137_needed_factor": {
+   "nb97": 0.4087247060165751,
+   "ce143": 0.4226230197423156,
+   "i132": 0.1618095112876914
+  },
+  "best_fit": {
+   "T_last_h": 47.5,
+   "r": 0.5288677269766024,
+   "spread_log": 0.16744739325729688,
+   "r_needed_per_line": {
+    "nb97": 0.47528869933262746,
+    "ce143": 0.6699334109004197,
+    "i132": 0.46457097393822094
+   }
+  }
+ },
+ "D2_sensitivity_200_over_250_not_applied": {
+  "power_factor": 0.8,
+  "ratio_after_first_order": {
+   "nb97": 5.600226628420776,
+   "ce143": 5.381820656423903,
+   "i132": 14.015948265993211
+  },
+  "note": "first order: short-lived activity at discharge proportional to specific power at fixed burnup; pebble count for 200 MWth not in the extract"
+ }
+}

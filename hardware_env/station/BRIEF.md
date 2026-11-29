@@ -1,0 +1,37 @@
+# station_drawing lane brief (verbatim from the user, 2026-11-02)
+
+# station_drawing lane: dimensioned reference drawing of an HTR-PM-like pebble burnup measurement station, built from public sources only, and the matching OpenMC geometry for TH.1a. Repo: r_and_d/pebble_node/hardware_env/station/. Laptop only. Run to completion; log decisions in STATION_LOG.md. Every dimension on the drawing carries a source tag or the tag ASSUMED; no untagged number anywhere.
+
+## 0. Inputs
+Create station/refs/SOURCES.md with these entries and the values they give (copy from research/bums_report.md, which holds the full report with citations):
+  S1  US 11,551,825 B2 (Tsinghua, 2023): sphere-pipe ID φ65; turntable/inlet hole φ61; collimating counter-bore d4 = 60 mm; steel in beam path d2 = d3 = 15 mm (≤15 mm equivalent); pebble-centre alignment ≤1 mm; adjacent-pebble spacing >200 mm, design ≈250 mm; lug width 30, gap 20, inlet passage 40 mm; 60° limit angle; inlet axis and collimating axis intersect perpendicularly; motor and reducer in a steel shield sleeve; titanium isolation hood with magnetic drive.
+  S2  Yan et al., Chinese Physics C 37(11) 116201 (2013): W collimator 540 mm, throat 3.2 mm, throat ~400 mm from detector centre; cylindrical Pb chamber 60 mm thick; source–detector distance printed "480 cm", treated as 480 mm (CONFLICT, record).
+  S3  Mao, Liu, Zhang, Sustainability 10:2883 (2018): HTR-10 HPGe p-type 30%, crystal 62.6 mm dia, Al end-cap 76 mm dia, 1 mm walls, 4 mm crystal-to-cap gap; component order elevator → collimator → sealing flange → lead chamber → HPGe; structural steels 16MnR and Cr-45 (no thicknesses).
+  S4  Yan et al., arXiv:1305.0903: crystal 62.6 × 43 mm, hollow Cu pole φ10.8 × 30 mm (CONFLICT with S3 on length/bore; use 43 mm length, record).
+  S5  ORNL/SPR-2023/2988: 33.5 R/h at 100 cm from an unshielded 88.41 GWd/tHM pebble at 100 h cooling; 10,053 n/s per pebble at 90 GWd/tU, 100 h; 1 in. SS attenuator + 0.5 mm collimator → ~30 kcps.
+  S6  Mao et al., Appl. Radiat. Isot. (2022) and Xiao et al., Prog. Nucl. Energy (2023, 2026): BUMS in a separate room from the fuel-handling equipment room, isolated by the seal flange; solid-angle factor ~1e-8; BGO annulus 140 × 210 mm (optional, off by default).
+  S7  Becker/Xia (IAEA–INET) and US 11,551,825: ~3,000 BUMS operations/day; 15 passes; ~90 GWd/tU discharge.
+  S8  GAIN 2020 X-energy slides and ML24067A310: 1,020 pebbles/day; ~6 passes; 160–168 GWd/tHM.
+Anything not in S1–S8 is ASSUMED. Default assumed values (edit only in station/params.yaml, never inline): chute wall 8 mm carbon steel away from the stop; sealing flange 20 mm steel; cabinet wall 3 mm steel; BUMS room walls 300 mm ordinary concrete; floor 200 mm; room 4 × 4 × 3.5 m; equipment-room wall shared with BUMS room; collimator axis horizontal 1.2 m above floor; source–detector 480 mm (S2 as corrected); Pb chamber inner radius 100 mm, length 300 mm; HPGe dewar/X-Cooler omitted (steel can 150 mm dia placeholder); queue 5 pebbles above at 250 mm pitch and 2 below.
+
+## 1. params.yaml
+One file holding every dimension with fields {value, unit, source: S1..S8 or ASSUMED, note}. The drawing and the OpenMC model both read this file; nothing is typed twice. Include the conflicts list with the chosen resolution.
+
+## 2. Drawing: station/station_drawing.py → station_A3.pdf and station_A3.svg (A3 landscape)
+Use matplotlib (or svgwrite + cairosvg) with proper scale, title block, and dimension lines (arrows, extension lines, text with units). Three views and one table:
+  View A, elevation section through the collimator axis (scale 1:5): vertical φ65 chute tapering to the φ61 bore, turntable with the measured pebble at the axis intersection, thinning groove and 15 mm steel in the beam path, horizontal φ60 collimating counter-bore, sealing flange, 540 mm W collimator with the 3.2 mm throat, 60 mm Pb chamber, HPGe cap and crystal, queue pebbles at 250 mm pitch with the "h > 200" callout, outlet passages (to core / to spent fuel), motor in shield sleeve, titanium hood. Dimension every item from params.yaml; tag each dimension text with its source id in brackets, e.g. "540 [S2]", "8 [ASSUMED]".
+  View B, plan of the BUMS room and adjacent equipment room (scale 1:40): room walls with thickness, seal-flange boundary, station footprint, the five tally positions P1–P5 for TH.1a marked and dimensioned from the pebble centre (P1 adjacent to the Pb chamber; P2 0.5 m along the chute axis; P3 1.0 m behind the collimator on the detector side; P4 inside a cabinet at 2 m in the equipment room; P5 behind the concrete wall at 5 m). All room dimensions tagged ASSUMED.
+  View C, detail of the pebble stop and collimating port (scale 1:1): φ61 bore, d4 = 60, d2 = d3 = 15, 1 mm alignment, lug 30/20/40, 60° limit angle.
+  Table: every parameter, value, unit, source tag; conflicts and resolutions; a legend "S# = published value, ASSUMED = planner's placeholder to be replaced by a plant drawing".
+Title block: "Reference geometry, HTR-PM-like burnup measurement station, assembled from public sources; not an as-built drawing", date, revision, params.yaml hash.
+Also export station_views.png (300 dpi) for reports.
+
+## 3. OpenMC geometry: station/openmc_station.py → station.xml set (geometry, materials, settings skeleton, tallies for P1–P5 and a 10 cm 2D mesh)
+Build the same geometry from params.yaml using openmc CSG: cylinders and planes, pebble as a 60 mm graphite sphere with a 50 mm fuel zone (uniform photon source in the fuel zone), queue pebbles as separate cells so their source strengths can be set independently, steel chute, turntable ring, W collimator with a 3.2 mm bore, Pb annulus, Al cap, Ge crystal, concrete walls, air elsewhere. Materials with densities and sources recorded in materials.md (graphite 1.75, steel 7.85, W 19.3, Pb 11.35, Al 2.70, Ge 5.32, concrete 2.30 g/cm³; cite the OpenMC/NIST sources). Validate: openmc geometry plot in two planes (xz through the axis, xy at axis height) exported as PNG, overlaid on the drawing views at the same scale to confirm the two agree; a geometry-overlap check with openmc's check; a 10⁵-particle smoke run with a point Cs-137 source at the pebble centre, returning the flux at P1–P5 without error.
+Consistency test: tests/test_station.py asserts (a) every dimension in the drawing text appears in params.yaml, (b) every params.yaml entry has a source tag, (c) the OpenMC cell bounding boxes match params.yaml within 0.1 mm for chute ID, collimator length and throat, Pb thickness, crystal diameter, (d) the smoke run exits 0.
+
+## 4. Benchmark hook for TH.1a
+Add a variant flag in params.yaml, "ornl_benchmark": pebble alone, no station, HPGe-equivalent tally sphere at 100 cm, concrete floor at 100 cm, for comparison with S5's 33.5 R/h at 88.41 GWd/tHM and 100 h. The TH.1a worker runs this first and must land within a factor of 2 before running the station cases; record the result in STATION_LOG.md.
+
+## 5. Deliverables and summary
+station_A3.pdf, station_A3.svg, station_views.png, params.yaml, materials.md, openmc_station.py and the XML set, geometry-plot PNGs, STATION_LOG.md (conflict resolutions, every ASSUMED value and what plant document would replace it), tests passing. Commit locally. Return 8 lines: files produced, count of published vs assumed dimensions, conflicts and resolutions, smoke-run flux at P1 and P4 for the point source, test results, commit hash.

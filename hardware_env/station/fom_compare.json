@@ -1,0 +1,40 @@
+{
+ "scale": "toy",
+ "note": "FOM = 1/(rel_err^2 T); post_A2 transport ran under foreign CPU load (acc_u1q_S_struct), so its gains are not a valid figure of merit (logs/ST.2/VERIFY_2.md)",
+ "gain": {
+  "pre_A2_superseded": {
+   "P1": 0.154,
+   "P2": 0.014,
+   "P3": 0.835,
+   "P4_equipment_room": 0.018,
+   "P4b": 3.8,
+   "P5": null
+  },
+  "post_A2": {
+   "P1": 0.049,
+   "P2": 0.005,
+   "P3": 0.267,
+   "P4_equipment_room": 0.006,
+   "P4b": 1.22,
+   "P5": null
+  }
+ },
+ "transport_s": {
+  "pre_A2_superseded": 1458.4303351880003,
+  "post_A2": 4565.9044324179995
+ },
+ "spectrum_bounds_keV": [
+  10.0,
+  100.0,
+  400.0,
+  660.0,
+  663.0,
+  1000.0
+ ],
+ "log_constants": {
+  "st1_param_count": 83,
+  "param_count_now": 84,
+  "smoke_test_timeout_s": 180,
+  "cs137_line_keV": 661.657
+ }
+}

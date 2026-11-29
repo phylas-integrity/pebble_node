@@ -1,0 +1,106 @@
+{
+ "activities_bq_per_ghm_55h": {
+  "Cs137": 10350174381.503357,
+  "Zr97": 15230014224.350887,
+  "Nb97": 16407155026.690575,
+  "Ce143": 42672715263.17453,
+  "Te132": 77952231297.49484,
+  "I132": 80350327425.14738,
+  "La140": 148719453565.22223
+ },
+ "line_intensity": {
+  "Nb97": 0.9823,
+  "Ba137m": 0.8513480555,
+  "Ce143": 0.056924,
+  "I132": 0.987,
+  "La140": 0.0550458
+ },
+ "paper_implied_activity_per_intensity": {
+  "cs137": 120.9845953539034,
+  "nb97": 78.38745800671893,
+  "ce143": 210.80739231255708,
+  "i132": 151.9756838905775
+ },
+ "model_activity": {
+  "cs137": 10350174381.503357,
+  "nb97": 16407155026.690575,
+  "ce143": 42672715263.17453,
+  "i132": 80350327425.14738
+ },
+ "rel_to_cs137_paper": {
+  "cs137": 1.0,
+  "nb97": 0.6479127179573599,
+  "ce143": 1.7424316847603993,
+  "i132": 1.2561573103254935
+ },
+ "rel_to_cs137_model": {
+  "cs137": 1.0,
+  "nb97": 1.5852056614632075,
+  "ce143": 4.1228981938153915,
+  "i132": 7.763185861751301
+ },
+ "model_over_paper_rel_to_cs137": {
+  "cs137": 1.0,
+  "nb97": 2.4466345813689245,
+  "ce143": 2.366174943829909,
+  "i132": 6.180106422928604
+ },
+ "ratio_i132_over_nb97_model_over_paper": 2.525962180862641,
+ "ratio_nb97_over_ce143_model_over_paper": 1.034004094984111,
+ "window": {
+  "total": 4008.5702656352137,
+  "four_photopeaks": 3541.39186767544,
+  "background_defined": 467.1783979597735,
+  "ambient_bg": 0.08112190791771527,
+  "continuum_top": {
+   "La140": {
+    "window_total": 112.44846655383459,
+    "photopeak_in_window": 0.0,
+    "continuum_in_window": 112.44846655383459
+   },
+   "I132": {
+    "window_total": 2944.3318319510213,
+    "photopeak_in_window": 2912.397544959776,
+    "continuum_in_window": 31.934286991245244
+   },
+   "I133": {
+    "window_total": 2.8497786631279287,
+    "photopeak_in_window": 4.1087817419425724e-07,
+    "continuum_in_window": 2.8497782522497546
+   },
+   "Te131m": {
+    "window_total": 10.676044845177538,
+    "photopeak_in_window": 8.359186878793627,
+    "continuum_in_window": 2.3168579663839104
+   },
+   "Rh106": {
+    "window_total": 1.1938869101583243,
+    "photopeak_in_window": 0.0,
+    "continuum_in_window": 1.1938869101583243
+   },
+   "Eu156": {
+    "window_total": 4.080800580262653,
+    "photopeak_in_window": 3.0517896428818285,
+    "continuum_in_window": 1.0290109373808245
+   },
+   "Cs136": {
+    "window_total": 0.9986300902428075,
+    "photopeak_in_window": 0.0,
+    "continuum_in_window": 0.9986300902428075
+   },
+   "Zr97": {
+    "window_total": 0.9204784169447712,
+    "photopeak_in_window": 9.464873786051845e-68,
+    "continuum_in_window": 0.9204784169447712
+   }
+  },
+  "other_nuclides_continuum_plus_peaks": 313.4058799334156,
+  "la140_867_line_counts_in_window": 7.333634304664838,
+  "la140_compton_edge_model_keV": 670.654296875,
+  "la140_compton_edge_kinematic_keV": 670.4586402646969
+ },
+ "geometric_mean_of_four_peak_ratios": 6.96419521142365,
+ "p_spec_w_per_g": 85.64576909900651,
+ "p_core_w": 250000000.0,
+ "n_pebbles": 420000
+}

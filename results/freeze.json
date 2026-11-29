@@ -1,0 +1,62 @@
+{
+ "scale": "toy",
+ "github_file_limit_MB": 100,
+ "expected_failing_tests": [
+  "tests/test_R3_2.py::test_ACCEPT_every_row_in_band_or_cited",
+  "tests/test_R3_3.py::test_ACCEPT_coverage_in_band_every_pass",
+  "tests/test_T2_2.py::test_coverage_in_band[0.70]",
+  "tests/test_T2_2.py::test_coverage_in_band[0.85]",
+  "tests/test_T2_2.py::test_coverage_in_band[1.15]",
+  "tests/test_T2_2.py::test_coverage_in_band[1.30]",
+  "tests/test_T2_2.py::test_nll_better_than_t21_mean",
+  "tests/test_T3_1.py::test_ACCEPT_width_reduction_and_coverage_in_band",
+  "tests/test_TH_1a.py::test_benchmark_ratio_in_band"
+ ],
+ "expected_failing_reason": "acceptance tests of tasks recorded failed in STATUS.md: R3.2, R3.3/T3.1, T2.2 (failed: training defect suspected), TH.1a",
+ "previous_freeze_run_20261103": {
+  "head": "40371f4",
+  "clone": "r_and_d/_pn_freeze_clone (sibling of pebble_twin)",
+  "venv": "C:/pn_freeze/v, Python 3.13.1, pip install -r requirements.txt (+ PyTorch CPU index)",
+  "failed": 22,
+  "passed": 108,
+  "unexpected_failures": {
+   "tests/test_T1_3.py": 12,
+   "tests/test_TD_1.py": 1
+  },
+  "tagged": false
+ },
+ "run_20261104": {
+  "commit": "1c843b0",
+  "clone": "r_and_d/_pn_freeze_clone",
+  "venv": "C:/pn_freeze/v",
+  "T11_ENDF_DIR": "<clone>/logs/T1.1/dl",
+  "endf_sha256": {
+   "ENDF-B-VIII.0_decay.zip": "9087395f6d74fe35b47bb4c8b37ef53b44e67569196c933f835a53cdf8d03d5e",
+   "ENDF-B-VIII.0_nfy.zip": "92c5371fdb21eecf4989f48828671b904186abc6386b3d7510c8fcee2ee5ffcf",
+   "ENDF-B-VIII.0_neutrons.zip": "a1cced11710eb36690c5ad7b64d414465c5849f5428904049c864e9beca28894"
+  },
+  "mtimes_restored": 541,
+  "passed": 130,
+  "failed": 9,
+  "errors": 2,
+  "duration_s": 1088.99,
+  "failed_tests": [
+   "tests/test_R3_2.py::test_ACCEPT_every_row_in_band_or_cited",
+   "tests/test_R3_3.py::test_ACCEPT_coverage_in_band_every_pass",
+   "tests/test_T2_2.py::test_coverage_in_band[0.70]",
+   "tests/test_T2_2.py::test_coverage_in_band[0.85]",
+   "tests/test_T2_2.py::test_coverage_in_band[1.15]",
+   "tests/test_T2_2.py::test_coverage_in_band[1.30]",
+   "tests/test_T2_2.py::test_nll_better_than_t21_mean",
+   "tests/test_T3_1.py::test_ACCEPT_width_reduction_and_coverage_in_band",
+   "tests/test_TH_1a.py::test_benchmark_ratio_in_band"
+  ],
+  "error_tests": [
+   "tests/test_station.py::test_c_openmc_geometry_matches_params",
+   "tests/test_station.py::test_d_smoke_run_exits_zero"
+  ],
+  "error_cause": "Docker Desktop engine returned HTTP 500 on /containers/json for the whole run; subprocess timeouts at 170 s in tests/test_station.py setup. Not restarted: foreign containers (acc_u1q_*) run on that engine.",
+  "failed_equals_expected": true,
+  "tagged": false
+ }
+}

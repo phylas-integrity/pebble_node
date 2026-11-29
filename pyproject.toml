@@ -1,0 +1,19 @@
+[project]
+name = "pebble-node"
+version = "0.1.0"
+description = "Toy-scale pebble-bed burnup measurement chain: inventory, detector response, amortised posteriors, monitoring"
+readme = "README.md"
+requires-python = ">=3.11"
+# Runtime dependencies are pinned in requirements.txt (PyTorch CPU wheels need an extra index).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E731"]

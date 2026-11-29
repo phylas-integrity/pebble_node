@@ -1,0 +1,11 @@
+{
+ "conformal_q": 1.520579906822896,
+ "n_cal_pebbles": 1050,
+ "gauss_q": 1.6449,
+ "epochs": 48,
+ "best_cal_nll": 2.2444813202190574,
+ "train_rows": 36054,
+ "k_aug": 6,
+ "cal_nll_in_interval": 2.2444813202190574,
+ "runtime_s": 784.8409316539764
+}

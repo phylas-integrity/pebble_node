@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<geometry>
+  <cell id="1" name="pebble_0_fuel" material="1" region="-8" universe="1"/>
+  <cell id="2" name="pebble_0_shell" material="1" region="-7 8" universe="1"/>
+  <cell id="3" name="floor_concrete" material="7" region="5 -10 1 -2 3 -4" universe="1"/>
+  <cell id="4" name="tally_bench" material="8" region="-9" universe="1"/>
+  <cell id="5" name="air" material="8" region="10 -6 1 -2 3 -4 7 9" universe="1"/>
+  <surface id="1" type="x-plane" boundary="vacuum" coeffs="-200.0"/>
+  <surface id="2" type="x-plane" boundary="vacuum" coeffs="200.0"/>
+  <surface id="3" type="y-plane" boundary="vacuum" coeffs="-200.0"/>
+  <surface id="4" type="y-plane" boundary="vacuum" coeffs="200.0"/>
+  <surface id="5" type="z-plane" boundary="vacuum" coeffs="-120.0"/>
+  <surface id="6" type="z-plane" boundary="vacuum" coeffs="200.0"/>
+  <surface id="7" type="sphere" coeffs="0.0 0.0 0.0 3.0"/>
+  <surface id="8" type="sphere" coeffs="0.0 0.0 0.0 2.5"/>
+  <surface id="9" type="sphere" coeffs="100.0 0.0 0.0 3.13"/>
+  <surface id="10" type="z-plane" coeffs="-100.0"/>
+</geometry>

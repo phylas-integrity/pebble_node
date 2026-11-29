@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# LaTeX byproducts
+*.aux
+*.out
+*.toc
+*.synctex.gz
+
+# Run logs
+*.log
+
+# Downloaded data and large caches (fetched or regenerated, never committed)
+logs/T1.1/dl/
+*traincache*.npz
+
+# Local tooling
+.claude/
+CLAUDE.md
+AGENTS.md
+.vscode/
+.idea/

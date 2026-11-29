@@ -1,0 +1,90 @@
+{
+ "hls4ml": "1.3.0",
+ "backend": "Vivado",
+ "io_type": "io_parallel",
+ "strategy": "Latency",
+ "reuse_factor": 1,
+ "frontend": "pytorch",
+ "variants": {
+  "x20_6_trn_wrap": {
+   "type": "ap_fixed<20,6>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<20,6,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<20,6,TRN,WRAP,0>",
+     "weight": "fixed<20,6,TRN,WRAP,0>",
+     "bias": "fixed<20,6,TRN,WRAP,0>",
+     "accum": "fixed<20,6,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<20,6,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<20,6,TRN,WRAP,0>",
+     "weight": "fixed<20,6,TRN,WRAP,0>",
+     "bias": "fixed<20,6,TRN,WRAP,0>",
+     "accum": "fixed<20,6,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<20,6,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<20,6,TRN,WRAP,0>",
+     "weight": "fixed<20,6,TRN,WRAP,0>",
+     "bias": "fixed<20,6,TRN,WRAP,0>",
+     "accum": "fixed<20,6,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 397.3960075378418,
+   "max_abs_mu_diff_vs_f32": 0.006677031517028809
+  },
+  "x24_6_trn_wrap": {
+   "type": "ap_fixed<24,6>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<24,6,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<24,6,TRN,WRAP,0>",
+     "weight": "fixed<24,6,TRN,WRAP,0>",
+     "bias": "fixed<24,6,TRN,WRAP,0>",
+     "accum": "fixed<24,6,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<24,6,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<24,6,TRN,WRAP,0>",
+     "weight": "fixed<24,6,TRN,WRAP,0>",
+     "bias": "fixed<24,6,TRN,WRAP,0>",
+     "accum": "fixed<24,6,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<24,6,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<24,6,TRN,WRAP,0>",
+     "weight": "fixed<24,6,TRN,WRAP,0>",
+     "bias": "fixed<24,6,TRN,WRAP,0>",
+     "accum": "fixed<24,6,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 90.87073516845703,
+   "max_abs_mu_diff_vs_f32": 0.0004018545150756836
+  }
+ }
+}

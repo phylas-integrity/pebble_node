@@ -1,0 +1,473 @@
+{
+ "task": "T6.1",
+ "scale": "toy",
+ "lane": "monitoring",
+ "design": "monitoring/t6_1/DESIGN.md",
+ "design_params": {
+  "sigma_s_check": 0.02,
+  "count_time_s": 20,
+  "k": 0.09220415580987537,
+  "mean_z_shift_5pct": 0.18440831161975074,
+  "target_fpr_selection": 0.08,
+  "fpr_limit": 0.1,
+  "tpr_limit": 0.95,
+  "n_sel_days": 3000,
+  "n_val_days": 8000,
+  "n_tpr_streams": 20000,
+  "n_bootstrap": 2000,
+  "h_grid_min": 2.0,
+  "h_grid_max": 400.0,
+  "h_grid_step": 0.25,
+  "ref_noise_draws": 20,
+  "ref_m": [
+   148.20392729179648,
+   384.4654904267718,
+   615.6649192494602,
+   847.0869233320568,
+   1116.7005258179142,
+   1506.607423734251
+  ],
+  "ref_sd": [
+   85.58469145629816,
+   128.05779425371483,
+   160.58867571078426,
+   189.03935822951894,
+   219.0797953304681,
+   151.49231094060576
+  ],
+  "count_bias_fit": [
+   -0.021685648203927387,
+   9.33985585312252
+  ],
+  "count_var_fit": [
+   0.9437447609040852,
+   170.73329544342258
+  ],
+  "n_stream_rows": 3471,
+  "n_ref_rows": 6009,
+  "offsets": [
+   0.03,
+   0.05,
+   0.1
+  ],
+  "throughputs": [
+   1020,
+   3800
+  ],
+  "cadence_hours": {
+   "1/h": 1.0,
+   "1/shift": 8.0,
+   "1/day": 24.0
+  },
+  "ci_level": 0.95,
+  "n_generated_spectra_for_fit": 10000
+ },
+ "table": [
+  {
+   "throughput": 1020,
+   "cadence": "1/h",
+   "interval_pebbles": 42,
+   "h": 19.0,
+   "fpr_selection_per_day": 0.07366666666666667,
+   "fpr_per_day": 0.0725,
+   "fpr_ci": [
+    0.06671899874162229,
+    0.07864784516661627
+   ],
+   "frac_days_with_alarm": 0.070625,
+   "frac_days_ci": [
+    0.06521447907398521,
+    0.07644769475014442
+   ],
+   "n_alarms": 580,
+   "offsets": [
+    {
+     "offset": 0.03,
+     "n_detected": 136,
+     "tpr": 0.0068,
+     "tpr_ci": [
+      0.005751919028724802,
+      0.008037512297306093
+     ],
+     "delay_mean_pebbles": 23.220588235294116,
+     "delay_ci": [
+      21.551286764705882,
+      24.897426470588236
+     ],
+     "delay_median_pebbles": 24.0
+    },
+    {
+     "offset": 0.05,
+     "n_detected": 274,
+     "tpr": 0.0137,
+     "tpr_ci": [
+      0.012179802059975245,
+      0.0154069790711051
+     ],
+     "delay_mean_pebbles": 24.266423357664234,
+     "delay_ci": [
+      23.072992700729927,
+      25.37956204379562
+     ],
+     "delay_median_pebbles": 25.5
+    },
+    {
+     "offset": 0.1,
+     "n_detected": 1355,
+     "tpr": 0.06775,
+     "tpr_ci": [
+      0.0643492882383007,
+      0.07131673303233367
+     ],
+     "delay_mean_pebbles": 25.865682656826568,
+     "delay_ci": [
+      25.46049815498155,
+      26.28708487084871
+     ],
+     "delay_median_pebbles": 27.0
+    }
+   ]
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/shift",
+   "interval_pebbles": 340,
+   "h": 45.5,
+   "fpr_selection_per_day": 0.07966666666666666,
+   "fpr_per_day": 0.079625,
+   "fpr_ci": [
+    0.07356082533705001,
+    0.08605578847854765
+   ],
+   "frac_days_with_alarm": 0.07725,
+   "frac_days_ci": [
+    0.0716001668574171,
+    0.0833056473705906
+   ],
+   "n_alarms": 637,
+   "offsets": [
+    {
+     "offset": 0.03,
+     "n_detected": 1153,
+     "tpr": 0.05765,
+     "tpr_ci": [
+      0.054503813880702696,
+      0.0609660866608013
+     ],
+     "delay_mean_pebbles": 165.61578490893322,
+     "delay_ci": [
+      161.10522549869904,
+      169.81359496964438
+     ],
+     "delay_median_pebbles": 170.0
+    },
+    {
+     "offset": 0.05,
+     "n_detected": 2831,
+     "tpr": 0.14155,
+     "tpr_ci": [
+      0.13678762805607667,
+      0.1464500476511735
+     ],
+     "delay_mean_pebbles": 169.7806428823737,
+     "delay_ci": [
+      167.13782232426703,
+      172.26256623101378
+     ],
+     "delay_median_pebbles": 169.0
+    },
+    {
+     "offset": 0.1,
+     "n_detected": 9993,
+     "tpr": 0.49965,
+     "tpr_ci": [
+      0.4927210878841214,
+      0.5065790465460573
+     ],
+     "delay_mean_pebbles": 136.9658761132793,
+     "delay_ci": [
+      135.83741869308517,
+      138.0163789652757
+     ],
+     "delay_median_pebbles": 131.0
+    }
+   ]
+  },
+  {
+   "throughput": 1020,
+   "cadence": "1/day",
+   "interval_pebbles": 1020,
+   "h": 66.75,
+   "fpr_selection_per_day": 0.07933333333333334,
+   "fpr_per_day": 0.079625,
+   "fpr_ci": [
+    0.07356082533705001,
+    0.08605578847854765
+   ],
+   "frac_days_with_alarm": 0.079125,
+   "frac_days_ci": [
+    0.07340979343528106,
+    0.08524422090703176
+   ],
+   "n_alarms": 637,
+   "offsets": [
+    {
+     "offset": 0.03,
+     "n_detected": 2850,
+     "tpr": 0.1425,
+     "tpr_ci": [
+      0.13772394885535202,
+      0.14741336196998464
+     ],
+     "delay_mean_pebbles": 415.5908771929825,
+     "delay_ci": [
+      407.75837719298244,
+      423.6336140350877
+     ],
+     "delay_median_pebbles": 400.0
+    },
+    {
+     "offset": 0.05,
+     "n_detected": 6399,
+     "tpr": 0.31995,
+     "tpr_ci": [
+      0.31352034348765295,
+      0.3264488112371076
+     ],
+     "delay_mean_pebbles": 396.01328332551964,
+     "delay_ci": [
+      391.46887013595875,
+      400.4629082669167
+     ],
+     "delay_median_pebbles": 376.0
+    },
+    {
+     "offset": 0.1,
+     "n_detected": 14656,
+     "tpr": 0.7328,
+     "tpr_ci": [
+      0.726623013906621,
+      0.7388875708202647
+     ],
+     "delay_mean_pebbles": 244.0515829694323,
+     "delay_ci": [
+      242.16415461244543,
+      245.9603404748908
+     ],
+     "delay_median_pebbles": 223.0
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/h",
+   "interval_pebbles": 158,
+   "h": 39.25,
+   "fpr_selection_per_day": 0.08,
+   "fpr_per_day": 0.080125,
+   "fpr_ci": [
+    0.07404143899359188,
+    0.0865751598329245
+   ],
+   "frac_days_with_alarm": 0.077125,
+   "frac_days_ci": [
+    0.07147956061064584,
+    0.08317637360974153
+   ],
+   "n_alarms": 641,
+   "offsets": [
+    {
+     "offset": 0.03,
+     "n_detected": 217,
+     "tpr": 0.01085,
+     "tpr_ci": [
+      0.0095052286402719,
+      0.012382647136548892
+     ],
+     "delay_mean_pebbles": 93.23502304147465,
+     "delay_ci": [
+      87.86624423963134,
+      98.03652073732717
+     ],
+     "delay_median_pebbles": 97.0
+    },
+    {
+     "offset": 0.05,
+     "n_detected": 630,
+     "tpr": 0.0315,
+     "tpr_ci": [
+      0.029167804107873164,
+      0.03401214028840721
+     ],
+     "delay_mean_pebbles": 93.67301587301587,
+     "delay_ci": [
+      91.25214285714286,
+      96.08416666666666
+     ],
+     "delay_median_pebbles": 94.0
+    },
+    {
+     "offset": 0.1,
+     "n_detected": 4144,
+     "tpr": 0.2072,
+     "tpr_ci": [
+      0.20163931554120723,
+      0.21287314490539017
+     ],
+     "delay_mean_pebbles": 90.20270270270271,
+     "delay_ci": [
+      89.3370958011583,
+      91.02484314671814
+     ],
+     "delay_median_pebbles": 90.0
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/shift",
+   "interval_pebbles": 1267,
+   "h": 116.75,
+   "fpr_selection_per_day": 0.07166666666666667,
+   "fpr_per_day": 0.078625,
+   "fpr_ci": [
+    0.07259978154241205,
+    0.08501686267733499
+   ],
+   "frac_days_with_alarm": 0.07625,
+   "frac_days_ci": [
+    0.07063544334691114,
+    0.08227133082013384
+   ],
+   "n_alarms": 629,
+   "offsets": [
+    {
+     "offset": 0.03,
+     "n_detected": 1327,
+     "tpr": 0.06635,
+     "tpr_ci": [
+      0.06298312583751518,
+      0.06988343315383379
+     ],
+     "delay_mean_pebbles": 619.6706857573474,
+     "delay_ci": [
+      604.9680293896006,
+      634.2678033157498
+     ],
+     "delay_median_pebbles": 631.0
+    },
+    {
+     "offset": 0.05,
+     "n_detected": 3716,
+     "tpr": 0.1858,
+     "tpr_ci": [
+      0.18047001453865424,
+      0.19125066535315216
+     ],
+     "delay_mean_pebbles": 615.5075349838536,
+     "delay_ci": [
+      607.856377825619,
+      623.4663684068892
+     ],
+     "delay_median_pebbles": 609.0
+    },
+    {
+     "offset": 0.1,
+     "n_detected": 12372,
+     "tpr": 0.6186,
+     "tpr_ci": [
+      0.6118459514361428,
+      0.6253084959376057
+     ],
+     "delay_mean_pebbles": 422.37221144519884,
+     "delay_ci": [
+      419.5625747655997,
+      425.3840042030391
+     ],
+     "delay_median_pebbles": 400.0
+    }
+   ]
+  },
+  {
+   "throughput": 3800,
+   "cadence": "1/day",
+   "interval_pebbles": 3800,
+   "h": 176.0,
+   "fpr_selection_per_day": 0.079,
+   "fpr_per_day": 0.08125,
+   "fpr_ci": [
+    0.0751230397397192,
+    0.0877435258665675
+   ],
+   "frac_days_with_alarm": 0.08,
+   "frac_days_ci": [
+    0.07425462209199234,
+    0.08614855230366288
+   ],
+   "n_alarms": 650,
+   "offsets": [
+    {
+     "offset": 0.03,
+     "n_detected": 3045,
+     "tpr": 0.15225,
+     "tpr_ci": [
+      0.14733768141899234,
+      0.15729588456565335
+     ],
+     "delay_mean_pebbles": 1483.5215106732348,
+     "delay_ci": [
+      1456.5132758620691,
+      1511.7815188834152
+     ],
+     "delay_median_pebbles": 1422.0
+    },
+    {
+     "offset": 0.05,
+     "n_detected": 7365,
+     "tpr": 0.36825,
+     "tpr_ci": [
+      0.36159114713981894,
+      0.37495945622028776
+     ],
+     "delay_mean_pebbles": 1344.90916496945,
+     "delay_ci": [
+      1329.9426137135097,
+      1359.7144399185336
+     ],
+     "delay_median_pebbles": 1246.0
+    },
+    {
+     "offset": 0.1,
+     "n_detected": 16195,
+     "tpr": 0.80975,
+     "tpr_ci": [
+      0.804250962442032,
+      0.8151300668498616
+     ],
+     "delay_mean_pebbles": 707.9531954306885,
+     "delay_ci": [
+      703.2618910157456,
+      712.9636261191725
+     ],
+     "delay_median_pebbles": 654.0
+    }
+   ]
+  }
+ ],
+ "meets_criterion": {
+  "1/h": false,
+  "1/shift": false,
+  "1/day": false
+ },
+ "named_cadence": null,
+ "acceptance": {
+  "passed": true,
+  "achievable": false,
+  "named_cadence": null,
+  "criterion": "TPR>=0.95 at 5% and FPR upper 95% bound <=0.1/day at both 1020 and 3800 pebbles/day",
+  "note": "passed=true means the table is complete and the verdict (named or not achievable) is reported honestly"
+ },
+ "runtime_s": 176.46374917030334,
+ "spectrum_model": "unreconciled",
+ "spectrum_model_note": "R3.2 failed (commit 1defbe2): Nabielek Table-1 absolute counts 2.85-17.52x the paper; relative uncertainty in band"
+}

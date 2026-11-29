@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<tallies>
+  <!--xz_10cm-->
+  <mesh id="1" name="xz_10cm">
+    <dimension>89 1 40</dimension>
+    <lower_left>-421.45 -5.0 -140.0</lower_left>
+    <upper_right>468.55 5.0 260.0</upper_right>
+  </mesh>
+  <filter id="1" type="cell">
+    <bins>50</bins>
+  </filter>
+  <filter id="8" type="particle">
+    <bins>photon</bins>
+  </filter>
+  <filter id="7" type="energy">
+    <bins>1000.0 100000.0 640000.0 670000.0 10000000.0</bins>
+  </filter>
+  <filter id="2" type="cell">
+    <bins>51</bins>
+  </filter>
+  <filter id="3" type="cell">
+    <bins>52</bins>
+  </filter>
+  <filter id="4" type="cell">
+    <bins>53</bins>
+  </filter>
+  <filter id="5" type="cell">
+    <bins>54</bins>
+  </filter>
+  <filter id="6" type="cell">
+    <bins>55</bins>
+  </filter>
+  <filter id="9" type="mesh">
+    <bins>1</bins>
+  </filter>
+  <tally id="1" name="flux_P1">
+    <filters>1 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="2" name="fluxE_P1">
+    <filters>1 8 7</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="3" name="flux_P2">
+    <filters>2 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="4" name="fluxE_P2">
+    <filters>2 8 7</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="5" name="flux_P3">
+    <filters>3 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="6" name="fluxE_P3">
+    <filters>3 8 7</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="7" name="flux_P4_equipment_room">
+    <filters>4 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="8" name="fluxE_P4_equipment_room">
+    <filters>4 8 7</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="9" name="flux_P5">
+    <filters>5 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="10" name="fluxE_P5">
+    <filters>5 8 7</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="11" name="flux_P4b">
+    <filters>6 8</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="12" name="fluxE_P4b">
+    <filters>6 8 7</filters>
+    <scores>flux</scores>
+  </tally>
+  <tally id="13" name="mesh_xz_flux">
+    <filters>9 8</filters>
+    <scores>flux</scores>
+  </tally>
+</tallies>

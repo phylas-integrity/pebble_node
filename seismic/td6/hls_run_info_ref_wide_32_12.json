@@ -1,0 +1,50 @@
+{
+ "hls4ml": "1.3.0",
+ "backend": "Vivado",
+ "io_type": "io_parallel",
+ "strategy": "Latency",
+ "reuse_factor": 1,
+ "frontend": "pytorch",
+ "variants": {
+  "ref_wide_32_12": {
+   "type": "ap_fixed<32,12>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<32,12,TRN,WRAP,0>",
+     "weight": "fixed<32,12,TRN,WRAP,0>",
+     "bias": "fixed<32,12,TRN,WRAP,0>",
+     "accum": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<32,12,TRN,WRAP,0>",
+     "weight": "fixed<32,12,TRN,WRAP,0>",
+     "bias": "fixed<32,12,TRN,WRAP,0>",
+     "accum": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<32,12,TRN,WRAP,0>",
+     "weight": "fixed<32,12,TRN,WRAP,0>",
+     "bias": "fixed<32,12,TRN,WRAP,0>",
+     "accum": "fixed<32,12,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 189.37693977355957,
+   "max_abs_mu_diff_vs_f32": 9.572505950927734e-05
+  }
+ }
+}

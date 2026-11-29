@@ -1,0 +1,268 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.7.0
+rootdir: ..\_pn_freeze_clone
+collected 141 items
+
+tests\test_R3_1.py .....                                                 [  3%]
+tests\test_R3_2.py ..F                                                   [  5%]
+tests\test_R3_3.py ....F.                                                [  9%]
+tests\test_T1_1.py ...........                                           [ 17%]
+tests\test_T1_2.py ........                                              [ 23%]
+tests\test_T1_3.py ..................                                    [ 36%]
+tests\test_T2_1.py ...                                                   [ 38%]
+tests\test_T2_2.py .FF.FF.F                                              [ 43%]
+tests\test_T3_1.py ...F                                                  [ 46%]
+tests\test_T4_1.py ........                                              [ 52%]
+tests\test_T4_2.py ..                                                    [ 53%]
+tests\test_T5_1.py ......                                                [ 58%]
+tests\test_T5_2.py .......                                               [ 63%]
+tests\test_T6_1.py ....                                                  [ 65%]
+tests\test_T6_2.py ..........                                            [ 73%]
+tests\test_T7_1.py .....                                                 [ 76%]
+tests\test_TD_1.py ....                                                  [ 79%]
+tests\test_TD_6.py .......                                               [ 84%]
+tests\test_TH_1a.py F..                                                  [ 86%]
+tests\test_TH_3.py ........                                              [ 92%]
+tests\test_import_isolation.py .                                         [ 92%]
+tests\test_orphans.py .                                                  [ 93%]
+tests\test_station.py ...EE....                                          [100%]
+
+=================================== ERRORS ====================================
+___________ ERROR at setup of test_c_openmc_geometry_matches_params ___________
+
+    @pytest.fixture(scope="module")
+    def xml_dir():
+>       r = _docker("test_gen", "python3 openmc_station.py --variant station --out xml/station", 170)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_station.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_station.py:30: in _docker
+    return subprocess.run([bash, sh, name, cmd], capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:1219: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: 1 args: ['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\U...>
+input = None, endtime = 84934.954477, orig_timeout = 170
+
+    def _communicate(self, input, endtime, orig_timeout):
+        # Start reader threads feeding into a list hanging off of this
+        # object, unless they've already been started.
+        if self.stdout and not hasattr(self, "_stdout_buff"):
+            self._stdout_buff = []
+            self.stdout_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stdout, self._stdout_buff))
+            self.stdout_thread.daemon = True
+            self.stdout_thread.start()
+        if self.stderr and not hasattr(self, "_stderr_buff"):
+            self._stderr_buff = []
+            self.stderr_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stderr, self._stderr_buff))
+            self.stderr_thread.daemon = True
+            self.stderr_thread.start()
+    
+        if self.stdin:
+            self._stdin_write(input)
+    
+        # Wait for the reader threads, or time out.  If we time out, the
+        # threads remain reading and the fds left open in case the user
+        # calls communicate again.
+        if self.stdout is not None:
+            self.stdout_thread.join(self._remaining_time(endtime))
+            if self.stdout_thread.is_alive():
+>               raise TimeoutExpired(self.args, orig_timeout)
+E               subprocess.TimeoutExpired: Command '['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\Users\\visha\\Downloads\\r_and_d\\_pn_freeze_clone\\hardware_env\\station\\run_openmc.sh', 'test_gen', 'python3 openmc_station.py --variant station --out xml/station']' timed out after 170 seconds
+
+C:\Python313\Lib\subprocess.py:1640: TimeoutExpired
+________________ ERROR at setup of test_d_smoke_run_exits_zero ________________
+
+    @pytest.fixture(scope="module")
+    def xml_dir():
+>       r = _docker("test_gen", "python3 openmc_station.py --variant station --out xml/station", 170)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_station.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_station.py:30: in _docker
+    return subprocess.run([bash, sh, name, cmd], capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:1219: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: 1 args: ['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\U...>
+input = None, endtime = 84934.954477, orig_timeout = 170
+
+    def _communicate(self, input, endtime, orig_timeout):
+        # Start reader threads feeding into a list hanging off of this
+        # object, unless they've already been started.
+        if self.stdout and not hasattr(self, "_stdout_buff"):
+            self._stdout_buff = []
+            self.stdout_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stdout, self._stdout_buff))
+            self.stdout_thread.daemon = True
+            self.stdout_thread.start()
+        if self.stderr and not hasattr(self, "_stderr_buff"):
+            self._stderr_buff = []
+            self.stderr_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stderr, self._stderr_buff))
+            self.stderr_thread.daemon = True
+            self.stderr_thread.start()
+    
+        if self.stdin:
+            self._stdin_write(input)
+    
+        # Wait for the reader threads, or time out.  If we time out, the
+        # threads remain reading and the fds left open in case the user
+        # calls communicate again.
+        if self.stdout is not None:
+            self.stdout_thread.join(self._remaining_time(endtime))
+            if self.stdout_thread.is_alive():
+>               raise TimeoutExpired(self.args, orig_timeout)
+E               subprocess.TimeoutExpired: Command '['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\Users\\visha\\Downloads\\r_and_d\\_pn_freeze_clone\\hardware_env\\station\\run_openmc.sh', 'test_gen', 'python3 openmc_station.py --variant station --out xml/station']' timed out after 170 seconds
+
+C:\Python313\Lib\subprocess.py:1640: TimeoutExpired
+================================== FAILURES ===================================
+___________________ test_ACCEPT_every_row_in_band_or_cited ____________________
+
+    def test_ACCEPT_every_row_in_band_or_cited():
+        rows = list(csv.DictReader(open(CSV, encoding='utf-8')))
+        bad = []
+        for r in rows:
+            ok = LO <= float(r['ratio_after']) <= HI
+            assert (r['in_band'] == 'True') == ok, r['line']
+            if not ok and not r['setup_difference_citation'].strip():
+                bad.append((r['line'], float(r['ratio_after'])))
+>       assert not bad, 'R3.2 failed, ratios outside [%s, %s] without a cited setup difference: %s' % (LO, HI, bad)
+E       AssertionError: R3.2 failed, ratios outside [0.7, 1.4] without a cited setup difference: [('Nb97 657.9 keV', 7.00028328552597), ('Ba137m 661.6 keV', 2.8509946113578124), ('Ce143 664.6 keV', 6.727275820529878), ('I132 667.7 keV', 17.519935332491514)]
+E       assert not [('Nb97 657.9 keV', 7.00028328552597), ('Ba137m 661.6 keV', 2.8509946113578124), ('Ce143 664.6 keV', 6.727275820529878), ('I132 667.7 keV', 17.519935332491514)]
+
+tests\test_R3_2.py:36: AssertionError
+___________________ test_ACCEPT_coverage_in_band_every_pass ___________________
+
+    def test_ACCEPT_coverage_in_band_every_pass():
+        """Acceptance: 90% coverage in [0.87, 0.93] at every pass 1-6 (fails while T3.1 is failed)."""
+        bad = {k: R["results"][k]["coverage_refit"][0] for k in ["pass_%d" % i for i in range(1, 7)]
+               if not (BAND[0] <= R["results"][k]["coverage_refit"][0] <= BAND[1])}
+>       assert not bad, f"coverage out of [0.87, 0.93]: {bad}"
+E       AssertionError: coverage out of [0.87, 0.93]: {'pass_1': 0.9304123711340206}
+E       assert not {'pass_1': 0.9304123711340206}
+
+tests\test_R3_3.py:37: AssertionError
+_________________________ test_coverage_in_band[0.70] _________________________
+
+s = '0.70'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) <= float(P["q"]) * P[f"sigma_{s}"])
+>       assert 0.87 <= cov <= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.4944 at sensitivity 0.70
+E       assert 0.87 <= np.float64(0.4944471269917914)
+
+tests\test_T2_2.py:18: AssertionError
+_________________________ test_coverage_in_band[0.85] _________________________
+
+s = '0.85'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) <= float(P["q"]) * P[f"sigma_{s}"])
+>       assert 0.87 <= cov <= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.8537 at sensitivity 0.85
+E       assert 0.87 <= np.float64(0.8536938676967648)
+
+tests\test_T2_2.py:18: AssertionError
+_________________________ test_coverage_in_band[1.15] _________________________
+
+s = '1.15'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) <= float(P["q"]) * P[f"sigma_{s}"])
+>       assert 0.87 <= cov <= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.8691 at sensitivity 1.15
+E       assert 0.87 <= np.float64(0.8691453404152584)
+
+tests\test_T2_2.py:18: AssertionError
+_________________________ test_coverage_in_band[1.30] _________________________
+
+s = '1.30'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) <= float(P["q"]) * P[f"sigma_{s}"])
+>       assert 0.87 <= cov <= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.7726 at sensitivity 1.30
+E       assert 0.87 <= np.float64(0.7725736359246741)
+
+tests\test_T2_2.py:18: AssertionError
+________________________ test_nll_better_than_t21_mean ________________________
+
+    def test_nll_better_than_t21_mean():
+        p = os.path.join(ROOT, "results", "T2.1.json")
+        if not os.path.exists(p):
+            pytest.skip("results/T2.1.json not yet written")
+        ref = json.load(open(p))["nll_test_mean_over_five"]
+        nll = np.mean([np.mean(0.5 * (np.log(2 * np.pi * P[f"sigma_{s}"] ** 2) + ((P[f"y_{s}"] - P[f"mu_{s}"]) / P[f"sigma_{s}"]) ** 2)) for s in SENS])
+>       assert nll < ref, f"{nll:.4f} vs T2.1 {ref:.4f}"
+E       AssertionError: 2.9333 vs T2.1 1.9571
+E       assert np.float64(2.9332649010249505) < 1.957099906054958
+
+tests\test_T2_2.py:32: AssertionError
+______________ test_ACCEPT_width_reduction_and_coverage_in_band _______________
+
+    def test_ACCEPT_width_reduction_and_coverage_in_band():
+        """conductor addition: the acceptance itself (fails while T3.1 fails). test_acceptance_recomputed checks the verdict is
+        computed correctly; this test checks the verdict is a pass."""
+        a = R["acceptance"]
+        assert a["pooled_width_ratio_ci_upper_below_1"], "no width reduction"
+>       assert a["seq_coverage_in_band_all_groups"], f"sequential coverage out of [0.87, 0.93] in {a['failing_groups']}"
+E       AssertionError: sequential coverage out of [0.87, 0.93] in ['pass_1', 'pass_6']
+E       assert False
+
+tests\test_T3_1.py:52: AssertionError
+________________________ test_benchmark_ratio_in_band _________________________
+
+    def test_benchmark_ratio_in_band():
+        b = J('benchmark.json')
+        assert b['scale'] == 'toy'
+>       assert 0.5 <= b['gate_result']['ratio_to_S5'] <= 2.0, 'ornl_benchmark outside [0.5, 2] of S5: stop condition'
+E       AssertionError: ornl_benchmark outside [0.5, 2] of S5: stop condition
+E       assert 2.4604295364085913 <= 2.0
+
+tests\test_TH_1a.py:12: AssertionError
+============================== warnings summary ===============================
+tests/test_T5_1.py::test_recompute_v2_dynamic_cell
+  C:\pn_freeze\v\Lib\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+    device=storage.device,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: C:\pn_freeze\f9b_junit.xml ----------------
+=========================== short test summary info ===========================
+FAILED tests/test_R3_2.py::test_ACCEPT_every_row_in_band_or_cited - Assertion...
+FAILED tests/test_R3_3.py::test_ACCEPT_coverage_in_band_every_pass - Assertio...
+FAILED tests/test_T2_2.py::test_coverage_in_band[0.70] - AssertionError: cove...
+FAILED tests/test_T2_2.py::test_coverage_in_band[0.85] - AssertionError: cove...
+FAILED tests/test_T2_2.py::test_coverage_in_band[1.15] - AssertionError: cove...
+FAILED tests/test_T2_2.py::test_coverage_in_band[1.30] - AssertionError: cove...
+FAILED tests/test_T2_2.py::test_nll_better_than_t21_mean - AssertionError: 2....
+FAILED tests/test_T3_1.py::test_ACCEPT_width_reduction_and_coverage_in_band
+FAILED tests/test_TH_1a.py::test_benchmark_ratio_in_band - AssertionError: or...
+ERROR tests/test_station.py::test_c_openmc_geometry_matches_params - subproce...
+ERROR tests/test_station.py::test_d_smoke_run_exits_zero - subprocess.Timeout...
+======= 9 failed, 130 passed, 1 warning, 2 errors in 1088.99s (0:18:08) =======

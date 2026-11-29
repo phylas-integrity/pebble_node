@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="9" skipped="0" tests="141" time="1088.960" timestamp="2026-11-04T13:58:39.454367-08:00" hostname="VISH-IQLAND"><testcase classname="tests.test_R3_1" name="test_design_predates_results" time="0.002" /><testcase classname="tests.test_R3_1" name="test_schema" time="0.820" /><testcase classname="tests.test_R3_1" name="test_mean_and_reference" time="0.157" /><testcase classname="tests.test_R3_1" name="test_verdict_rule" time="0.001" /><testcase classname="tests.test_R3_1" name="test_report_numbers_traceable" time="0.104" /><testcase classname="tests.test_R3_2" name="test_compare_csv_exists_and_has_columns" time="0.072" /><testcase classname="tests.test_R3_2" name="test_results_json_has_scale" time="0.059" /><testcase classname="tests.test_R3_2" name="test_ACCEPT_every_row_in_band_or_cited" time="0.002"><failure message="AssertionError: R3.2 failed, ratios outside [0.7, 1.4] without a cited setup difference: [('Nb97 657.9 keV', 7.00028328552597), ('Ba137m 661.6 keV', 2.8509946113578124), ('Ce143 664.6 keV', 6.727275820529878), ('I132 667.7 keV', 17.519935332491514)]&#10;assert not [('Nb97 657.9 keV', 7.00028328552597), ('Ba137m 661.6 keV', 2.8509946113578124), ('Ce143 664.6 keV', 6.727275820529878), ('I132 667.7 keV', 17.519935332491514)]">def test_ACCEPT_every_row_in_band_or_cited():
+        rows = list(csv.DictReader(open(CSV, encoding='utf-8')))
+        bad = []
+        for r in rows:
+            ok = LO &lt;= float(r['ratio_after']) &lt;= HI
+            assert (r['in_band'] == 'True') == ok, r['line']
+            if not ok and not r['setup_difference_citation'].strip():
+                bad.append((r['line'], float(r['ratio_after'])))
+&gt;       assert not bad, 'R3.2 failed, ratios outside [%s, %s] without a cited setup difference: %s' % (LO, HI, bad)
+E       AssertionError: R3.2 failed, ratios outside [0.7, 1.4] without a cited setup difference: [('Nb97 657.9 keV', 7.00028328552597), ('Ba137m 661.6 keV', 2.8509946113578124), ('Ce143 664.6 keV', 6.727275820529878), ('I132 667.7 keV', 17.519935332491514)]
+E       assert not [('Nb97 657.9 keV', 7.00028328552597), ('Ba137m 661.6 keV', 2.8509946113578124), ('Ce143 664.6 keV', 6.727275820529878), ('I132 667.7 keV', 17.519935332491514)]
+
+tests\test_R3_2.py:36: AssertionError</failure></testcase><testcase classname="tests.test_R3_3" name="test_json_schema" time="0.512" /><testcase classname="tests.test_R3_3" name="test_condition_consistent" time="0.001" /><testcase classname="tests.test_R3_3" name="test_diagnosis_predates_refit" time="0.001" /><testcase classname="tests.test_R3_3" name="test_verdict_matches_recorded" time="0.001" /><testcase classname="tests.test_R3_3" name="test_ACCEPT_coverage_in_band_every_pass" time="0.001"><failure message="AssertionError: coverage out of [0.87, 0.93]: {'pass_1': 0.9304123711340206}&#10;assert not {'pass_1': 0.9304123711340206}">def test_ACCEPT_coverage_in_band_every_pass():
+        """Acceptance: 90% coverage in [0.87, 0.93] at every pass 1-6 (fails while T3.1 is failed)."""
+        bad = {k: R["results"][k]["coverage_refit"][0] for k in ["pass_%d" % i for i in range(1, 7)]
+               if not (BAND[0] &lt;= R["results"][k]["coverage_refit"][0] &lt;= BAND[1])}
+&gt;       assert not bad, f"coverage out of [0.87, 0.93]: {bad}"
+E       AssertionError: coverage out of [0.87, 0.93]: {'pass_1': 0.9304123711340206}
+E       assert not {'pass_1': 0.9304123711340206}
+
+tests\test_R3_3.py:37: AssertionError</failure></testcase><testcase classname="tests.test_R3_3" name="test_completion_F6_matches_recompute" time="16.775" /><testcase classname="tests.test_T1_1" name="test_csv_shape_and_citations" time="1.029" /><testcase classname="tests.test_T1_1" name="test_no_em_dash_in_deliverables" time="0.824" /><testcase classname="tests.test_T1_1" name="test_json_fields" time="0.002" /><testcase classname="tests.test_T1_1" name="test_acceptance_recomputed_matches_json" time="0.006" /><testcase classname="tests.test_T1_1" name="test_acceptance_delivered_grid_interp_error_below_2pct" time="0.030" /><testcase classname="tests.test_T1_1" name="test_superseded_uniform_grid_check_recorded" time="0.002" /><testcase classname="tests.test_T1_1" name="test_validation_inet_formula_recorded" time="0.002" /><testcase classname="tests.test_T1_1" name="test_cooling_analytic_vs_ode" time="0.274" /><testcase classname="tests.test_T1_1" name="test_cs137_independent_estimate" time="0.005" /><testcase classname="tests.test_T1_1" name="test_validation_against_cited_pu239_shares" time="0.034" /><testcase classname="tests.test_T1_1" name="test_summary_numbers_traceable" time="0.208" /><testcase classname="tests.test_T1_2" name="test_cited_values_in_sources" time="0.101" /><testcase classname="tests.test_T1_2" name="test_fwhm_662_within_10pct_recomputed" time="0.532" /><testcase classname="tests.test_T1_2" name="test_json_consistent_with_code" time="0.078" /><testcase classname="tests.test_T1_2" name="test_npz_shapes_and_row_sums" time="0.052" /><testcase classname="tests.test_T1_2" name="test_klein_nishina_normalisation" time="0.409" /><testcase classname="tests.test_T1_2" name="test_kernel_features_662" time="5.741" /><testcase classname="tests.test_T1_2" name="test_dead_time_and_geometry" time="1.421" /><testcase classname="tests.test_T1_2" name="test_report_numbers_traceable" time="1.166" /><testcase classname="tests.test_T1_3" name="test_shape_and_poisson" time="479.961" /><testcase classname="tests.test_T1_3" name="test_ACCEPT_part1_cs137_within_1p5x_of_nabielek_paper_setup" time="48.363" /><testcase classname="tests.test_T1_3" name="test_INFO_T1_3b_inet_rsd_recorded_non_blocking" time="0.107" /><testcase classname="tests.test_T1_3" name="test_ACCEPT_json_flag_matches_and_is_true" time="0.131" /><testcase classname="tests.test_T1_3" name="test_table1_comparison_recomputed_from_generator" time="0.020" /><testcase classname="tests.test_T1_3" name="test_info_json_consistent_with_recompute" time="0.080" /><testcase classname="tests.test_T1_3" name="test_paper_estimator_unbiased_on_its_own_model" time="0.130" /><testcase classname="tests.test_T1_3" name="test_paper_approximation_crosscheck_fields" time="0.087" /><testcase classname="tests.test_T1_3" name="test_info_geometry_hits_cited_rate" time="0.010" /><testcase classname="tests.test_T1_3" name="test_h5_contents" time="0.349" /><testcase classname="tests.test_T1_3" name="test_diag_attribution_numbers_trace" time="0.204" /><testcase classname="tests.test_T1_3" name="test_report_numbers_trace" time="1.828" /><testcase classname="tests.test_T1_3" name="test_screened_list_matches_preregistered_criterion" time="7.848" /><testcase classname="tests.test_T1_3" name="test_info_short_lived_activity_sanity" time="0.003" /><testcase classname="tests.test_T1_3" name="test_estimator_never_reads_true_burnup" time="0.357" /><testcase classname="tests.test_T1_3" name="test_json_rework4_fields" time="0.007" /><testcase classname="tests.test_T1_3" name="test_ml_recovers_cs137_in_noise_free_limit" time="0.507" /><testcase classname="tests.test_T1_3" name="test_toy_tmpl_columns_match_estimator" time="8.647" /><testcase classname="tests.test_T2_1" name="test_json_schema" time="0.003" /><testcase classname="tests.test_T2_1" name="test_test_sets_ready" time="0.018" /><testcase classname="tests.test_T2_1" name="test_coverage_recomputed_in_band" time="0.369" /><testcase classname="tests.test_T2_2" name="test_param_count" time="0.138" /><testcase classname="tests.test_T2_2" name="test_coverage_in_band[0.70]" time="0.007"><failure message="AssertionError: coverage 0.4944 at sensitivity 0.70&#10;assert 0.87 &lt;= np.float64(0.4944471269917914)">s = '0.70'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) &lt;= float(P["q"]) * P[f"sigma_{s}"])
+&gt;       assert 0.87 &lt;= cov &lt;= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.4944 at sensitivity 0.70
+E       assert 0.87 &lt;= np.float64(0.4944471269917914)
+
+tests\test_T2_2.py:18: AssertionError</failure></testcase><testcase classname="tests.test_T2_2" name="test_coverage_in_band[0.85]" time="0.003"><failure message="AssertionError: coverage 0.8537 at sensitivity 0.85&#10;assert 0.87 &lt;= np.float64(0.8536938676967648)">s = '0.85'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) &lt;= float(P["q"]) * P[f"sigma_{s}"])
+&gt;       assert 0.87 &lt;= cov &lt;= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.8537 at sensitivity 0.85
+E       assert 0.87 &lt;= np.float64(0.8536938676967648)
+
+tests\test_T2_2.py:18: AssertionError</failure></testcase><testcase classname="tests.test_T2_2" name="test_coverage_in_band[1.00]" time="0.067" /><testcase classname="tests.test_T2_2" name="test_coverage_in_band[1.15]" time="0.067"><failure message="AssertionError: coverage 0.8691 at sensitivity 1.15&#10;assert 0.87 &lt;= np.float64(0.8691453404152584)">s = '1.15'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) &lt;= float(P["q"]) * P[f"sigma_{s}"])
+&gt;       assert 0.87 &lt;= cov &lt;= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.8691 at sensitivity 1.15
+E       assert 0.87 &lt;= np.float64(0.8691453404152584)
+
+tests\test_T2_2.py:18: AssertionError</failure></testcase><testcase classname="tests.test_T2_2" name="test_coverage_in_band[1.30]" time="0.003"><failure message="AssertionError: coverage 0.7726 at sensitivity 1.30&#10;assert 0.87 &lt;= np.float64(0.7725736359246741)">s = '1.30'
+
+    @pytest.mark.parametrize("s", SENS)
+    def test_coverage_in_band(s):
+        cov = np.mean(np.abs(P[f"y_{s}"] - P[f"mu_{s}"]) &lt;= float(P["q"]) * P[f"sigma_{s}"])
+&gt;       assert 0.87 &lt;= cov &lt;= 0.93, f"coverage {cov:.4f} at sensitivity {s}"
+E       AssertionError: coverage 0.7726 at sensitivity 1.30
+E       assert 0.87 &lt;= np.float64(0.7725736359246741)
+
+tests\test_T2_2.py:18: AssertionError</failure></testcase><testcase classname="tests.test_T2_2" name="test_json_consistent" time="0.017" /><testcase classname="tests.test_T2_2" name="test_nll_better_than_t21_mean" time="0.011"><failure message="AssertionError: 2.9333 vs T2.1 1.9571&#10;assert np.float64(2.9332649010249505) &lt; 1.957099906054958">def test_nll_better_than_t21_mean():
+        p = os.path.join(ROOT, "results", "T2.1.json")
+        if not os.path.exists(p):
+            pytest.skip("results/T2.1.json not yet written")
+        ref = json.load(open(p))["nll_test_mean_over_five"]
+        nll = np.mean([np.mean(0.5 * (np.log(2 * np.pi * P[f"sigma_{s}"] ** 2) + ((P[f"y_{s}"] - P[f"mu_{s}"]) / P[f"sigma_{s}"]) ** 2)) for s in SENS])
+&gt;       assert nll &lt; ref, f"{nll:.4f} vs T2.1 {ref:.4f}"
+E       AssertionError: 2.9333 vs T2.1 1.9571
+E       assert np.float64(2.9332649010249505) &lt; 1.957099906054958
+
+tests\test_T2_2.py:32: AssertionError</failure></testcase><testcase classname="tests.test_T3_1" name="test_json_schema" time="0.004" /><testcase classname="tests.test_T3_1" name="test_filter_reproduces_saved" time="0.099" /><testcase classname="tests.test_T3_1" name="test_acceptance_recomputed" time="0.107" /><testcase classname="tests.test_T3_1" name="test_ACCEPT_width_reduction_and_coverage_in_band" time="0.002"><failure message="AssertionError: sequential coverage out of [0.87, 0.93] in ['pass_1', 'pass_6']&#10;assert False">def test_ACCEPT_width_reduction_and_coverage_in_band():
+        """conductor addition: the acceptance itself (fails while T3.1 fails). test_acceptance_recomputed checks the verdict is
+        computed correctly; this test checks the verdict is a pass."""
+        a = R["acceptance"]
+        assert a["pooled_width_ratio_ci_upper_below_1"], "no width reduction"
+&gt;       assert a["seq_coverage_in_band_all_groups"], f"sequential coverage out of [0.87, 0.93] in {a['failing_groups']}"
+E       AssertionError: sequential coverage out of [0.87, 0.93] in ['pass_1', 'pass_6']
+E       assert False
+
+tests\test_T3_1.py:52: AssertionError</failure></testcase><testcase classname="tests.test_T4_1" name="test_json_schema" time="0.018" /><testcase classname="tests.test_T4_1" name="test_clusters_disjoint_and_many_splits" time="0.002" /><testcase classname="tests.test_T4_1" name="test_coverage_within_1pp_after_conformal_in_distribution" time="0.002" /><testcase classname="tests.test_T4_1" name="test_gaps_consistent_with_means" time="0.002" /><testcase classname="tests.test_T4_1" name="test_seismic_reproduces_96_4" time="0.002" /><testcase classname="tests.test_T4_1" name="test_decomposition_sums" time="0.001" /><testcase classname="tests.test_T4_1" name="test_report_numbers_traceable_and_figs" time="0.191" /><testcase classname="tests.test_T4_1" name="test_report_has_explanation_paragraph" time="0.002" /><testcase classname="tests.test_T4_2" name="test_levels" time="0.581" /><testcase classname="tests.test_T4_2" name="test_mu06" time="0.131" /><testcase classname="tests.test_T5_1" name="test_schema_and_table" time="0.545" /><testcase classname="tests.test_T5_1" name="test_widths_near_targets" time="0.001" /><testcase classname="tests.test_T5_1" name="test_rule_statement_consistent" time="0.005" /><testcase classname="tests.test_T5_1" name="test_report_numbers_traceable" time="0.149" /><testcase classname="tests.test_T5_1" name="test_recompute_v2_dynamic_cell" time="1.335" /><testcase classname="tests.test_T5_1" name="test_rule_scope_flags_match_brackets" time="0.001" /><testcase classname="tests.test_T5_2" name="test_schema_and_acceptance" time="0.018" /><testcase classname="tests.test_T5_2" name="test_float32_reproduced" time="0.166" /><testcase classname="tests.test_T5_2" name="test_five_widths_curve_recomputed_from_saved_predictions" time="0.392" /><testcase classname="tests.test_T5_2" name="test_toolchain_reference_is_float32_equivalent" time="0.001" /><testcase classname="tests.test_T5_2" name="test_failure_verdict_follows_preregistered_criteria" time="0.001" /><testcase classname="tests.test_T5_2" name="test_resources_labelled_and_consistent" time="0.001" /><testcase classname="tests.test_T5_2" name="test_figure_and_report" time="0.199" /><testcase classname="tests.test_T6_1" name="test_schema_and_table_complete" time="0.627" /><testcase classname="tests.test_T6_1" name="test_verdict_consistent" time="0.001" /><testcase classname="tests.test_T6_1" name="test_report_traces" time="0.161" /><testcase classname="tests.test_T6_1" name="test_fpr_spot_recompute" time="1.096" /><testcase classname="tests.test_T6_2" name="test_design_written_before_results" time="0.003" /><testcase classname="tests.test_T6_2" name="test_schema_and_table_complete" time="0.020" /><testcase classname="tests.test_T6_2" name="test_verdict_consistent" time="0.001" /><testcase classname="tests.test_T6_2" name="test_acceptance_named_or_not_achievable_with_numbers" time="0.016" /><testcase classname="tests.test_T6_2" name="test_report_traces" time="0.580" /><testcase classname="tests.test_T6_2" name="test_fpr_spot_recompute" time="1.601" /><testcase classname="tests.test_T6_2" name="test_audit_f5_schema_and_labels" time="0.734" /><testcase classname="tests.test_T6_2" name="test_audit_f5_matches_stored_results" time="0.004" /><testcase classname="tests.test_T6_2" name="test_audit_f5_burnup_results_untouched" time="0.002" /><testcase classname="tests.test_T6_2" name="test_audit_f5_report_traces" time="0.773" /><testcase classname="tests.test_T7_1" name="test_json_basics" time="0.001" /><testcase classname="tests.test_T7_1" name="test_timing_md_content" time="0.002" /><testcase classname="tests.test_T7_1" name="test_numbers_traceable" time="0.048" /><testcase classname="tests.test_T7_1" name="test_acceptance_matches_reality" time="0.001" /><testcase classname="tests.test_T7_1" name="test_measured_fields" time="0.001" /><testcase classname="tests.test_TD_1" name="test_schema" time="0.018" /><testcase classname="tests.test_TD_1" name="test_headline_matches_published_and_recomputed" time="50.966" /><testcase classname="tests.test_TD_1" name="test_attribution_consistent" time="0.001" /><testcase classname="tests.test_TD_1" name="test_report_numbers_traceable" time="0.238" /><testcase classname="tests.test_TD_6" name="test_schema_and_types" time="0.059" /><testcase classname="tests.test_TD_6" name="test_preregistered_before_results" time="0.003" /><testcase classname="tests.test_TD_6" name="test_curve_recomputed_from_saved_predictions" time="1.396" /><testcase classname="tests.test_TD_6" name="test_float32_reproduced_and_reference" time="0.002" /><testcase classname="tests.test_TD_6" name="test_ratio_definitions_and_flags" time="0.001" /><testcase classname="tests.test_TD_6" name="test_acceptance_passes" time="0.001" /><testcase classname="tests.test_TD_6" name="test_report_numbers_traceable" time="0.192" /><testcase classname="tests.test_TH_1a" name="test_benchmark_ratio_in_band" time="0.020"><failure message="AssertionError: ornl_benchmark outside [0.5, 2] of S5: stop condition&#10;assert 2.4604295364085913 &lt;= 2.0">def test_benchmark_ratio_in_band():
+        b = J('benchmark.json')
+        assert b['scale'] == 'toy'
+&gt;       assert 0.5 &lt;= b['gate_result']['ratio_to_S5'] &lt;= 2.0, 'ornl_benchmark outside [0.5, 2] of S5: stop condition'
+E       AssertionError: ornl_benchmark outside [0.5, 2] of S5: stop condition
+E       assert 2.4604295364085913 &lt;= 2.0
+
+tests\test_TH_1a.py:12: AssertionError</failure></testcase><testcase classname="tests.test_TH_1a" name="test_station_results_only_if_benchmark_passed" time="0.020" /><testcase classname="tests.test_TH_1a" name="test_every_dose_has_rel_err" time="0.001" /><testcase classname="tests.test_TH_3" name="test_schema" time="0.020" /><testcase classname="tests.test_TH_3" name="test_emulator_matches_t5_2_predictions" time="1.893" /><testcase classname="tests.test_TH_3" name="test_csim_cross_check" time="0.001" /><testcase classname="tests.test_TH_3" name="test_200_sets_per_k_and_stats_recomputed" time="0.214" /><testcase classname="tests.test_TH_3" name="test_a_fault_set_reproduces_from_saved_bits" time="1.950" /><testcase classname="tests.test_TH_3" name="test_bits_to_85_consistent_with_medians" time="0.002" /><testcase classname="tests.test_TH_3" name="test_bit_class_split_present" time="0.025" /><testcase classname="tests.test_TH_3" name="test_report_has_no_orphan_numbers" time="0.140" /><testcase classname="tests.test_import_isolation" name="test_two_amortized_modules_coexist" time="1.174" /><testcase classname="tests.test_orphans" name="test_harness_flags_untraced_and_passes_traced" time="0.372" /><testcase classname="tests.test_station" name="test_b_every_param_has_source_tag" time="0.268" /><testcase classname="tests.test_station" name="test_a_drawing_dimensions_in_params" time="0.181" /><testcase classname="tests.test_station" name="test_a_every_number_on_all_sheets_is_a_param" time="0.071" /><testcase classname="tests.test_station" name="test_c_openmc_geometry_matches_params" time="362.741"><error message="failed on setup with &quot;subprocess.TimeoutExpired: Command '['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\Users\\visha\\Downloads\\r_and_d\\_pn_freeze_clone\\hardware_env\\station\\run_openmc.sh', 'test_gen', 'python3 openmc_station.py --variant station --out xml/station']' timed out after 170 seconds&quot;">@pytest.fixture(scope="module")
+    def xml_dir():
+&gt;       r = _docker("test_gen", "python3 openmc_station.py --variant station --out xml/station", 170)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_station.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_station.py:30: in _docker
+    return subprocess.run([bash, sh, name, cmd], capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:1219: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;Popen: returncode: 1 args: ['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\U...&gt;
+input = None, endtime = 84934.954477, orig_timeout = 170
+
+    def _communicate(self, input, endtime, orig_timeout):
+        # Start reader threads feeding into a list hanging off of this
+        # object, unless they've already been started.
+        if self.stdout and not hasattr(self, "_stdout_buff"):
+            self._stdout_buff = []
+            self.stdout_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stdout, self._stdout_buff))
+            self.stdout_thread.daemon = True
+            self.stdout_thread.start()
+        if self.stderr and not hasattr(self, "_stderr_buff"):
+            self._stderr_buff = []
+            self.stderr_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stderr, self._stderr_buff))
+            self.stderr_thread.daemon = True
+            self.stderr_thread.start()
+    
+        if self.stdin:
+            self._stdin_write(input)
+    
+        # Wait for the reader threads, or time out.  If we time out, the
+        # threads remain reading and the fds left open in case the user
+        # calls communicate again.
+        if self.stdout is not None:
+            self.stdout_thread.join(self._remaining_time(endtime))
+            if self.stdout_thread.is_alive():
+&gt;               raise TimeoutExpired(self.args, orig_timeout)
+E               subprocess.TimeoutExpired: Command '['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\Users\\visha\\Downloads\\r_and_d\\_pn_freeze_clone\\hardware_env\\station\\run_openmc.sh', 'test_gen', 'python3 openmc_station.py --variant station --out xml/station']' timed out after 170 seconds
+
+C:\Python313\Lib\subprocess.py:1640: TimeoutExpired</error></testcase><testcase classname="tests.test_station" name="test_d_smoke_run_exits_zero" time="0.001"><error message="failed on setup with &quot;subprocess.TimeoutExpired: Command '['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\Users\\visha\\Downloads\\r_and_d\\_pn_freeze_clone\\hardware_env\\station\\run_openmc.sh', 'test_gen', 'python3 openmc_station.py --variant station --out xml/station']' timed out after 170 seconds&quot;">@pytest.fixture(scope="module")
+    def xml_dir():
+&gt;       r = _docker("test_gen", "python3 openmc_station.py --variant station --out xml/station", 170)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_station.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_station.py:30: in _docker
+    return subprocess.run([bash, sh, name, cmd], capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\subprocess.py:1219: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;Popen: returncode: 1 args: ['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\U...&gt;
+input = None, endtime = 84934.954477, orig_timeout = 170
+
+    def _communicate(self, input, endtime, orig_timeout):
+        # Start reader threads feeding into a list hanging off of this
+        # object, unless they've already been started.
+        if self.stdout and not hasattr(self, "_stdout_buff"):
+            self._stdout_buff = []
+            self.stdout_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stdout, self._stdout_buff))
+            self.stdout_thread.daemon = True
+            self.stdout_thread.start()
+        if self.stderr and not hasattr(self, "_stderr_buff"):
+            self._stderr_buff = []
+            self.stderr_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stderr, self._stderr_buff))
+            self.stderr_thread.daemon = True
+            self.stderr_thread.start()
+    
+        if self.stdin:
+            self._stdin_write(input)
+    
+        # Wait for the reader threads, or time out.  If we time out, the
+        # threads remain reading and the fds left open in case the user
+        # calls communicate again.
+        if self.stdout is not None:
+            self.stdout_thread.join(self._remaining_time(endtime))
+            if self.stdout_thread.is_alive():
+&gt;               raise TimeoutExpired(self.args, orig_timeout)
+E               subprocess.TimeoutExpired: Command '['C:\\Program Files\\Git\\bin\\bash.exe', 'C:\\Users\\visha\\Downloads\\r_and_d\\_pn_freeze_clone\\hardware_env\\station\\run_openmc.sh', 'test_gen', 'python3 openmc_station.py --variant station --out xml/station']' timed out after 170 seconds
+
+C:\Python313\Lib\subprocess.py:1640: TimeoutExpired</error></testcase><testcase classname="tests.test_station" name="test_e_los_audit_and_source_check_documents" time="0.095" /><testcase classname="tests.test_station" name="test_f_mux_table_traced_to_materials_md" time="0.082" /><testcase classname="tests.test_station" name="test_g_a2_ratio_json" time="0.051" /><testcase classname="tests.test_station" name="test_h_los_audit_numbers_trace_to_json" time="0.537" /></testsuite></testsuites>

@@ -1,0 +1,55 @@
+{
+ "particles": 1000000,
+ "batches": 20,
+ "runtime_s": {
+  "accumulating tallies": 0.00026970900000000003,
+  "active batches": 585.448841904,
+  "reading cross sections": 2.260388428,
+  "simulation": 585.447137269,
+  "total": 589.1654209129999,
+  "total initialization": 3.706770935,
+  "transport": 585.3554216289999,
+  "writing statepoints": 0.093623903
+ },
+ "units": "photons per cm2 per source photon (track-length flux / sphere volume); rel_err from batch statistics",
+ "mode": "analog",
+ "wall_s": 589.4514219760895,
+ "ww_file": null,
+ "params_hash": "0f3c3de5f667",
+ "P1": {
+  "fluence_per_src_cm2": 4.621176530775065e-08,
+  "std_dev": 4.871641079095206e-09,
+  "rel_err": 0.10541993032839479,
+  "fom_per_s": 0.15369752127738767
+ },
+ "P2": {
+  "fluence_per_src_cm2": 1.0812300395983715e-05,
+  "std_dev": 7.184196956448394e-08,
+  "rel_err": 0.00664446666605471,
+  "fom_per_s": 38.68940575542867
+ },
+ "P3": {
+  "fluence_per_src_cm2": 3.7473486360531185e-09,
+  "std_dev": 1.7982868096767033e-09,
+  "rel_err": 0.4798824407143346,
+  "fom_per_s": 0.007417244499882499
+ },
+ "P4_equipment_room": {
+  "fluence_per_src_cm2": 1.376059314704123e-06,
+  "std_dev": 3.17878900532047e-08,
+  "rel_err": 0.023100668491197743,
+  "fom_per_s": 3.2008344877580686
+ },
+ "P4b": {
+  "fluence_per_src_cm2": 8.207192217303213e-09,
+  "std_dev": 2.5606198259053704e-09,
+  "rel_err": 0.3119970579593371,
+  "fom_per_s": 0.017547340994787015
+ },
+ "P5": {
+  "fluence_per_src_cm2": 0.0,
+  "std_dev": 0.0,
+  "rel_err": null,
+  "fom_per_s": null
+ }
+}

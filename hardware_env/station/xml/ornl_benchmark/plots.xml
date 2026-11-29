@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<plots>
+  <plot id="1" filename="xz_viewA" color_by="material" type="slice" basis="xz">
+    <pixels>1300 2050</pixels>
+    <origin>45.0 0 37.5</origin>
+    <width>130.0 205.0</width>
+    <show_overlaps>true</show_overlaps>
+    <overlap_color>255 0 0</overlap_color>
+  </plot>
+  <plot id="2" filename="xy_viewB" color_by="material" type="slice" basis="xy">
+    <pixels>1860 1000</pixels>
+    <origin>23.55 0.0 0.0</origin>
+    <width>930.0 500.0</width>
+    <show_overlaps>true</show_overlaps>
+    <overlap_color>255 0 0</overlap_color>
+  </plot>
+  <plot id="3" filename="xz_building" color_by="material" type="slice" basis="xz">
+    <pixels>1860 880</pixels>
+    <origin>23.55 0 60.0</origin>
+    <width>930.0 440.0</width>
+    <show_overlaps>true</show_overlaps>
+    <overlap_color>255 0 0</overlap_color>
+  </plot>
+</plots>

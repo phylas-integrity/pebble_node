@@ -1,0 +1,363 @@
+{
+ "inputs": {
+  "burnup_fima_pct": 9.2,
+  "burnup_gwd_per_thm": 83.8527458437024,
+  "conversion_formula": "GWd/tHM = FIMA/100 * N_A / M_HM * Q_fission[J] / (8.64e7 J per g per GWd/tHM); fission energy of U-235 (ENDF/B-VIII.0, neutrino excluded); M_HM mean atomic mass of 8.6 percent enriched uranium",
+  "enrichment_u235_mass_frac": 0.086,
+  "hm_g_per_pebble": 6.95,
+  "gwd_j_per_g": 86400000.0,
+  "cooling_h": 55.0,
+  "count_real_s": 10.0,
+  "detector": "hpge",
+  "crystal_diameter_cm": 6.5,
+  "crystal_length_cm": 6.45,
+  "crystal_density_g_cm3": 5.323,
+  "source_detector_distance": "not used: collimated geometry is one number (omega) in the generator; station value 672 mm is in hardware_env/station/params.yaml",
+  "collimator": "none modelled in the generator (omega abstraction); station: 540 mm W, 3.2 mm throat (params.yaml)",
+  "omega_geometry_factor": 1.325e-09,
+  "omega_rule": "rate_of(measured)=15 kcps at the reference pebble (gen_spectra.choose_omega, G1)",
+  "intrinsic_peak_efficiency_661p657": 0.4764459885835864,
+  "total_interaction_efficiency_661p657": 0.9052753028703103,
+  "sensitivity": 1.0,
+  "background_rate_cps": 3.177835648148148,
+  "fwhm_model_keV": 1.9770103758837814,
+  "bins": 4096,
+  "bin_keV": 0.48828125
+ },
+ "source": {
+  "cs137_activity_per_pebble_bq": 71933711951.44833,
+  "ba137m_661p657_emission_per_pebble_per_s": 61240625794.76265,
+  "ba137m_line_intensity": 0.8513480555,
+  "total_photon_emission_all_lines_per_pebble_per_s": 15870445544819.709,
+  "total_photon_rate_at_detector_face_per_s": 21028.340346886114,
+  "lines_in_table": 784,
+  "isotopes": [
+   "Cs137",
+   "Cs134",
+   "Eu154",
+   "Ce144",
+   "Zr95",
+   "Nb95",
+   "Nb95m",
+   "Ru106",
+   "Np239",
+   "La140",
+   "Ru103",
+   "Tc99m",
+   "I132",
+   "Te132",
+   "Ce141",
+   "I131",
+   "Xe133",
+   "Ba140",
+   "I133",
+   "Ce143",
+   "Nb97",
+   "Nb97m",
+   "Nd147",
+   "Mo99",
+   "Rh105",
+   "Xe135",
+   "Te131m",
+   "Sb127",
+   "Y91m",
+   "Sm153",
+   "Te131",
+   "Cs136",
+   "Pm151",
+   "Zr97",
+   "Sr91",
+   "Pm149",
+   "Ag111",
+   "Eu155",
+   "Sb125",
+   "Xe133m",
+   "Y91",
+   "Ag112",
+   "Eu156",
+   "Y93",
+   "In115m",
+   "I135",
+   "Ba136m",
+   "Te129m",
+   "Cd115",
+   "Sn125",
+   "Sb128",
+   "Ru105",
+   "I130"
+  ]
+ },
+ "detector": {
+  "true_interaction_rate_cps": 19726.932577800562,
+  "ambient_bg_cps": 3.177835648148148,
+  "incident_rate_all_energies_cps": 19730.11041344871,
+  "incident_definition": "interaction rate in the crystal (all pulses) plus ambient background; the generator does not count photons that miss the crystal",
+  "dead_time_model": "non-paralyzable, live = 1/(1 + n tau)",
+  "tau_us": 16.0,
+  "live_fraction": 0.7600622166959676,
+  "recorded_rate_cps": 14996.111456502022,
+  "tau_source": "Liu et al. arXiv:2111.05983 Table XII (response.py TAU_US)"
+ },
+ "peak": {
+  "window_keV": [
+   646.0,
+   676.0
+  ],
+  "window_bins": 61,
+  "net_cs137_photopeak_counts_all_bins": 293.8450078977682,
+  "net_cs137_photopeak_counts_in_window": 293.6524449698547,
+  "continuum_method": "expected counts in the window minus all photopeak contributions: Compton/backscatter continuum of every inventory line (single-scatter T1.2 kernel) plus ambient background",
+  "continuum_from_lines_counts_in_window": 157.44671651084786,
+  "ambient_bg_counts_in_window": 0.08112190791771529,
+  "total_window_counts": 4008.5702656352137,
+  "interferers": {
+   "nb97": {
+    "nuclide": "Nb97",
+    "line_keV": 657.94,
+    "activity_bq_per_pebble": 114029727435.4995,
+    "emission_per_s": 112011401259.89114,
+    "window_counts": 539.0218129854997
+   },
+   "ce143": {
+    "nuclide": "Ce143",
+    "line_keV": 664.571,
+    "activity_bq_per_pebble": 296575371079.063,
+    "emission_per_s": 16882256423.304583,
+    "window_counts": 80.72730984635854
+   },
+   "i132": {
+    "nuclide": "I132",
+    "line_keV": 667.714,
+    "activity_bq_per_pebble": 558434775604.7743,
+    "emission_per_s": 551175123521.9122,
+    "window_counts": 2627.9902998737266
+   }
+  },
+  "top_photopeak_contributors_in_window": [
+   {
+    "nuclide": "I132",
+    "E_keV": 667.714,
+    "window_counts": 2627.9902998737257
+   },
+   {
+    "nuclide": "Nb97",
+    "E_keV": 657.94,
+    "window_counts": 539.0218129854995
+   },
+   {
+    "nuclide": "Ba137m",
+    "E_keV": 661.657,
+    "window_counts": 293.6524449698547
+   },
+   {
+    "nuclide": "I132",
+    "E_keV": 669.8,
+    "window_counts": 123.2822739186031
+   },
+   {
+    "nuclide": "I132",
+    "E_keV": 671.4,
+    "window_counts": 91.66499334741594
+   },
+   {
+    "nuclide": "Ce143",
+    "E_keV": 664.571,
+    "window_counts": 80.72730984635854
+   },
+   {
+    "nuclide": "I132",
+    "E_keV": 650.5,
+    "window_counts": 69.45997782003138
+   },
+   {
+    "nuclide": "Te131m",
+    "E_keV": 665.05,
+    "window_counts": 8.359186878793627
+   },
+   {
+    "nuclide": "Sr91",
+    "E_keV": 652.9,
+    "window_counts": 5.013630062529267
+   },
+   {
+    "nuclide": "Eu156",
+    "E_keV": 646.29,
+    "window_counts": 3.0517896428818285
+   },
+   {
+    "nuclide": "Sr91",
+    "E_keV": 652.3,
+    "window_counts": 1.8606187028937002
+   },
+   {
+    "nuclide": "Sb127",
+    "E_keV": 667.5,
+    "window_counts": 1.4619590936240803
+   }
+  ],
+  "total_all_other_photopeaks_in_window": 3557.3899822465937
+ },
+ "result": {
+  "estimator": "peaks.paper_ls: linear least squares of the 646-676 keV window counts on 4 Gaussians + 2:1 step (paper F3); RSD = sd / mean of the net Cs-137 amplitude",
+  "analytic_formula": "sqrt( [pinv(D) diag(mu) pinv(D)^T]_cs,cs ) / [pinv(D) mu]_cs  (exact for a linear estimator of Poisson counts)",
+  "rsd_net_peak_analytic_pct": 7.737628925931879,
+  "expected_estimate_counts": 256.97525054728925,
+  "sd_counts": 19.883791318832973,
+  "estimate_over_true_photopeak": 0.8745265144565385,
+  "simple_window_formula": "sqrt(N_gross + N_under) / N_cs within +-1 FWHM of 661.657 keV, N_under = every other count in that window (lower bound, informational)",
+  "rsd_simple_window_pct": 6.689130995934152,
+  "dlnN_dlnB_inventory_cs137": 0.9824874871298436,
+  "dlnN_dlnB_full_chain": 0.9160133642911067,
+  "burnup_rsd_pct_inventory_slope": 7.875549589477153,
+  "burnup_rsd_pct_full_chain_slope": 8.447069909203726,
+  "nabielek_pct": 6.5,
+  "ratio_to_nabielek": 1.190404450143366,
+  "ratio_burnup_to_nabielek": 1.2995492168005733,
+  "band_lo_pct": 4.333333333333333,
+  "band_hi_pct": 9.75,
+  "paper_approx_0p66_over_sqrt_N_model_pct": 3.8502131864588742,
+  "paper_approx_0p66_over_sqrt_103_pct": 6.503173235884335
+ },
+ "replicates": {
+  "n": 200,
+  "seed": 2026,
+  "mean_net": 258.52719510739917,
+  "sd_net": 19.718506539975994,
+  "rsd_net_pct": 7.627246538525433,
+  "analytic_rsd_pct": 7.737628925931879,
+  "rel_diff_vs_analytic": -0.014265660509579448,
+  "statistical_precision_of_sd_pct": 5.012547071170855,
+  "burnup_inferred_mean_gwd": 84.45277347997634,
+  "burnup_inferred_sd_gwd": 7.0245616067002405,
+  "burnup_rsd_pct": 8.317739391194484,
+  "burnup_input_gwd": 83.8527458437024,
+  "burnup_inversion": "np.interp of fitted amplitude (scaled by true/expected) on true_cs137_peak(B), B in [0.7, 1.3] x input"
+ },
+ "inventory_interp_check": {
+  "grid_nodes": 73,
+  "cs137_full_grid": 10350174381.503357,
+  "cs137_every_second_node": 10349706725.776585,
+  "rel_diff_pct": -0.00451833669206092,
+  "note": "upper bound on linear-interpolation error of the stored grid; a deterministic bias, not a variance"
+ },
+ "ablation": {
+  "rows": [
+   {
+    "term_switched_off": "none (baseline)",
+    "rsd_pct": 7.737628925931879,
+    "delta_pct_points": 0.0,
+    "ratio_to_baseline": 1.0,
+    "ratio_to_nabielek": 1.190404450143366,
+    "note": ""
+   },
+   {
+    "term_switched_off": "dead time (ideal detector, live fraction 1, same real time)",
+    "rsd_pct": 6.745784611902971,
+    "delta_pct_points": -0.9918443140289073,
+    "ratio_to_baseline": 0.8718154717002722,
+    "ratio_to_nabielek": 1.0378130172158417,
+    "note": "counts scale by 1/live"
+   },
+   {
+    "term_switched_off": "ambient background",
+    "rsd_pct": 7.739106682648611,
+    "delta_pct_points": 0.0014777567167323369,
+    "ratio_to_baseline": 1.0001909831462426,
+    "ratio_to_nabielek": 1.1906317973305556,
+    "note": "HPGe Table-5 lines, continuum kept"
+   },
+   {
+    "term_switched_off": "Compton continuum of the pebble lines",
+    "rsd_pct": 7.496252341397583,
+    "delta_pct_points": -0.24137658453429545,
+    "ratio_to_baseline": 0.9688048384272673,
+    "ratio_to_nabielek": 1.1532695909842436,
+    "note": "continuum from the inventory lines removed; ambient background kept"
+   },
+   {
+    "term_switched_off": "all continuum and ambient background",
+    "rsd_pct": 7.497620709265755,
+    "delta_pct_points": -0.2400082166661237,
+    "ratio_to_baseline": 0.9689816843165274,
+    "ratio_to_nabielek": 1.1534801091178084,
+    "note": "peaks only"
+   },
+   {
+    "term_switched_off": "interferers removed from the data, fit unchanged",
+    "rsd_pct": 7.6471307911894275,
+    "delta_pct_points": -0.09049813474245116,
+    "ratio_to_baseline": 0.9883041516194766,
+    "ratio_to_nabielek": 1.1764816601829888,
+    "note": "Nb-97, Ce-143, I-132 photopeaks removed; the 5-column fit still estimates them"
+   },
+   {
+    "term_switched_off": "interferers removed from data and fit",
+    "rsd_pct": 7.3541431623458875,
+    "delta_pct_points": -0.3834857635859912,
+    "ratio_to_baseline": 0.9504388531348695,
+    "ratio_to_nabielek": 1.1314066403609058,
+    "note": "fit has Cs-137 + step only: the variance cost of fitting the interferers is removed too"
+   },
+   {
+    "term_switched_off": "all other photopeaks removed (Cs-137 photopeak + continuum + bg only)",
+    "rsd_pct": 6.635445849849615,
+    "delta_pct_points": -1.1021830760822633,
+    "ratio_to_baseline": 0.8575554492683917,
+    "ratio_to_nabielek": 1.020837823053787,
+    "note": "includes the 3 interferers and any other in-window photopeaks"
+   },
+   {
+    "term_switched_off": "only the Cs-137 photopeak (Poisson floor sqrt(N)/N)",
+    "rsd_pct": 6.42532408417476,
+    "delta_pct_points": -1.3123048417571184,
+    "ratio_to_baseline": 0.8303996153965123,
+    "ratio_to_nabielek": 0.9885113975653478,
+    "note": "no continuum, no interferers; the fit still carries 5 columns"
+   },
+   {
+    "term_switched_off": "sensitivity nuisance fixed at 1",
+    "rsd_pct": 7.737628925931879,
+    "delta_pct_points": 0.0,
+    "ratio_to_baseline": 1.0,
+    "ratio_to_nabielek": 1.190404450143366,
+    "note": "already 1.0 in the acceptance case (rsd_paper sens=1); no change by construction"
+   },
+   {
+    "term_switched_off": "exact inventory (no interpolation error)",
+    "rsd_pct": 7.737628925931879,
+    "delta_pct_points": 0.0,
+    "ratio_to_baseline": 1.0,
+    "ratio_to_nabielek": 1.190404450143366,
+    "note": "inventory enters the expected counts only; no variance term, only a deterministic bias (see inventory_interp_check)"
+   }
+  ],
+  "toy_set_sensitivity_sigma": 0.08,
+  "rsd_with_toy_sensitivity_quadrature_pct": 11.129730517645866,
+  "toy_sensitivity_note": "the toy dataset draws lognormal(0, 0.08) sensitivity; in quadrature that adds 8 percent to any burnup estimate, which already exceeds 6.5 percent. Not part of the Nabielek comparison (statistical only)."
+ },
+ "dominant_term": {
+  "term": "only the Cs-137 photopeak (Poisson floor sqrt(N)/N)",
+  "delta_pct_points": -1.3123048417571184
+ },
+ "gates": {
+  "F1_incident_rate_above_50kcps": false,
+  "F1_live_below_0p7": false,
+  "F1_triggered": false,
+  "F2_live_below_0p7": false,
+  "live_threshold": 0.7,
+  "incident_rate_cps": 19730.11041344871,
+  "live_fraction": 0.7600622166959676,
+  "omega_over_S6_1e8": 0.1325,
+  "S5_model_rate_at_88p41_gwd_100h_cps": 14817.00208345139,
+  "S5_cited_rate_with_1in_SS_cps": 30000.0,
+  "S5_note": "model has no 1 in. steel attenuator and no 0.5 mm collimator, so the model rate is an upper bound for the S5 setup"
+ },
+ "table1_ratios": {
+  "nb97": 7.00028328552597,
+  "cs137": 2.8509946113578124,
+  "ce143": 6.727275820529878,
+  "i132": 17.519935332491514,
+  "background": 3.0140541803856356
+ },
+ "runtime_s": 53.063944578170776
+}

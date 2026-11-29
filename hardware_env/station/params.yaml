@@ -1,0 +1,144 @@
+# Single source of every dimension. Drawing (station_drawing.py) and OpenMC model (openmc_station.py) read only this file.
+# Fields: value, unit, source (S1..S8 or ASSUMED), note. Lengths in mm unless unit says otherwise.
+# Axes: origin = measured-pebble centre; +x = collimator axis (towards detector); z = chute axis (up); y = horizontal normal.
+meta:
+  title: "Reference geometry, HTR-PM-like burnup measurement station, assembled from public sources; not an as-built drawing"
+  date: "2026-11-02"
+  revision: "A"
+params:
+  # ---- S1 US 11,551,825 B2 ----
+  chute_id:            {value: 65,   unit: mm,  source: S1, note: "sphere-pipe inner diameter; S1 text: usually phi65 for gravity-flow pipes (typical value, not used by the S1 device passages, which are phi61)"}
+  turntable_bore:      {value: 61,   unit: mm,  source: S1, note: "turntable / inlet hole diameter at the stop"}
+  counterbore_d4:      {value: 60,   unit: mm,  source: S1, note: "collimating counter-bore d4; read as diameter (brief View A: horizontal phi60 counter-bore)"}
+  beam_steel_d2:       {value: 15,   unit: mm,  source: S1, note: "steel in beam path d2 (<=15 mm equivalent)"}
+  beam_steel_d3:       {value: 15,   unit: mm,  source: S1, note: "steel in beam path d3; model keeps a single 15 mm layer (log C4)"}
+  align_tol:           {value: 1,    unit: mm,  source: S1, note: "pebble-centre alignment tolerance"}
+  pebble_gap_min:      {value: 200,  unit: mm,  source: S1, note: "adjacent-pebble spacing must exceed this (h > 200)"}
+  queue_pitch:         {value: 250,  unit: mm,  source: ASSUMED, note: "adjacent-pebble spacing in the queue; ST.2 source check: S1 gives h > 200 mm for adjacent pebbles and quotes 'about 250 mm' only for the lug stop to sphere stop surface distance, so 250 is a planner's choice satisfying h > 200"}
+  lug_width:           {value: 30,   unit: mm,  source: S1, note: "lug width"}
+  lug_gap:             {value: 20,   unit: mm,  source: S1, note: "gap between lugs (S1: minimum gap)"}
+  inlet_passage:       {value: 40,   unit: mm,  source: S1, note: "inlet passage width; reused for outlet passage width in the drawing"}
+  limit_angle:         {value: 60,   unit: deg, source: S1, note: "limit angle"}
+  # ---- S2 Yan et al. 2013 ----
+  coll_length:         {value: 540,  unit: mm,  source: S2, note: "W collimator length"}
+  throat_dia:          {value: 3.2,  unit: mm,  source: S2, note: "collimator throat diameter"}
+  throat_to_detector:  {value: 400,  unit: mm,  source: S2, note: "throat to detector centre"}
+  pb_wall:             {value: 60,   unit: mm,  source: S2, note: "cylindrical Pb chamber wall thickness"}
+  source_detector_printed: {value: 480, unit: mm, source: S2, note: "printed as 480 cm, read as 480 mm; geometrically impossible with 540 mm collimator (conflict C3); NOT used in geometry"}
+  # ---- S3 Mao 2018 / S4 Yan arXiv ----
+  crystal_dia:         {value: 62.6, unit: mm,  source: S3, note: "HPGe p-type 30% crystal diameter"}
+  cap_dia:             {value: 76,   unit: mm,  source: S3, note: "Al end-cap outer diameter"}
+  cap_wall:            {value: 1,    unit: mm,  source: S3, note: "end-cap wall"}
+  crystal_cap_gap:     {value: 4,    unit: mm,  source: S3, note: "crystal-to-cap gap"}
+  crystal_len:         {value: 43,   unit: mm,  source: S4, note: "crystal length (S3/S4 conflict C1: 43 mm used)"}
+  pole_dia:            {value: 10.8, unit: mm,  source: S4, note: "hollow Cu pole diameter (bore in crystal, modelled as void; C1)"}
+  pole_len:            {value: 30,   unit: mm,  source: S4, note: "hollow Cu pole length"}
+  # ---- S5 ORNL benchmark ----
+  bench_dose_rate:     {value: 33.5, unit: R/h, source: S5, note: "at 100 cm from unshielded pebble"}
+  bench_burnup:        {value: 88.41, unit: GWd/tHM, source: S5, note: "benchmark burnup"}
+  bench_cooling:       {value: 100,  unit: h,   source: S5, note: "benchmark cooling time"}
+  bench_distance:      {value: 1000, unit: mm,  source: S5, note: "100 cm tally sphere centre and concrete floor distance"}
+  bench_neutron_rate:  {value: 10053, unit: n/s, source: S5, note: "per pebble at 90 GWd/tU, 100 h"}
+  bench_ss_attenuator: {value: 25.4, unit: mm,  source: S5, note: "1 in. SS attenuator (not modelled)"}
+  bench_collimator:    {value: 0.5,  unit: mm,  source: S5, note: "collimator in S5 setup (not modelled)"}
+  bench_count_rate:    {value: 30,   unit: kcps, source: S5, note: "count rate with attenuator and collimator"}
+  # ---- S6 ----
+  solid_angle_factor:  {value: 1.0e-8, unit: "-", source: S6, note: "approximate solid-angle factor (check value for TH.1a)"}
+  bgo_length:          {value: 140,  unit: mm,  source: S6, note: "BGO annulus 140 x 210 mm; optional, off by default, not built"}
+  bgo_outer:           {value: 210,  unit: mm,  source: S6, note: "BGO annulus second dimension; optional, off by default, not built"}
+  # ---- S7 / S8 ----
+  s7_ops_per_day:      {value: 3000, unit: "1/d", source: S7, note: "BUMS operations per day"}
+  s7_passes:           {value: 15,   unit: "-",  source: S7, note: "passes"}
+  s7_discharge_burnup: {value: 90,   unit: GWd/tU, source: S7, note: "discharge burnup"}
+  s8_pebbles_per_day:  {value: 1020, unit: "1/d", source: S8, note: "pebbles per day"}
+  s8_passes:           {value: 6,    unit: "-",  source: S8, note: "passes"}
+  s8_burnup_low:       {value: 160,  unit: GWd/tHM, source: S8, note: "discharge burnup, low"}
+  s8_burnup_high:      {value: 168,  unit: GWd/tHM, source: S8, note: "discharge burnup, high"}
+  # ---- ASSUMED: brief defaults ----
+  chute_wall:          {value: 8,    unit: mm,  source: ASSUMED, note: "carbon steel, away from the stop; replace by plant piping drawing"}
+  flange_thk:          {value: 20,   unit: mm,  source: ASSUMED, note: "sealing flange, steel; replace by plant flange drawing"}
+  cabinet_wall:        {value: 3,    unit: mm,  source: ASSUMED, note: "steel cabinet wall; replace by cabinet vendor drawing"}
+  wall_thk:            {value: 300,  unit: mm,  source: ASSUMED, note: "BUMS/equipment room walls and ceiling, ordinary concrete; replace by civil drawing"}
+  floor_thk:           {value: 200,  unit: mm,  source: ASSUMED, note: "concrete floor; replace by civil drawing"}
+  room_x:              {value: 4000, unit: mm,  source: ASSUMED, note: "room interior length along collimator axis (BUMS room and equipment room each)"}
+  room_y:              {value: 4000, unit: mm,  source: ASSUMED, note: "room interior width"}
+  room_z:              {value: 3500, unit: mm,  source: ASSUMED, note: "room interior height"}
+  axis_height:         {value: 1200, unit: mm,  source: ASSUMED, note: "collimator axis above floor"}
+  pb_cavity_radius:    {value: 100,  unit: mm,  source: ASSUMED, note: "Pb chamber inner radius"}
+  pb_cavity_len:       {value: 300,  unit: mm,  source: ASSUMED, note: "Pb chamber inner length"}
+  can_dia:             {value: 150,  unit: mm,  source: ASSUMED, note: "steel can placeholder for dewar / X-Cooler"}
+  queue_above:         {value: 5,    unit: "-", source: ASSUMED, note: "queued pebbles above the stop"}
+  queue_below:         {value: 2,    unit: "-", source: ASSUMED, note: "pebbles below the stop"}
+  # ---- ASSUMED: additions needed to close the geometry ----
+  pebble_dia:          {value: 60,   unit: mm,  source: ASSUMED, note: "graphite sphere (user brief; public HTR-PM pebble size)"}
+  fuel_zone_dia:       {value: 50,   unit: mm,  source: ASSUMED, note: "fuel zone diameter (user brief); fuel zone material = graphite, U/FP mass neglected"}
+  counterbore_depth:   {value: 20,   unit: mm,  source: ASSUMED, note: "depth of counter-bore; replace by plant stop drawing"}
+  turntable_height:    {value: 80,   unit: mm,  source: ASSUMED, note: "turntable disk thickness (z extent)"}
+  taper_length:        {value: 20,   unit: mm,  source: ASSUMED, note: "conical transition phi61 -> phi65"}
+  flange_radius:       {value: 80,   unit: mm,  source: ASSUMED, note: "sealing flange outer radius"}
+  coll_outer_dia:      {value: 100,  unit: mm,  source: ASSUMED, note: "W collimator outer diameter"}
+  coll_bore_dia:       {value: 10,   unit: mm,  source: ASSUMED, note: "collimator bore outside the throat section (also hole in flange)"}
+  throat_len:          {value: 20,   unit: mm,  source: ASSUMED, note: "length of the 3.2 mm throat section"}
+  cap_front_offset:    {value: 20,   unit: mm,  source: ASSUMED, note: "Al cap front face behind the Pb cavity front face"}
+  can_len:             {value: 200,  unit: mm,  source: ASSUMED, note: "steel can placeholder length behind cap"}
+  can_wall:            {value: 3,    unit: mm,  source: ASSUMED, note: "steel can placeholder wall"}
+  tube_margin:         {value: 50,   unit: mm,  source: ASSUMED, note: "chute extends this far beyond the outermost pebble surface"}
+  tally_radius:        {value: 50,   unit: mm,  source: ASSUMED, note: "radius of the P1..P5 tally spheres"}
+  p1_gap:              {value: 10,   unit: mm,  source: ASSUMED, note: "P1 sphere surface to Pb chamber outer surface"}
+  p2_along_chute:      {value: 500,  unit: mm,  source: ASSUMED, note: "P2 distance from pebble centre along chute axis"}
+  p2_radial_offset:    {value: 100,  unit: mm,  source: ASSUMED, note: "P2 offset towards -x so it sits outside the chute wall"}
+  p3_behind:           {value: 1000, unit: mm,  source: ASSUMED, note: "P3 beyond the Pb chamber back face on the axis (reading of: behind the collimator on the detector side)"}
+  p4_distance:         {value: 2000, unit: mm,  source: ASSUMED, note: "P4 distance from pebble centre towards -x, inside cabinet"}
+  p5_distance:         {value: 5000, unit: mm,  source: ASSUMED, note: "P5 distance from pebble centre along +x, behind concrete wall"}
+  p4b_distance:        {value: 1500, unit: mm,  source: ASSUMED, note: "P4b: cabinet tally centre on the +x axis from the pebble centre, behind the Pb chamber (back face at x_pb_back) in the BUMS room; user brief 1.5 m"}
+  cabinet_size:        {value: 600,  unit: mm,  source: ASSUMED, note: "cabinet cube edge centred on P4"}
+  world_margin:        {value: 500,  unit: mm,  source: ASSUMED, note: "air outside the building envelope"}
+  motor_sleeve_dia:    {value: 120,  unit: mm,  source: ASSUMED, note: "drawing only: motor + reducer steel shield sleeve"}
+  motor_sleeve_len:    {value: 200,  unit: mm,  source: ASSUMED, note: "drawing only"}
+  hood_dia:            {value: 90,   unit: mm,  source: ASSUMED, note: "drawing only: titanium isolation hood"}
+  hood_len:            {value: 60,   unit: mm,  source: ASSUMED, note: "drawing only"}
+  bench_tally_radius:  {value: 31.3, unit: mm,  source: S3, note: "ornl_benchmark tally sphere = HPGe-equivalent, crystal radius"}
+derived:
+  # generated by station_params.py --write from the params above; do not edit by hand
+  bore_radius: {value: 30.5, unit: mm, source: "S1", note: "half of turntable_bore"}
+  beam_steel_outer_x: {value: 45.5, unit: mm, source: "S1", note: "x of counter-bore floor = bore radius + 15 mm steel"}
+  turntable_radius: {value: 65.5, unit: mm, source: "S1+ASSUMED", note: "x of flange front face = turntable disk radius"}
+  x_flange_back: {value: 85.5, unit: mm, source: "S1+ASSUMED", note: "flange back face = shared-wall equipment-room face"}
+  x_coll_end: {value: 625.5, unit: mm, source: "S1+S2+ASSUMED", note: "W collimator exit face"}
+  x_pb_front: {value: 565.5, unit: mm, source: "S1+S2+ASSUMED", note: "Pb front plate front face (collimator passes through it)"}
+  x_cavity_end: {value: 925.5, unit: mm, source: "S1+S2+ASSUMED", note: "Pb cavity back face"}
+  x_pb_back: {value: 985.5, unit: mm, source: "S1+S2+ASSUMED", note: "Pb back plate back face"}
+  pb_outer_radius: {value: 160, unit: mm, source: "S2+ASSUMED", note: "Pb chamber outer radius"}
+  x_cap_front: {value: 645.5, unit: mm, source: "S1+S2+ASSUMED", note: "Al cap front face"}
+  x_crystal_front: {value: 650.5, unit: mm, source: "S1+S2+S3+ASSUMED", note: "Ge crystal front face"}
+  x_crystal_back: {value: 693.5, unit: mm, source: "S1+S2+S3+S4+ASSUMED", note: "Ge crystal back face"}
+  x_cap_back: {value: 698.5, unit: mm, source: "S1+S2+S3+S4+ASSUMED", note: "Al cap back face"}
+  source_detector: {value: 672, unit: mm, source: "ASSUMED", note: "pebble centre to crystal centre, derived from the S1/S2 stack; S2's 480 mm is geometrically impossible with a 540 mm collimator"}
+  x_throat_centre: {value: 272, unit: mm, source: "ASSUMED", note: "throat centre kept at 400 mm from detector centre (S2); lies inside the collimator"}
+  x_can_back: {value: 898.5, unit: mm, source: "S1+S2+S3+S4+ASSUMED", note: "steel can placeholder back face"}
+  eq_x_min: {value: -3914.5, unit: mm, source: "S1+ASSUMED", note: "equipment-room interior, far wall surface"}
+  bums_x_min: {value: 385.5, unit: mm, source: "S1+ASSUMED", note: "BUMS-room interior, shared-wall back surface"}
+  bums_x_max: {value: 4385.5, unit: mm, source: "S1+ASSUMED", note: "BUMS-room interior, far wall surface"}
+  floor_z: {value: -1200, unit: mm, source: "ASSUMED", note: "floor top surface z (origin on collimator axis)"}
+  ceiling_z: {value: 2300, unit: mm, source: "ASSUMED", note: "ceiling underside z"}
+  tube_top_z: {value: 1330, unit: mm, source: "ASSUMED", note: "chute upper end"}
+  tube_bottom_z: {value: -580, unit: mm, source: "ASSUMED", note: "chute lower end"}
+  pebble_radius: {value: 30, unit: mm, source: "ASSUMED", note: "half of pebble_dia"}
+  fuel_zone_radius: {value: 25, unit: mm, source: "ASSUMED", note: "half of fuel_zone_dia"}
+  chute_outer_radius: {value: 40.5, unit: mm, source: "S1+ASSUMED", note: "chute outer radius"}
+  cabinet_inner: {value: 594, unit: mm, source: "ASSUMED", note: "cabinet interior edge"}
+  eq_x_outer: {value: -4214.5, unit: mm, source: "S1+ASSUMED", note: "building outer face, equipment side"}
+  bums_x_outer: {value: 4685.5, unit: mm, source: "S1+ASSUMED", note: "building outer face, BUMS side"}
+  building_half_y: {value: 2300, unit: mm, source: "ASSUMED", note: "building outer half-width"}
+  floor_bottom_z: {value: -1400, unit: mm, source: "ASSUMED", note: "floor underside z"}
+  roof_top_z: {value: 2600, unit: mm, source: "ASSUMED", note: "roof top z"}
+  p1_y: {value: 220, unit: mm, source: "S2+ASSUMED", note: "P1 y: adjacent to Pb chamber side"}
+  p1_x: {value: 775.5, unit: mm, source: "S1+S2+ASSUMED", note: "P1 x: mid of Pb cavity"}
+  p3_x: {value: 1985.5, unit: mm, source: "S1+S2+ASSUMED", note: "P3 x on axis"}
+conflicts:
+  - {id: C1, between: [S3, S4], topic: "crystal length / bore", resolution: "use S4 43 mm length and phi10.8 x 30 mm pole (S3 gives 62.6 mm dia only)"}
+  - {id: C2, between: [S2, S1], topic: "collimator vs counter-bore", resolution: "S2 540 mm W collimator kept; S1 counter-bore d4 read as diameter"}
+  - {id: C3, between: [S2], topic: "source-detector 480 mm vs 540 mm collimator", resolution: "published component dimensions take precedence; source_detector derived from the stack and tagged ASSUMED"}
+  - {id: C4, between: [S1], topic: "d2 = d3 = 15 mm", resolution: "single 15 mm steel layer in the beam path"}
+variants:
+  ornl_benchmark: {note: "python openmc_station.py --variant ornl_benchmark : pebble alone, tally sphere at 100 cm, concrete floor at 100 cm"}

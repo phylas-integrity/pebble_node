@@ -1,0 +1,14 @@
+{
+ "A": {
+  "pixels": 2665000,
+  "mm_per_px": 1.0,
+  "agree_all": 0.9948502814258912,
+  "agree_excluding_2px_edges": 1.0
+ },
+ "B": {
+  "pixels": 1860000,
+  "mm_per_px": 5.0,
+  "agree_all": 0.9992849462365592,
+  "agree_excluding_2px_edges": 0.9996064516129032
+ }
+}

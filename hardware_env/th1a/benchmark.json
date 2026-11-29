@@ -1,0 +1,52 @@
+{
+ "scale": "toy",
+ "variant": "ornl_benchmark",
+ "burnup_GWd_tHM": 88.41,
+ "cooling_h": 100.0,
+ "S5_R_per_h": 33.5,
+ "S5_source": "ORNL/SPR-2023/2988",
+ "gray_per_roentgen_air_kerma": 0.00877,
+ "gate_band": [
+  0.5,
+  2.0
+ ],
+ "gate_source": "full line spectrum: T1.1 inventory plus T1.3 short-lived set (all lines in measurement.gen_spectra.line_table)",
+ "gate_result": {
+  "source_file": "source_88p41_100h.json",
+  "n_lines": 784,
+  "n_radiating_labels": 54,
+  "photons_per_s_total": 11998911346760.521,
+  "histories": 10000000,
+  "simulation_s": 193.39208324,
+  "air_kerma_Gy_per_h": 0.722861895649162,
+  "air_kerma_rel_err": 0.01487428360311283,
+  "exposure_R_per_h": 82.42438946968781,
+  "ratio_to_S5": 2.4604295364085913
+ },
+ "gate_passed": false,
+ "diagnostic_T11_nuclides_only_NOT_THE_GATE": {
+  "source_file": "source_88p41_100h_T11only.json",
+  "n_lines": 57,
+  "n_radiating_labels": 54,
+  "photons_per_s_total": 2426959310836.5986,
+  "histories": 10000000,
+  "simulation_s": 110.088699481,
+  "air_kerma_Gy_per_h": 0.20307053492150032,
+  "air_kerma_rel_err": 0.021121519242288816,
+  "exposure_R_per_h": 23.155135110775408,
+  "ratio_to_S5": 0.6911980630082212
+ },
+ "analytic_point_unattenuated_R_per_h": 93.94800901711099,
+ "analytic_short_lived_share_R_per_h": 67.71617298343531,
+ "analytic_T11_only_R_per_h": 26.231836033675698,
+ "analytic_top_labels_R_per_h": {
+  "La140": 28.73965380488992,
+  "I132": 12.27478771401696,
+  "Nb95": 11.76017589988123,
+  "Zr95": 10.674495054152409,
+  "Ru103": 7.60936113833832,
+  "Np239": 7.212675472127868
+ },
+ "tally": "air sphere radius 31.3 mm (S3 crystal radius) at 100 cm, concrete floor 100 cm below, pebble alone; air kerma by NIST air mu_en/rho (EnergyFunctionFilter)",
+ "stop": true
+}

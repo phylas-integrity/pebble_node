@@ -1,0 +1,6 @@
+{
+ "scale": "toy",
+ "air_kerma_Gy_per_h_point_unattenuated": 0.8239240390800634,
+ "exposure_R_per_h_point_unattenuated": 93.94800901711099,
+ "note": "point source, no self-attenuation, no floor, no air attenuation; 1 R = 8.77e-3 Gy air kerma"
+}

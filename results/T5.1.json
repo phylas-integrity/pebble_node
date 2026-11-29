@@ -1,0 +1,462 @@
+{
+ "task": "T5.1",
+ "scale": "toy",
+ "decision_v2_plus_three_variants": "9 main cells = 3 models {v2 (8.6, existing MLP), r5.0 (retrained, 5), r2.4 (retrained, 2.4)} x 3 methods. A retrained 8.6 variant (r8.6x, 10k samples) is reported as 3 EXTRA cells and excluded from the main rule.",
+ "test_set": "test (a): mu 0.4 seed 3, odd pebble ids",
+ "interval": "central 90% Gaussian",
+ "interval_scale": 1.6449,
+ "models": {
+  "v2": {
+   "target_width": 8.6,
+   "role": "existing v2 MLP (runs_scaled/model_observed_v2.pt), original features_v2.h5",
+   "achieved_width90_float": 8.628327561299269,
+   "width_rel_error": 0.003293902476659172,
+   "coverage90_float": 0.8887140287769785,
+   "rmse_float": 2.8076713158293436,
+   "mean_counts_cs137_test_a": 383.37432553956836,
+   "mean_counts_cs134_test_a": 157.7761915467626,
+   "train_info": {
+    "source": "existing"
+   },
+   "n_train_rows": 68070
+  },
+  "r5.0": {
+   "target_width": 5.0,
+   "role": "retrained, count time 150 s",
+   "achieved_width90_float": 4.956146830346993,
+   "width_rel_error": -0.00877063393060129,
+   "coverage90_float": 0.9505395683453237,
+   "rmse_float": 1.2096975963245795,
+   "mean_counts_cs137_test_a": 2875.8855665467627,
+   "mean_counts_cs134_test_a": 1181.9644784172663,
+   "train_info": {
+    "epochs": 59,
+    "best_val_nll_std": -2.872999906539917,
+    "source": "retrained",
+    "count_time_s": 150.0,
+    "sigma_eff_run": null,
+    "obs_seed": 501
+   },
+   "n_train_rows": 10000
+  },
+  "r2.4": {
+   "target_width": 2.4,
+   "role": "retrained, count time 500 s and sigma_eff_run 0.02",
+   "achieved_width90_float": 2.452137129882183,
+   "width_rel_error": 0.02172380411757624,
+   "coverage90_float": 0.8900629496402878,
+   "rmse_float": 0.7084842616813697,
+   "mean_counts_cs137_test_a": 9778.953012589927,
+   "mean_counts_cs134_test_a": 4018.9511016187053,
+   "train_info": {
+    "epochs": 84,
+    "best_val_nll_std": -3.825171947479248,
+    "source": "retrained",
+    "count_time_s": 500.0,
+    "sigma_eff_run": 0.02,
+    "obs_seed": 1
+   },
+   "n_train_rows": 10000
+  },
+  "r8.6x": {
+   "target_width": 8.6,
+   "role": "EXTRA retrained at the v2 observation law (20 s), 10k samples",
+   "achieved_width90_float": 9.185710226339577,
+   "width_rel_error": 0.0681058402720438,
+   "coverage90_float": 0.9236735611510791,
+   "rmse_float": 2.6083039251026707,
+   "mean_counts_cs137_test_a": 383.46537769784175,
+   "mean_counts_cs134_test_a": 157.5826214028777,
+   "train_info": {
+    "epochs": 70,
+    "best_val_nll_std": -2.3308005332946777,
+    "source": "retrained",
+    "count_time_s": 20.0,
+    "sigma_eff_run": null,
+    "obs_seed": 201
+   },
+   "n_train_rows": 10000
+  }
+ },
+ "cells": [
+  {
+   "model": "v2",
+   "method": "dynamic",
+   "extra": false,
+   "target_width": 8.6,
+   "mean_width90_float": 8.628327561299269,
+   "mean_width90_quant": 8.620446997014586,
+   "rms_mu_perturbation": 0.7871507699594591,
+   "rms_sigma_perturbation": 0.04850773084664641,
+   "ratio_width_over_sigma_pert": 177.87530792930895,
+   "ratio_width_over_mu_pert": 10.961467473053043,
+   "coverage90_float": 0.8887140287769785,
+   "coverage90_quant": 0.864658273381295,
+   "coverage_drop_pp": 2.40557553956835,
+   "coverage_drop_pp_ci95_cluster": [
+    1.8520181749216311,
+    2.969757554948602
+   ],
+   "rmse_quant": 2.908316736497212,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": null
+  },
+  {
+   "model": "v2",
+   "method": "static",
+   "extra": false,
+   "target_width": 8.6,
+   "mean_width90_float": 8.628327561299269,
+   "mean_width90_quant": 8.609943963302236,
+   "rms_mu_perturbation": 1.4637500695729515,
+   "rms_sigma_perturbation": 0.0617496048585782,
+   "ratio_width_over_sigma_pert": 139.730895137876,
+   "ratio_width_over_mu_pert": 5.894672690821173,
+   "coverage90_float": 0.8887140287769785,
+   "coverage90_quant": 0.8154226618705036,
+   "coverage_drop_pp": 7.329136690647486,
+   "coverage_drop_pp_ci95_cluster": [
+    6.579236835394633,
+    8.118777742359693
+   ],
+   "rmse_quant": 3.2075869450875545,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": 1000,
+   "qat_epochs": null
+  },
+  {
+   "model": "v2",
+   "method": "qat",
+   "extra": false,
+   "target_width": 8.6,
+   "mean_width90_float": 8.628327561299269,
+   "mean_width90_quant": 10.331452428135053,
+   "rms_mu_perturbation": 1.425618008354795,
+   "rms_sigma_perturbation": 0.6876919579938328,
+   "ratio_width_over_sigma_pert": 12.546791424564903,
+   "ratio_width_over_mu_pert": 6.052341869093399,
+   "coverage90_float": 0.8887140287769785,
+   "coverage90_quant": 0.8917491007194245,
+   "coverage_drop_pp": -0.30350719424460104,
+   "coverage_drop_pp_ci95_cluster": [
+    -0.9461574597323648,
+    0.34771042041940703
+   ],
+   "rmse_quant": 3.291890778199007,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": 10
+  },
+  {
+   "model": "r5.0",
+   "method": "dynamic",
+   "extra": false,
+   "target_width": 5.0,
+   "mean_width90_float": 4.956146830346993,
+   "mean_width90_quant": 5.004538286675268,
+   "rms_mu_perturbation": 0.9233367607825366,
+   "rms_sigma_perturbation": 0.050115398597821464,
+   "ratio_width_over_sigma_pert": 98.89469043477665,
+   "ratio_width_over_mu_pert": 5.367648122388859,
+   "coverage90_float": 0.9505395683453237,
+   "coverage90_quant": 0.8486960431654677,
+   "coverage_drop_pp": 10.184352517985607,
+   "coverage_drop_pp_ci95_cluster": [
+    9.485884687942843,
+    10.910127810255215
+   ],
+   "rmse_quant": 1.538838825947007,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": null
+  },
+  {
+   "model": "r5.0",
+   "method": "static",
+   "extra": false,
+   "target_width": 5.0,
+   "mean_width90_float": 4.956146830346993,
+   "mean_width90_quant": 4.960727167088681,
+   "rms_mu_perturbation": 1.6369523036201976,
+   "rms_sigma_perturbation": 0.05549683506888946,
+   "ratio_width_over_sigma_pert": 89.30503557896262,
+   "ratio_width_over_mu_pert": 3.0276672199832824,
+   "coverage90_float": 0.9505395683453237,
+   "coverage90_quant": 0.7225719424460432,
+   "coverage_drop_pp": 22.796762589928054,
+   "coverage_drop_pp_ci95_cluster": [
+    21.88061240015503,
+    23.649572096686608
+   ],
+   "rmse_quant": 2.0418932842839324,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": 1000,
+   "qat_epochs": null
+  },
+  {
+   "model": "r5.0",
+   "method": "qat",
+   "extra": false,
+   "target_width": 5.0,
+   "mean_width90_float": 4.956146830346993,
+   "mean_width90_quant": 8.0644272778957,
+   "rms_mu_perturbation": 1.6816801181906167,
+   "rms_sigma_perturbation": 1.1295908931380252,
+   "ratio_width_over_sigma_pert": 4.387559124683382,
+   "ratio_width_over_mu_pert": 2.947140051628546,
+   "coverage90_float": 0.9505395683453237,
+   "coverage90_quant": 0.9289568345323741,
+   "coverage_drop_pp": 2.1582733812949617,
+   "coverage_drop_pp_ci95_cluster": [
+    1.5575277987519767,
+    2.7926842446921523
+   ],
+   "rmse_quant": 2.105148579694532,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": 10
+  },
+  {
+   "model": "r2.4",
+   "method": "dynamic",
+   "extra": false,
+   "target_width": 2.4,
+   "mean_width90_float": 2.452137129882183,
+   "mean_width90_quant": 2.4455008418202206,
+   "rms_mu_perturbation": 0.7571294791125631,
+   "rms_sigma_perturbation": 0.02773422643560741,
+   "ratio_width_over_sigma_pert": 88.41555886101564,
+   "ratio_width_over_mu_pert": 3.2387289063904237,
+   "coverage90_float": 0.8900629496402878,
+   "coverage90_quant": 0.7097571942446043,
+   "coverage_drop_pp": 18.03057553956835,
+   "coverage_drop_pp_ci95_cluster": [
+    17.08949813067132,
+    19.065287774293154
+   ],
+   "rmse_quant": 1.0224529023800595,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": null
+  },
+  {
+   "model": "r2.4",
+   "method": "static",
+   "extra": false,
+   "target_width": 2.4,
+   "mean_width90_float": 2.452137129882183,
+   "mean_width90_quant": 2.4309848608801197,
+   "rms_mu_perturbation": 1.6089443554657428,
+   "rms_sigma_perturbation": 0.03289229600609724,
+   "ratio_width_over_sigma_pert": 74.55050050101794,
+   "ratio_width_over_mu_pert": 1.5240658395376017,
+   "coverage90_float": 0.8900629496402878,
+   "coverage90_quant": 0.4680755395683453,
+   "coverage_drop_pp": 42.19874100719424,
+   "coverage_drop_pp_ci95_cluster": [
+    41.001279956475386,
+    43.342386794689425
+   ],
+   "rmse_quant": 1.762074106963045,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": 1000,
+   "qat_epochs": null
+  },
+  {
+   "model": "r2.4",
+   "method": "qat",
+   "extra": false,
+   "target_width": 2.4,
+   "mean_width90_float": 2.452137129882183,
+   "mean_width90_quant": 5.59532885689926,
+   "rms_mu_perturbation": 1.4778250841823186,
+   "rms_sigma_perturbation": 1.1059104599868084,
+   "ratio_width_over_sigma_pert": 2.2173016881596657,
+   "ratio_width_over_mu_pert": 1.6592877980812943,
+   "coverage90_float": 0.8900629496402878,
+   "coverage90_quant": 0.8769109712230215,
+   "coverage_drop_pp": 1.315197841726623,
+   "coverage_drop_pp_ci95_cluster": [
+    0.5166739700355192,
+    2.1570610043815304
+   ],
+   "rmse_quant": 1.5401956947745647,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": 10
+  },
+  {
+   "model": "r8.6x",
+   "method": "dynamic",
+   "extra": true,
+   "target_width": 8.6,
+   "mean_width90_float": 9.185710226339577,
+   "mean_width90_quant": 9.166010845265813,
+   "rms_mu_perturbation": 0.8031996242605265,
+   "rms_sigma_perturbation": 0.05534845165589021,
+   "ratio_width_over_sigma_pert": 165.9614668798423,
+   "ratio_width_over_mu_pert": 11.436397564050766,
+   "coverage90_float": 0.9236735611510791,
+   "coverage90_quant": 0.8975944244604317,
+   "coverage_drop_pp": 2.607913669064743,
+   "coverage_drop_pp_ci95_cluster": [
+    2.12354105015988,
+    3.08688463683985
+   ],
+   "rmse_quant": 2.729855874429568,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": null
+  },
+  {
+   "model": "r8.6x",
+   "method": "static",
+   "extra": true,
+   "target_width": 8.6,
+   "mean_width90_float": 9.185710226339577,
+   "mean_width90_quant": 9.130067845539594,
+   "rms_mu_perturbation": 1.4176376941401887,
+   "rms_sigma_perturbation": 0.06945933658407318,
+   "ratio_width_over_sigma_pert": 132.24586755477065,
+   "ratio_width_over_mu_pert": 6.479589435515681,
+   "coverage90_float": 0.9236735611510791,
+   "coverage90_quant": 0.8554406474820144,
+   "coverage_drop_pp": 6.82329136690647,
+   "coverage_drop_pp_ci95_cluster": [
+    6.168678186865495,
+    7.486018936503116
+   ],
+   "rmse_quant": 2.979112790346671,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": 1000,
+   "qat_epochs": null
+  },
+  {
+   "model": "r8.6x",
+   "method": "qat",
+   "extra": true,
+   "target_width": 8.6,
+   "mean_width90_float": 9.185710226339577,
+   "mean_width90_quant": 10.407667403783023,
+   "rms_mu_perturbation": 1.9055620008826941,
+   "rms_sigma_perturbation": 0.5080400876778879,
+   "ratio_width_over_sigma_pert": 18.080679948554735,
+   "ratio_width_over_mu_pert": 4.820473026899452,
+   "coverage90_float": 0.9236735611510791,
+   "coverage90_quant": 0.9027652877697842,
+   "coverage_drop_pp": 2.0908273381294973,
+   "coverage_drop_pp_ci95_cluster": [
+    1.514063396118491,
+    2.6669027042867945
+   ],
+   "rmse_quant": 3.2488268579284303,
+   "n_rows": 8896,
+   "n_pebbles": 1750,
+   "n_calibration_samples": null,
+   "qat_epochs": 10
+  }
+ ],
+ "rule": {
+  "threshold_pp": 3.0,
+  "ratio_definition": "mean 90% interval width of the float model (GWd/tHM) / RMS sigma perturbation (GWd/tHM)",
+  "n_cells_main": 9,
+  "n_cells_all": 12,
+  "min_ratio_main": 2.2173016881596657,
+  "min_ratio_all": 2.2173016881596657,
+  "min_ratio_width_over_mu_pert_main": 1.5240658395376017,
+  "min_ratio_width_over_mu_pert_all": 1.5240658395376017,
+  "max_drop_pp_main": 42.19874100719424,
+  "max_drop_pp_all": 42.19874100719424,
+  "n_cells_drop_gt_3pp_main": 5,
+  "n_cells_drop_gt_3pp_all": 6,
+  "n_cells_drop_ci_lower_gt_3pp_all": 6,
+  "cells_drop_gt_3pp": [
+   "v2/static",
+   "r5.0/dynamic",
+   "r5.0/static",
+   "r2.4/dynamic",
+   "r2.4/static",
+   "r8.6x/static"
+  ],
+  "ratio_below_which_drop_gt_3pp_sigma": 139.730895137876,
+  "crossing_found": true,
+  "spearman_rho_sigma_ratio_vs_drop": 0.3916083916083916,
+  "spearman_rho_mu_ratio_vs_drop": -0.2377622377622378,
+  "by_family": {
+   "all9_sigma_ratio": {
+    "monotone": false,
+    "bracket": null,
+    "n_cells": 9,
+    "n_drop_gt_3pp": 5,
+    "max_ratio_with_drop_gt_3pp": 139.730895137876,
+    "min_ratio_with_drop_le_3pp": 2.2173016881596657
+   },
+   "all9_mu_ratio": {
+    "monotone": false,
+    "bracket": null,
+    "n_cells": 9,
+    "n_drop_gt_3pp": 5,
+    "max_ratio_with_drop_gt_3pp": 5.894672690821173,
+    "min_ratio_with_drop_le_3pp": 1.6592877980812943
+   },
+   "ptq6_sigma_ratio": {
+    "monotone": true,
+    "bracket": [
+     139.730895137876,
+     177.87530792930895
+    ],
+    "n_cells": 6,
+    "n_drop_gt_3pp": 5,
+    "max_ratio_with_drop_gt_3pp": 139.730895137876,
+    "min_ratio_with_drop_le_3pp": 177.87530792930895
+   },
+   "ptq6_mu_ratio": {
+    "monotone": true,
+    "bracket": [
+     5.894672690821173,
+     10.961467473053043
+    ],
+    "n_cells": 6,
+    "n_drop_gt_3pp": 5,
+    "max_ratio_with_drop_gt_3pp": 5.894672690821173,
+    "min_ratio_with_drop_le_3pp": 10.961467473053043
+   },
+   "qat3_max_drop_pp": 2.1582733812949617
+  },
+  "sigma_ratio_threshold_identified": false,
+  "mu_ratio_ptq_threshold_identified": true
+ },
+ "prior_ort": {
+  "ort_dynamic_int8_v2_delta_coverage_pp": -0.24730215827338808,
+  "ort_dynamic_int8_v2_max_abs_mean_diff": 1.6491050720214844
+ },
+ "seeds": {
+  "fit": 1234,
+  "train_subsample": 7,
+  "calibration_subsample": 11,
+  "bootstrap": 99,
+  "bootstrap_resamples": 2000
+ },
+ "wall_s": 22.06602716445923,
+ "acceptance": {
+  "passed": true,
+  "table_cells": 9,
+  "achieved_widths_within_15pct_of_target": true,
+  "width_tolerance_rel": 0.15,
+  "sigma_ratio_threshold_identified": false,
+  "mu_ratio_ptq_threshold_identified": true,
+  "note": "table complete; the brief's sigma-perturbation ratio does not order the drops (non-monotone), a width/mu-perturbation threshold holds for the six PTQ cells only"
+ }
+}

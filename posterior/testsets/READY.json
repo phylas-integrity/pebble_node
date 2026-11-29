@@ -1,0 +1,25 @@
+{
+ "files": [
+  "posterior/testsets/test_s0.70.h5",
+  "posterior/testsets/test_s0.85.h5",
+  "posterior/testsets/test_s1.00.h5",
+  "posterior/testsets/test_s1.15.h5",
+  "posterior/testsets/test_s1.30.h5"
+ ],
+ "seeds": {
+  "0.70": 21070,
+  "0.85": 21085,
+  "1.00": 21100,
+  "1.15": 21115,
+  "1.30": 21130
+ },
+ "n_rows": 2071,
+ "n_pebbles": 1579,
+ "check_source_sd": 0.02,
+ "estimator": "peaks.ml_cs137 (HPGe 1024 bins, templates at logged cooling)",
+ "added_columns": [
+  "live_fraction_hpge",
+  "live_fraction_nai"
+ ],
+ "live_fraction_note": "per spectrum, gen_spectra.mu_nb dead-time live factor at the test sensitivity; counts unchanged"
+}

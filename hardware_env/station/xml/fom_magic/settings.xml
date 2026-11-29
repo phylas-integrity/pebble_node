@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<settings>
+  <run_mode>fixed source</run_mode>
+  <particles>200000</particles>
+  <batches>10</batches>
+  <source type="independent" strength="1.0" particle="photon">
+    <space type="point">
+      <parameters>0 0 0</parameters>
+    </space>
+    <energy type="discrete">
+      <parameters>661657.0 1.0</parameters>
+    </energy>
+  </source>
+  <output>
+    <tallies>false</tallies>
+  </output>
+  <photon_transport>true</photon_transport>
+  <seed>101</seed>
+  <cutoff>
+    <energy_photon>10000.0</energy_photon>
+  </cutoff>
+  <weight_window_generators>
+    <weight_windows_generator>
+      <mesh>1</mesh>
+      <energy_bounds>10000.0 100000.0 400000.0 1000000.0</energy_bounds>
+      <particle_type>photon</particle_type>
+      <max_realizations>10</max_realizations>
+      <update_interval>1</update_interval>
+      <on_the_fly>true</on_the_fly>
+      <method>magic</method>
+    </weight_windows_generator>
+  </weight_window_generators>
+  <mesh id="1" name="ww_room">
+    <dimension>44 23 20</dimension>
+    <lower_left>-421.45 -230.0 -140.0</lower_left>
+    <upper_right>468.55 230.0 260.0</upper_right>
+  </mesh>
+</settings>

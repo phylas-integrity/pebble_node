@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{Does Quantization Silently Break Interval Coverage? A Toy-Scale Study of Posterior MLPs in Two Domains}
+\author{Draft, toy scale, not for submission}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A neural posterior that outputs a mean and a variance can be deployed as an interval with a stated nominal coverage. We ask what fixed-point and integer quantization do to that coverage. We study a burnup posterior MLP (3-64-64-2) and a seismic building MLP (23-64-64-2), both trained on simulated data. Post-training int8 quantization lowers the nominal 90 percent coverage by more than 3 percentage points (pp) in 5 of 9 cells, by up to 42.20 pp, while quantization-aware training stays below 3 pp. With the default hls4ml rounding, the burnup model fails at \texttt{ap\_fixed<16,6>} (coverage 83.13 percent against 88.87 percent in float); with rounding and saturation it holds down to 12 bits. The seismic model fails at the same widths. Flipping stored bits of the 12-bit model drives median coverage below 0.85 at 8 flips. No single ratio of interval width to perturbation separates passing from failing types in either domain. We derive the coverage loss of a Gaussian interval whose centre is shifted by $r\sigma$ and test it against 54 measured points. It is exceeded at 12 of them, so we keep it as a conjecture. All results are toy scale and C simulation; none is a board or real-data result.
+\end{abstract}
+
+\section{Introduction and scope}
+A deployed regression model that reports a mean $\mu$ and a standard deviation $\sigma$ implies a central interval $\mu \pm z\sigma$ with $z = 1.6449$ for nominal 90 percent coverage. Quantization changes both outputs. The question here is narrow: how much does nominal coverage move, and is there a simple perturbation-to-width rule that predicts it? The application context is burnup estimation of pebble-bed fuel from gamma spectra \cite{nabielek2018}; the spectra are simulated and the simulation is unreconciled against the absolute counts of that reference, so no statement below concerns absolute counts in a real detector. Every number in this draft is read from a results file of the repository (results/T5.1.json, results/T5.2.json, hardware/th3/results\_TH\_3.json, seismic/td6/results\_TD\_6.json) or from studies/A/draft\_numbers.json, which studies/A/make\_figures.py writes from those files.
+
+\section{Method}
+\paragraph{Models and data.} The burnup model is the amortised posterior MLP (3-64-64-2, ReLU, 4546 parameters) with a Gaussian negative log-likelihood head. The held-out set is test (a), 8896 passes from 1750 pebbles. The seismic model is a 23-64-64-2 MLP predicting a damage fraction; test\_in has 250 records and test\_ood has 500. Float coverage is 0.8887 on the burnup set, and 0.964 and 0.74 on the two seismic sets. The seismic float model is already over-covering in distribution; this matters for how its rows are read.
+
+\paragraph{Quantizers (T5.1).} PyTorch eager-mode int8: dynamic post-training quantization, static post-training quantization calibrated on 1000 training samples, and quantization-aware training for 10 epochs. Three models with achieved mean 90 percent widths near 8.6, 5.0 and 2.4 (GWd/tHM) give 9 main cells; a retrained 8.6 variant adds 3 extra cells. Perturbations are RMS differences between quantized and float outputs; the drop is float minus quantized coverage with a pebble-clustered bootstrap interval.
+
+\paragraph{Fixed point (T5.2, TD.6).} hls4ml 1.3.0 with the Vivado backend, \texttt{io\_parallel}, Latency strategy, reuse factor 1, one precision for the whole model, bit-accurate C simulation of the generated code. The primary sweep uses plain \texttt{ap\_fixed} (truncation, wrap); a secondary sweep uses rounding and saturation (\texttt{AP\_RND}, \texttt{AP\_SAT}); a supplementary sweep adds wider plain types. A type fails the pre-registered rule if coverage is outside the 0.87 to 0.93 band (C1) or more than 3 pp below float (C2). The pre-registration was written before any narrow width was simulated. For the seismic model C1 cannot be used as written (float coverage 0.964 is outside the band), so a two-sided rule within 3 pp of float is reported beside C2.
+
+\paragraph{Bit flips (TH.3).} Single flips of stored weight and bias codes of the 12-bit saturating model (54552 stored bits), emulated bit-exactly in integer arithmetic. For each number of flips $k$ there are 200 uniformly drawn fault sets; the emulator agrees with the C simulation on all held-out rows.
+
+\section{Results}
+\subsection{Integer quantization (T5.1)}
+Post-training quantization lowers coverage by more than 3 pp in 5 of the 9 main cells (6 of 12 with the extra cells), by up to 42.20 pp for static quantization of the model with width 2.4. Quantization-aware training stays below 3 pp in every cell, with a largest drop of 2.16 pp, but its perturbation includes the effect of the fine-tune. The brief's ratio of width to RMS sigma perturbation does not order the drops (Spearman 0.3916, wrong sign): post-training quantization perturbs $\sigma$ very little and $\mu$ a lot, and quantization-aware training does the reverse. Restricted to the six post-training cells the width to mu-perturbation ratio brackets the failures between 5.895 and 10.961; this is a bracket on six cells, not a threshold.
+
+\subsection{Fixed point (T5.2) and a second domain (TD.6)}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_coverage_vs_bits.png}
+\caption{Coverage against total bits. Left: burnup model (T5.2). Right: seismic model (TD.6), dotted lines are float32. Truncation and wrap (TRN/WRAP) fails early; rounding and saturation (RND/SAT) holds to a lower width, but below it coverage rises again because the intervals become very wide.}
+\label{fig:bits}
+\end{figure}
+With truncation and wrap the burnup model fails at \texttt{ap\_fixed<16,6>}: coverage 83.13 percent, a drop of 5.74 pp, and both criteria trip. Plain truncation recovers only at 18 bits (88.59 percent). With rounding and saturation the model holds to \texttt{ap\_fixed<12,4>} (87.97 percent, drop 0.90 pp) and fails at \texttt{ap\_fixed<10,4>} (83.97 percent, drop 4.90 pp). At 8 and 6 bits the saturating types exceed the band from above (95.28 and 95.89 percent) because their intervals are very wide, so a one-sided drop criterion passes degenerate types. The seismic model repeats the pattern (Figure~\ref{fig:bits}): plain types first fail at 16 bits on both sets and saturating types at 10 bits on both. Its narrowest type within the two-sided rule on both sets is \texttt{ap\_fixed<16,6,AP\_RND,AP\_SAT>}. On the seismic model too, no single ratio threshold exists: the Spearman correlations between ratio and drop are $-0.3289$ and $-0.5762$ on test\_in for the sigma and mu ratios, and $-0.1516$ and $-0.2923$ on test\_ood.
+
+\subsection{Bit flips (TH.3)}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig2_th3_bitflips.png}
+\caption{Coverage of the 12-bit saturating burnup model against the number of flipped stored bits (200 uniform fault sets per point).}
+\label{fig:flips}
+\end{figure}
+The no-fault coverage of the 12-bit type is 0.8797, close to the 0.85 line before any fault. A single flip takes coverage below 0.85 in 0.175 of uniform fault sets, the median over sets falls below 0.85 at 8 flips (median 0.6962), and the median is 0.0203 at 128 flips (Figure~\ref{fig:flips}). In stratified single-flip sets the fraction below 0.85 is 0.545 for the sign bit, 0.44 for the three non-sign integer bits and 0.015 for the fraction bits. This is a vulnerability map, not a rate: no flip rate or dose is in these data.
+
+\section{Derivation: a coverage-loss expression}
+Let the float model be calibrated and Gaussian at an input: $y \sim \mathcal N(\mu,\sigma^2)$. Let the quantized model output $\mu_q = \mu + \delta$ and $\sigma_q = s\sigma$, and define $r = |\delta|/\sigma$ and $\varepsilon = 1 - s$. Write $z = 1.6449$ and $1-\alpha = 2\Phi(z) - 1$ for the nominal level (0.9).
+
+\paragraph{Proposition.} The interval $\mu_q \pm z\sigma_q$ has coverage
+\begin{equation}
+ C(r,s) = \Phi(zs - r) - \Phi(-zs - r),
+\end{equation}
+and the coverage loss is $D(r,s) = (1-\alpha) - C(r,s)$.
+
+\emph{Proof.} $y \in \mu_q \pm zs\sigma$ iff $(y-\mu)/\sigma \in [\delta/\sigma - zs,\ \delta/\sigma + zs]$, a standard normal variable in an interval of half-width $zs$ centred at $r$ (by symmetry take $\delta \ge 0$). $\square$
+
+\paragraph{Monotonicity.} $\partial C/\partial r = \varphi(zs+r) - \varphi(zs-r) \le 0$ for $r \ge 0$, and $\partial C/\partial s = z[\varphi(zs-r) + \varphi(zs+r)] > 0$, so $D$ is non-decreasing in $r$ and non-increasing in $s$. If at every input $|\delta_i| \le r_{\max}\sigma_i$ and $s_i \ge 1-\varepsilon$, then the conditional coverage at every input is at least $C(r_{\max}, 1-\varepsilon)$, hence so is the average coverage. This is a bound in the strict sense, but it needs the maximum over inputs of the relative mean perturbation and a per-input lower bound on $s$.
+
+\paragraph{Small perturbations.} Expanding at $r = 0$, $s = 1$: $D \approx z\varphi(z)\,r^2 + 2z\varphi(z)\,\varepsilon$, with $z\varphi(z) = 0.1696$ and $2z\varphi(z) = 0.3393$. The loss is quadratic in the mean shift and linear in a sigma shrink. With $\varepsilon = 0$ the loss reaches the 3 pp line at $r = 0.4216$. If $r$ exceeds a few units the loss saturates at the nominal level, and if $\varepsilon \ge 1$ the interval has zero width.
+
+\subsection{Test against the measured points}
+The stored results contain only aggregates for T5.1 and T5.2, so we evaluated the expression at $r = \text{RMS}\,|\delta\mu| / \bar\sigma$ and $\varepsilon = \text{RMS}\,\delta\sigma / \bar\sigma$, with $\bar\sigma$ the float mean width over $2z$. This is not the strict bound above (RMS and mean replace maxima and minima), so it is a conjecture that measured drops satisfy $\text{drop} \le D(r, 1-\varepsilon)$. There are 54 points: 12 from T5.1 (all cells), 14 from T5.2 (ten requested and four supplementary types), and 14 from each of the two TD.6 sets.
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+source & points & drop above 3 pp & exceed $D$ & exceed $D$ (interval) \\
+\midrule
+T5.1 (all cells) & 12 & 6 & 6 & 4 \\
+T5.2 & 14 & 7 & 0 & 0 \\
+TD.6 test\_in & 14 & 7 & 3 & 0 \\
+TD.6 test\_ood & 14 & 7 & 3 & 0 \\
+all & 54 & 27 & 12 & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Measured drops against the conjectured coverage-loss expression. ``Interval'' counts points whose bootstrap lower limit of the drop is also above $D$.}
+\label{tab:bound}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig3_drop_vs_r.png}
+\caption{Measured drop against $r$ for the 54 points. The curve is $D$ with $\varepsilon = 0$; filled markers exceed $D$ evaluated with each point's own $\varepsilon$.}
+\label{fig:bound}
+\end{figure}
+The expression is exceeded at 12 of 54 points (Table~\ref{tab:bound}), and at 4 of them the lower end of the drop interval is above it, so it does not hold as stated and we keep it as a conjecture. The worst excess is 3.68 pp, at \texttt{ap\_fixed<18,6>} on the seismic out-of-distribution set (measured drop 7.00 pp against 3.32 pp). The excesses sit at modest $r$, near or below one; a possible reason, not tested here, is that an RMS ratio understates the inputs whose shift is large relative to a small local $\sigma$. Four of the excesses are at a float model calibrated within 3 pp of nominal (T5.1 v2 and the retrained 8.6 variant, dynamic and static). All 14 T5.2 points lie within it; its float coverage is within 3 pp of nominal. At large $r$ the expression is vacuous: it reaches the nominal level, and 17 of 54 points have $\varepsilon \ge 1$. The mean absolute difference between measured and predicted coverage (fixed-shift form) is 19.21 pp for T5.1, 32.73 pp for T5.2, 34.20 pp on test\_in and 29.20 pp on test\_ood, so it is not a calibrated predictor of coverage in the failing regime. One observation holds in this sample: none of the 27 failing points has $D \le 3$ pp. That is post hoc and is not a guarantee.
+
+\subsection{No single ratio threshold}
+A single threshold on $r$ does not separate passing from failing types in any source (Spearman between $r$ and drop: 0.2378 for T5.1, 0.5286 for T5.2, 0.5762 and 0.2923 for the two TD.6 sets). For T5.2 failing types span $r$ from 0.5626 to 25.26 and passing types from 0.0022 to 4.803; for TD.6 test\_in 0.5138 to 11.94 against 0.0032 to 2.341. The reason is the one in the results: narrow saturating types cover by inflating $\sigma$, and quantization-aware training re-fits both heads, so $r$ alone does not order the damage. The perturbation to width ratio of the brief, a function of the same two perturbations, has the same limitation.
+
+\section{Limitations}
+\begin{itemize}
+\item Toy scale. Simulated burnup spectra (unreconciled against \cite{nabielek2018}) and simulated seismic records; one trained network per domain; TD.6 test\_in has only 250 records and wide bootstrap intervals. Real records are the core of the companion study and are not started.
+\item C simulation only. No synthesis, no board; the resource figures in T5.2 are analytic or a learned regressor and disagree by more than an order of magnitude in DSP count. Board runs (T5.3, T5.4) are open.
+\item No upset rate. TH.3 injects chosen numbers of flips. A flip rate needs a station dose; the dose task (TH.1a) stopped at its benchmark gate against the reference \cite{ornl2023} and produced no station case.
+\item The coverage-loss expression is a conjecture. It was evaluated at aggregate RMS ratios, assumes a calibrated Gaussian float model, and is exceeded at 12 of 54 points. The seismic float model is over-covering (0.964) and heavy tailed, and the test\_ood float model is at 0.74.
+\item The T5.2 first-failure width depends on the integer and fraction split and the rounding mode; both were taken from the brief and not tuned per layer.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{nabielek2018} H. Nabielek, J. Liu, Y. Liu, Burnup Measurement Error Analysis of HTR Fuel Using Ab-initio Monte-Carlo Simulations, Proceedings of HTR 2018, Warsaw, 8-10 Oct 2018, paper HTR 2018-0034.
+\bibitem{ornl2023} ORNL/SPR-2023/2988 (exposure-rate benchmark for an 88.41 GWd/tHM pebble at 100 h cooling, as cited in the repository's station sources).
+\end{thebibliography}
+\end{document}

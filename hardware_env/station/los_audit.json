@@ -1,0 +1,3173 @@
+{
+ "superseded": "mu values here are the ENDF/B-VIII.0 photoatomic table of the first audit; the mu_x criterion uses NIST XCOM (materials.md, xcom_table.json, mux_audit.json). Kept for the record.",
+ "E_eV": 661657.0,
+ "step_mm": 0.25,
+ "mu_per_cm_and_rho": {
+  "graphite": [
+   0.1349155113114033,
+   1.75
+  ],
+  "steel": [
+   0.5761623405248258,
+   7.85
+  ],
+  "tungsten": [
+   1.882612429504177,
+   19.3
+  ],
+  "lead": [
+   1.2474184250253404,
+   11.35
+  ],
+  "aluminium": [
+   0.20140189190366398,
+   2.7
+  ],
+  "germanium": [
+   0.3762386654938182,
+   5.32
+  ],
+  "concrete": [
+   0.1787846241597723,
+   2.3
+  ],
+  "air": [
+   9.2860807115284e-05,
+   0.001205
+  ],
+  "void": [
+   0.0,
+   0.0
+  ]
+ },
+ "segments": [
+  {
+   "tally": "P1",
+   "source": "pebble_0",
+   "length_mm": 806.1018856199258,
+   "pieces": [
+    [
+     "pebble_0_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "pebble_0_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_mid",
+     "air",
+     0.5
+    ],
+    [
+     "turntable",
+     "steel",
+     16.795
+    ],
+    [
+     "counterbore_air",
+     "air",
+     20.789
+    ],
+    [
+     "flange",
+     "steel",
+     20.789
+    ],
+    [
+     "collimator_W",
+     "tungsten",
+     94.331
+    ],
+    [
+     "concrete",
+     "concrete",
+     217.507
+    ],
+    [
+     "bums_air",
+     "air",
+     355.39
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 261.5895982121387,
+   "transmission_661keV": 3.024242067681368e-11,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P1",
+   "source": "q_up_1",
+   "length_mm": 843.9788208243143,
+   "pieces": [
+    [
+     "q_up_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     4.027
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.376
+    ],
+    [
+     "eq_air",
+     "air",
+     50.647
+    ],
+    [
+     "concrete",
+     "concrete",
+     326.491
+    ],
+    [
+     "bums_air",
+     "air",
+     374.438
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 81.66797645391544,
+   "transmission_661keV": 0.0011958025099943637,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P1",
+   "source": "q_up_2",
+   "length_mm": 948.578014714657,
+   "pieces": [
+    [
+     "q_up_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     8.244
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     9.414
+    ],
+    [
+     "eq_air",
+     "air",
+     56.924
+    ],
+    [
+     "concrete",
+     "concrete",
+     366.955
+    ],
+    [
+     "bums_air",
+     "air",
+     427.041
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 91.7895625377754,
+   "transmission_661keV": 0.0005460685750066513,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P1",
+   "source": "q_up_3",
+   "length_mm": 1101.045071738664,
+   "pieces": [
+    [
+     "q_up_3_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_3_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     14.391
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     10.927
+    ],
+    [
+     "eq_air",
+     "air",
+     66.073
+    ],
+    [
+     "concrete",
+     "concrete",
+     425.936
+    ],
+    [
+     "bums_air",
+     "air",
+     503.717
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 106.54310360884216,
+   "transmission_661keV": 0.00017420137664906837,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P1",
+   "source": "q_up_4",
+   "length_mm": 1284.4455029311287,
+   "pieces": [
+    [
+     "q_up_4_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_4_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     21.786
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     12.747
+    ],
+    [
+     "eq_air",
+     "air",
+     77.079
+    ],
+    [
+     "concrete",
+     "concrete",
+     496.884
+    ],
+    [
+     "bums_air",
+     "air",
+     595.949
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 124.28992591881604,
+   "transmission_661keV": 4.407426029895433e-05,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P1",
+   "source": "q_up_5",
+   "length_mm": 1487.380331320809,
+   "pieces": [
+    [
+     "q_up_5_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_5_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     29.967
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     14.761
+    ],
+    [
+     "eq_air",
+     "air",
+     89.257
+    ],
+    [
+     "concrete",
+     "concrete",
+     575.389
+    ],
+    [
+     "bums_air",
+     "air",
+     698.006
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 143.92700234383636,
+   "transmission_661keV": 9.63262995501177e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P1",
+   "source": "q_dn_1",
+   "length_mm": 843.9788208243143,
+   "pieces": [
+    [
+     "q_dn_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     4.027
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.376
+    ],
+    [
+     "eq_air",
+     "air",
+     50.647
+    ],
+    [
+     "concrete",
+     "concrete",
+     326.491
+    ],
+    [
+     "bums_air",
+     "air",
+     374.438
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 81.66797645391544,
+   "transmission_661keV": 0.0011958025099943637,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P1",
+   "source": "q_dn_2",
+   "length_mm": 948.578014714657,
+   "pieces": [
+    [
+     "q_dn_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     8.244
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     9.414
+    ],
+    [
+     "eq_air",
+     "air",
+     56.924
+    ],
+    [
+     "concrete",
+     "concrete",
+     366.955
+    ],
+    [
+     "bums_air",
+     "air",
+     427.041
+    ],
+    [
+     "tally_P1",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 91.7895625377754,
+   "transmission_661keV": 0.0005460685750066513,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P2",
+   "source": "pebble_0",
+   "length_mm": 509.9019513592785,
+   "pieces": [
+    [
+     "pebble_0_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "pebble_0_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_mid",
+     "air",
+     10.792
+    ],
+    [
+     "chute_air_taper_up",
+     "air",
+     20.396
+    ],
+    [
+     "chute_air_up",
+     "air",
+     104.53
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     40.792
+    ],
+    [
+     "eq_air",
+     "air",
+     253.392
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 32.02184250793817,
+   "transmission_661keV": 0.0633478346340546,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P2",
+   "source": "q_up_1",
+   "length_mm": 269.2582403567252,
+   "pieces": [
+    [
+     "q_up_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     57.509
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     21.541
+    ],
+    [
+     "eq_air",
+     "air",
+     110.209
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 16.909417449524575,
+   "transmission_661keV": 0.19246134756306182,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P2",
+   "source": "q_up_2",
+   "length_mm": 100.0,
+   "pieces": [
+    [
+     "q_up_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     2.5
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.0
+    ],
+    [
+     "eq_air",
+     "air",
+     9.5
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 6.279999999999997,
+   "transmission_661keV": 0.42052466498422214,
+   "strict_unshielded": true,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P2",
+   "source": "q_up_3",
+   "length_mm": 269.2582403567252,
+   "pieces": [
+    [
+     "q_up_3_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_3_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     57.509
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     21.541
+    ],
+    [
+     "eq_air",
+     "air",
+     110.209
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 16.909417449524575,
+   "transmission_661keV": 0.19246134756306182,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P2",
+   "source": "q_up_4",
+   "length_mm": 509.9019513592785,
+   "pieces": [
+    [
+     "q_up_4_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_4_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     135.718
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     40.792
+    ],
+    [
+     "eq_air",
+     "air",
+     253.392
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 32.02184250793817,
+   "transmission_661keV": 0.0633478346340546,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P2",
+   "source": "q_up_5",
+   "length_mm": 756.6372975210778,
+   "pieces": [
+    [
+     "q_up_5_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_5_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     215.907
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     60.531
+    ],
+    [
+     "eq_air",
+     "air",
+     400.199
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 47.516822254382774,
+   "transmission_661keV": 0.02027230968638418,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P2",
+   "source": "q_dn_1",
+   "length_mm": 756.6372975210778,
+   "pieces": [
+    [
+     "q_dn_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     161.681
+    ],
+    [
+     "chute_air_taper_dn",
+     "air",
+     20.177
+    ],
+    [
+     "chute_air_mid",
+     "air",
+     18.916
+    ],
+    [
+     "turntable",
+     "steel",
+     61.792
+    ],
+    [
+     "taper_steel_up",
+     "steel",
+     13.872
+    ],
+    [
+     "eq_air",
+     "air",
+     400.199
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 59.39602781797847,
+   "transmission_661keV": 0.008478254504927498,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P2",
+   "source": "q_dn_2",
+   "length_mm": 1004.987562112089,
+   "pieces": [
+    [
+     "q_dn_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     201.991
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     14.281
+    ],
+    [
+     "q_dn_1_fuel",
+     "graphite",
+     4.975
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     14.281
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     61.093
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     80.399
+    ],
+    [
+     "eq_air",
+     "air",
+     55.274
+    ],
+    [
+     "turntable",
+     "steel",
+     80.399
+    ],
+    [
+     "eq_air",
+     "air",
+     412.294
+    ],
+    [
+     "tally_P2",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 132.09547023196404,
+   "transmission_661keV": 3.990367677140737e-05,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "pebble_0",
+   "length_mm": 1985.5,
+   "pieces": [
+    [
+     "pebble_0_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "pebble_0_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_mid",
+     "air",
+     0.5
+    ],
+    [
+     "turntable",
+     "steel",
+     15.0
+    ],
+    [
+     "counterbore_air",
+     "air",
+     20.0
+    ],
+    [
+     "coll_bore_a",
+     "air",
+     196.5
+    ],
+    [
+     "coll_throat",
+     "air",
+     20.0
+    ],
+    [
+     "coll_bore_b",
+     "air",
+     343.5
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     20.0
+    ],
+    [
+     "al_cap",
+     "aluminium",
+     1.0
+    ],
+    [
+     "cap_vacuum",
+     "void",
+     4.0
+    ],
+    [
+     "ge_crystal",
+     "germanium",
+     13.0
+    ],
+    [
+     "cap_vacuum",
+     "void",
+     34.0
+    ],
+    [
+     "al_cap",
+     "aluminium",
+     1.0
+    ],
+    [
+     "can_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "can_air",
+     "air",
+     194.0
+    ],
+    [
+     "can_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     27.0
+    ],
+    [
+     "pb_back_plate",
+     "lead",
+     60.0
+    ],
+    [
+     "bums_air",
+     "air",
+     214.5
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     247.0
+    ],
+    [
+     "tally_P4b",
+     "air",
+     100.0
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     247.0
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "bums_air",
+     "air",
+     135.5
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 96.75100000000015,
+   "transmission_661keV": 4.580373462376121e-05,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "q_up_1",
+   "length_mm": 2001.1772160405985,
+   "pieces": [
+    [
+     "q_up_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     2.757
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.063
+    ],
+    [
+     "eq_air",
+     "air",
+     45.355
+    ],
+    [
+     "concrete",
+     "concrete",
+     302.369
+    ],
+    [
+     "bums_air",
+     "air",
+     331.88
+    ],
+    [
+     "pb_shell",
+     "lead",
+     212.384
+    ],
+    [
+     "pb_back_plate",
+     "lead",
+     60.474
+    ],
+    [
+     "bums_air",
+     "air",
+     216.194
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.024
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     598.69
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.024
+    ],
+    [
+     "bums_air",
+     "air",
+     136.965
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 390.3149259190334,
+   "transmission_661keV": 2.1669336281231215e-18,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "q_up_2",
+   "length_mm": 2047.4887667579521,
+   "pieces": [
+    [
+     "q_up_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     3.515
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.25
+    ],
+    [
+     "eq_air",
+     "air",
+     46.405
+    ],
+    [
+     "concrete",
+     "concrete",
+     309.366
+    ],
+    [
+     "bums_air",
+     "air",
+     839.929
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.094
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     612.545
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.094
+    ],
+    [
+     "bums_air",
+     "air",
+     141.291
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 82.48734657733351,
+   "transmission_661keV": 0.0011325570211470697,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "q_up_3",
+   "length_mm": 2122.43026976153,
+   "pieces": [
+    [
+     "q_up_3_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_3_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     4.741
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.552
+    ],
+    [
+     "eq_air",
+     "air",
+     48.103
+    ],
+    [
+     "concrete",
+     "concrete",
+     320.69
+    ],
+    [
+     "bums_air",
+     "air",
+     870.672
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.207
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     634.965
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.207
+    ],
+    [
+     "bums_air",
+     "air",
+     148.293
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 85.50652103653724,
+   "transmission_661keV": 0.0008967329878585091,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "q_up_4",
+   "length_mm": 2223.108240729632,
+   "pieces": [
+    [
+     "q_up_4_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_4_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     6.389
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.957
+    ],
+    [
+     "eq_air",
+     "air",
+     50.385
+    ],
+    [
+     "concrete",
+     "concrete",
+     335.902
+    ],
+    [
+     "bums_air",
+     "air",
+     1124.542
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     6.669
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     449.205
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.359
+    ],
+    [
+     "bums_air",
+     "air",
+     157.699
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 92.16113542462065,
+   "transmission_661keV": 0.0005415341266061551,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "q_up_5",
+   "length_mm": 2346.2118936703055,
+   "pieces": [
+    [
+     "q_up_5_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_5_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     8.404
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     9.453
+    ],
+    [
+     "eq_air",
+     "air",
+     53.175
+    ],
+    [
+     "concrete",
+     "concrete",
+     354.502
+    ],
+    [
+     "bums_air",
+     "air",
+     1327.586
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     5.631
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     334.715
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.545
+    ],
+    [
+     "bums_air",
+     "air",
+     169.2
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 96.15945259202057,
+   "transmission_661keV": 0.0003960024054413264,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "q_dn_1",
+   "length_mm": 2001.1772160405985,
+   "pieces": [
+    [
+     "q_dn_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     2.757
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.063
+    ],
+    [
+     "eq_air",
+     "air",
+     45.355
+    ],
+    [
+     "concrete",
+     "concrete",
+     302.369
+    ],
+    [
+     "bums_air",
+     "air",
+     331.88
+    ],
+    [
+     "pb_shell",
+     "lead",
+     212.384
+    ],
+    [
+     "pb_back_plate",
+     "lead",
+     60.474
+    ],
+    [
+     "bums_air",
+     "air",
+     216.194
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.024
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     598.69
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.024
+    ],
+    [
+     "bums_air",
+     "air",
+     136.965
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 390.3149259190334,
+   "transmission_661keV": 2.1669336281231215e-18,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P3",
+   "source": "q_dn_2",
+   "length_mm": 2047.4887667579521,
+   "pieces": [
+    [
+     "q_dn_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     3.515
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.25
+    ],
+    [
+     "eq_air",
+     "air",
+     46.405
+    ],
+    [
+     "concrete",
+     "concrete",
+     309.366
+    ],
+    [
+     "bums_air",
+     "air",
+     839.929
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.094
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     612.545
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.094
+    ],
+    [
+     "bums_air",
+     "air",
+     141.291
+    ],
+    [
+     "tally_P3",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 82.48734657733351,
+   "transmission_661keV": 0.0011325570211470697,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "pebble_0",
+   "length_mm": 2000.0,
+   "pieces": [
+    [
+     "pebble_0_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "pebble_0_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_mid",
+     "air",
+     0.5
+    ],
+    [
+     "turntable",
+     "steel",
+     35.0
+    ],
+    [
+     "eq_air",
+     "air",
+     1634.5
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "cabinet_air",
+     "air",
+     247.0
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 29.830000000000084,
+   "transmission_661keV": 0.07337997964325806,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "q_up_1",
+   "length_mm": 2015.5644370746375,
+   "pieces": [
+    [
+     "q_up_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     2.753
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.062
+    ],
+    [
+     "eq_air",
+     "air",
+     1672.415
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.023
+    ],
+    [
+     "cabinet_air",
+     "air",
+     249.311
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 8.702199534920283,
+   "transmission_661keV": 0.3458353488585358,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "q_up_2",
+   "length_mm": 2061.5528128088304,
+   "pieces": [
+    [
+     "q_up_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     3.5
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.246
+    ],
+    [
+     "eq_air",
+     "air",
+     11.544
+    ],
+    [
+     "tally_P2",
+     "air",
+     87.447
+    ],
+    [
+     "eq_air",
+     "air",
+     1611.582
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.092
+    ],
+    [
+     "cabinet_air",
+     "air",
+     256.141
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 8.900754363621095,
+   "transmission_661keV": 0.3406872373530264,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "q_up_3",
+   "length_mm": 2136.000936329383,
+   "pieces": [
+    [
+     "q_up_3_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_3_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     4.71
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.544
+    ],
+    [
+     "eq_air",
+     "air",
+     1772.347
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.204
+    ],
+    [
+     "cabinet_air",
+     "air",
+     267.196
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 9.222183937805616,
+   "transmission_661keV": 0.33251518728774526,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "q_up_4",
+   "length_mm": 2236.06797749979,
+   "pieces": [
+    [
+     "q_up_4_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_4_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     6.336
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.944
+    ],
+    [
+     "eq_air",
+     "air",
+     1855.377
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.354
+    ],
+    [
+     "cabinet_air",
+     "air",
+     282.056
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 9.65422353776984,
+   "transmission_661keV": 0.3218389398435681,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "q_up_5",
+   "length_mm": 2358.495283014151,
+   "pieces": [
+    [
+     "q_up_5_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_5_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     8.326
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     9.434
+    ],
+    [
+     "eq_air",
+     "air",
+     1956.961
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.538
+    ],
+    [
+     "cabinet_air",
+     "air",
+     300.237
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 10.182803400883477,
+   "transmission_661keV": 0.309242177653768,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "q_dn_1",
+   "length_mm": 2015.5644370746375,
+   "pieces": [
+    [
+     "q_dn_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     2.753
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.062
+    ],
+    [
+     "eq_air",
+     "air",
+     1672.415
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.023
+    ],
+    [
+     "cabinet_air",
+     "air",
+     249.311
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 8.702199534920283,
+   "transmission_661keV": 0.3458353488585358,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P4_equipment_room",
+   "source": "q_dn_2",
+   "length_mm": 2061.5528128088304,
+   "pieces": [
+    [
+     "q_dn_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     3.5
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.246
+    ],
+    [
+     "eq_air",
+     "air",
+     1710.573
+    ],
+    [
+     "cabinet_steel",
+     "steel",
+     3.092
+    ],
+    [
+     "cabinet_air",
+     "air",
+     256.141
+    ],
+    [
+     "tally_P4_equipment_room",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 8.900754363621095,
+   "transmission_661keV": 0.3406872373530264,
+   "strict_unshielded": false,
+   "tvl_unshielded": true
+  },
+  {
+   "tally": "P5",
+   "source": "pebble_0",
+   "length_mm": 5000.0,
+   "pieces": [
+    [
+     "pebble_0_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "pebble_0_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_mid",
+     "air",
+     0.5
+    ],
+    [
+     "turntable",
+     "steel",
+     15.0
+    ],
+    [
+     "counterbore_air",
+     "air",
+     20.0
+    ],
+    [
+     "coll_bore_a",
+     "air",
+     196.5
+    ],
+    [
+     "coll_throat",
+     "air",
+     20.0
+    ],
+    [
+     "coll_bore_b",
+     "air",
+     343.5
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     20.0
+    ],
+    [
+     "al_cap",
+     "aluminium",
+     1.0
+    ],
+    [
+     "cap_vacuum",
+     "void",
+     4.0
+    ],
+    [
+     "ge_crystal",
+     "germanium",
+     13.0
+    ],
+    [
+     "cap_vacuum",
+     "void",
+     34.0
+    ],
+    [
+     "al_cap",
+     "aluminium",
+     1.0
+    ],
+    [
+     "can_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "can_air",
+     "air",
+     194.0
+    ],
+    [
+     "can_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     27.0
+    ],
+    [
+     "pb_back_plate",
+     "lead",
+     60.0
+    ],
+    [
+     "bums_air",
+     "air",
+     214.5
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     247.0
+    ],
+    [
+     "tally_P4b",
+     "air",
+     100.0
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     247.0
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "bums_air",
+     "air",
+     135.5
+    ],
+    [
+     "tally_P3",
+     "air",
+     100.0
+    ],
+    [
+     "bums_air",
+     "air",
+     2350.0
+    ],
+    [
+     "concrete",
+     "concrete",
+     300.0
+    ],
+    [
+     "outside_air",
+     "air",
+     264.5
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 165.7510000000001,
+   "transmission_661keV": 2.0921765423457744e-07,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P5",
+   "source": "q_up_1",
+   "length_mm": 5006.246098625196,
+   "pieces": [
+    [
+     "q_up_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     2.541
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.01
+    ],
+    [
+     "eq_air",
+     "air",
+     45.056
+    ],
+    [
+     "concrete",
+     "concrete",
+     300.375
+    ],
+    [
+     "bums_air",
+     "air",
+     815.517
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.004
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     594.742
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.004
+    ],
+    [
+     "bums_air",
+     "air",
+     2588.73
+    ],
+    [
+     "concrete",
+     "concrete",
+     300.375
+    ],
+    [
+     "outside_air",
+     "air",
+     264.893
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 149.17612118694285,
+   "transmission_661keV": 6.185142978177548e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P5",
+   "source": "q_up_2",
+   "length_mm": 5024.9378105604455,
+   "pieces": [
+    [
+     "q_up_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     2.662
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.04
+    ],
+    [
+     "eq_air",
+     "air",
+     45.224
+    ],
+    [
+     "concrete",
+     "concrete",
+     301.496
+    ],
+    [
+     "bums_air",
+     "air",
+     4019.95
+    ],
+    [
+     "concrete",
+     "concrete",
+     301.496
+    ],
+    [
+     "outside_air",
+     "air",
+     266.069
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 144.99960543158704,
+   "transmission_661keV": 8.383341004830824e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P5",
+   "source": "q_up_3",
+   "length_mm": 5055.937104039171,
+   "pieces": [
+    [
+     "q_up_3_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_3_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     2.864
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.089
+    ],
+    [
+     "eq_air",
+     "air",
+     45.503
+    ],
+    [
+     "concrete",
+     "concrete",
+     303.356
+    ],
+    [
+     "bums_air",
+     "air",
+     4044.75
+    ],
+    [
+     "concrete",
+     "concrete",
+     303.356
+    ],
+    [
+     "outside_air",
+     "air",
+     268.018
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 145.89412109357494,
+   "transmission_661keV": 7.819570245687446e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P5",
+   "source": "q_up_4",
+   "length_mm": 5099.019513592785,
+   "pieces": [
+    [
+     "q_up_4_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_4_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     3.144
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.158
+    ],
+    [
+     "eq_air",
+     "air",
+     45.891
+    ],
+    [
+     "concrete",
+     "concrete",
+     305.941
+    ],
+    [
+     "bums_air",
+     "air",
+     4079.216
+    ],
+    [
+     "concrete",
+     "concrete",
+     305.941
+    ],
+    [
+     "outside_air",
+     "air",
+     270.728
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 147.13730706987337,
+   "transmission_661keV": 7.098453328363111e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P5",
+   "source": "q_up_5",
+   "length_mm": 5153.882032022076,
+   "pieces": [
+    [
+     "q_up_5_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_5_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     3.5
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.246
+    ],
+    [
+     "eq_air",
+     "air",
+     46.385
+    ],
+    [
+     "concrete",
+     "concrete",
+     309.233
+    ],
+    [
+     "bums_air",
+     "air",
+     4123.106
+    ],
+    [
+     "concrete",
+     "concrete",
+     309.233
+    ],
+    [
+     "outside_air",
+     "air",
+     274.179
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 148.7204198257903,
+   "transmission_661keV": 6.275599158173573e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P5",
+   "source": "q_dn_1",
+   "length_mm": 5006.246098625196,
+   "pieces": [
+    [
+     "q_dn_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     2.541
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.01
+    ],
+    [
+     "eq_air",
+     "air",
+     45.056
+    ],
+    [
+     "concrete",
+     "concrete",
+     300.375
+    ],
+    [
+     "bums_air",
+     "air",
+     815.517
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.004
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     594.742
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.004
+    ],
+    [
+     "bums_air",
+     "air",
+     2588.73
+    ],
+    [
+     "concrete",
+     "concrete",
+     300.375
+    ],
+    [
+     "outside_air",
+     "air",
+     264.893
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 149.17612118694285,
+   "transmission_661keV": 6.185142978177548e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P5",
+   "source": "q_dn_2",
+   "length_mm": 5024.9378105604455,
+   "pieces": [
+    [
+     "q_dn_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     2.662
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.04
+    ],
+    [
+     "eq_air",
+     "air",
+     45.224
+    ],
+    [
+     "concrete",
+     "concrete",
+     301.496
+    ],
+    [
+     "bums_air",
+     "air",
+     4019.95
+    ],
+    [
+     "concrete",
+     "concrete",
+     301.496
+    ],
+    [
+     "outside_air",
+     "air",
+     266.069
+    ],
+    [
+     "tally_P5",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 144.99960543158704,
+   "transmission_661keV": 8.383341004830824e-06,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "pebble_0",
+   "length_mm": 1500.0,
+   "pieces": [
+    [
+     "pebble_0_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "pebble_0_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_mid",
+     "air",
+     0.5
+    ],
+    [
+     "turntable",
+     "steel",
+     15.0
+    ],
+    [
+     "counterbore_air",
+     "air",
+     20.0
+    ],
+    [
+     "coll_bore_a",
+     "air",
+     196.5
+    ],
+    [
+     "coll_throat",
+     "air",
+     20.0
+    ],
+    [
+     "coll_bore_b",
+     "air",
+     343.5
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     20.0
+    ],
+    [
+     "al_cap",
+     "aluminium",
+     1.0
+    ],
+    [
+     "cap_vacuum",
+     "void",
+     4.0
+    ],
+    [
+     "ge_crystal",
+     "germanium",
+     13.0
+    ],
+    [
+     "cap_vacuum",
+     "void",
+     34.0
+    ],
+    [
+     "al_cap",
+     "aluminium",
+     1.0
+    ],
+    [
+     "can_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "can_air",
+     "air",
+     194.0
+    ],
+    [
+     "can_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     27.0
+    ],
+    [
+     "pb_back_plate",
+     "lead",
+     60.0
+    ],
+    [
+     "bums_air",
+     "air",
+     214.5
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.0
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     247.0
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 94.39599999999999,
+   "transmission_661keV": 5.4690765038678885e-05,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "q_up_1",
+   "length_mm": 1520.690632574555,
+   "pieces": [
+    [
+     "q_up_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     2.948
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.11
+    ],
+    [
+     "eq_air",
+     "air",
+     45.621
+    ],
+    [
+     "concrete",
+     "concrete",
+     304.138
+    ],
+    [
+     "bums_air",
+     "air",
+     182.483
+    ],
+    [
+     "pb_front_plate",
+     "lead",
+     60.828
+    ],
+    [
+     "pb_shell",
+     "lead",
+     278.286
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     25.852
+    ],
+    [
+     "pb_back_plate",
+     "lead",
+     60.828
+    ],
+    [
+     "bums_air",
+     "air",
+     217.459
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.041
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     251.097
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 532.6396352322614,
+   "transmission_661keV": 3.264740878860318e-25,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "q_up_2",
+   "length_mm": 1581.1388300841897,
+   "pieces": [
+    [
+     "q_up_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     4.258
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.433
+    ],
+    [
+     "eq_air",
+     "air",
+     47.434
+    ],
+    [
+     "concrete",
+     "concrete",
+     316.228
+    ],
+    [
+     "bums_air",
+     "air",
+     858.558
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.162
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     263.065
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 81.83447535743817,
+   "transmission_661keV": 0.0011852117235742923,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "q_up_3",
+   "length_mm": 1677.0509831248423,
+   "pieces": [
+    [
+     "q_up_3_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_3_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     6.336
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     8.944
+    ],
+    [
+     "eq_air",
+     "air",
+     50.312
+    ],
+    [
+     "concrete",
+     "concrete",
+     335.41
+    ],
+    [
+     "bums_air",
+     "air",
+     910.639
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.354
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     282.056
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 86.7985686996178,
+   "transmission_661keV": 0.0008071371819480067,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "q_up_4",
+   "length_mm": 1802.7756377319947,
+   "pieces": [
+    [
+     "q_up_4_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_4_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     9.06
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     9.615
+    ],
+    [
+     "eq_air",
+     "air",
+     54.083
+    ],
+    [
+     "concrete",
+     "concrete",
+     360.555
+    ],
+    [
+     "bums_air",
+     "air",
+     978.907
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.606
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     306.95
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 93.30565783076358,
+   "transmission_661keV": 0.00048779461464351295,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "q_up_5",
+   "length_mm": 1952.5624189766636,
+   "pieces": [
+    [
+     "q_up_5_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_up_5_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_up",
+     "air",
+     12.306
+    ],
+    [
+     "tube_steel_up",
+     "steel",
+     10.414
+    ],
+    [
+     "eq_air",
+     "air",
+     58.577
+    ],
+    [
+     "concrete",
+     "concrete",
+     390.512
+    ],
+    [
+     "bums_air",
+     "air",
+     1060.241
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.905
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     336.607
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 101.05812237912869,
+   "transmission_661keV": 0.0002677122363978206,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "q_dn_1",
+   "length_mm": 1520.690632574555,
+   "pieces": [
+    [
+     "q_dn_1_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_1_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     2.948
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.11
+    ],
+    [
+     "eq_air",
+     "air",
+     45.621
+    ],
+    [
+     "concrete",
+     "concrete",
+     304.138
+    ],
+    [
+     "bums_air",
+     "air",
+     182.483
+    ],
+    [
+     "pb_front_plate",
+     "lead",
+     60.828
+    ],
+    [
+     "pb_shell",
+     "lead",
+     278.286
+    ],
+    [
+     "pb_cavity_air",
+     "air",
+     25.852
+    ],
+    [
+     "pb_back_plate",
+     "lead",
+     60.828
+    ],
+    [
+     "bums_air",
+     "air",
+     217.459
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.041
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     251.097
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 532.6396352322614,
+   "transmission_661keV": 3.264740878860318e-25,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  },
+  {
+   "tally": "P4b",
+   "source": "q_dn_2",
+   "length_mm": 1581.1388300841897,
+   "pieces": [
+    [
+     "q_dn_2_fuel",
+     "graphite",
+     25.0
+    ],
+    [
+     "q_dn_2_shell",
+     "graphite",
+     5.0
+    ],
+    [
+     "chute_air_dn",
+     "air",
+     4.258
+    ],
+    [
+     "tube_steel_dn",
+     "steel",
+     8.433
+    ],
+    [
+     "eq_air",
+     "air",
+     47.434
+    ],
+    [
+     "concrete",
+     "concrete",
+     316.228
+    ],
+    [
+     "bums_air",
+     "air",
+     858.558
+    ],
+    [
+     "cabinet_P4b_steel",
+     "steel",
+     3.162
+    ],
+    [
+     "cabinet_P4b_air",
+     "air",
+     263.065
+    ],
+    [
+     "tally_P4b",
+     "air",
+     50.0
+    ]
+   ],
+   "mass_thickness_g_cm2": 81.83447535743817,
+   "transmission_661keV": 0.0011852117235742923,
+   "strict_unshielded": false,
+   "tvl_unshielded": false
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install ruff
+      - name: Lint (informational)
+        run: ruff check --exit-zero .
+      # The full suite needs ENDF data, Docker with OpenMC and sibling checkouts, so CI runs the
+      # self-contained traceability tests only. Run the full suite locally (see README).
+      - name: Tests (self-contained subset)
+        run: python -m pytest tests/test_orphans.py

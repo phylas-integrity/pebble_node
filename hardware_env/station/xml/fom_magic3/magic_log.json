@@ -1,0 +1,34 @@
+{
+ "generation": [
+  {
+   "iter": 2,
+   "wall_s": 1126.2175843715668,
+   "particles": 20000,
+   "with_ww": true,
+   "ww_nonzero_lower_bounds": 34162,
+   "ww_total_bins": 60720
+  },
+  {
+   "iter": 3,
+   "wall_s": 863.6123957633972,
+   "particles": 20000,
+   "with_ww": true,
+   "ww_nonzero_lower_bounds": 38737,
+   "ww_total_bins": 60720
+  }
+ ],
+ "generation_wall_s": 2007.1536228656769,
+ "mesh_dim": [
+  44,
+  23,
+  20
+ ],
+ "mesh_mm": 200.0,
+ "energy_bounds_eV": [
+  10000.0,
+  100000.0,
+  400000.0,
+  1000000.0
+ ],
+ "params_hash": "05eea9a37efb"
+}

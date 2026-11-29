@@ -1,0 +1,125 @@
+{
+ "task": "R3.5",
+ "scale": "toy",
+ "status": "AWAITING USER APPROVAL",
+ "search_utc": "2026-11-04T20:36:06Z",
+ "selection": {
+  "min_ram_mb": 64000,
+  "min_reliability": 0.98,
+  "n_cheapest": 10
+ },
+ "tiers": {
+  "cpu_only_num_gpus_0": {
+   "n_eligible": 0,
+   "cheapest_usd_h": null,
+   "median_of_cheapest_usd_h": null,
+   "offer_ids": []
+  },
+  "cpu32_ram64_any_gpu": {
+   "n_eligible": 51,
+   "cheapest_usd_h": 0.1081,
+   "median_of_cheapest_usd_h": 0.1825,
+   "offer_ids": [
+    54307122,
+    59072092,
+    57788269,
+    51326867,
+    20596913,
+    46718781,
+    57444661,
+    25353519,
+    53783013,
+    59147736
+   ]
+  },
+  "gpu_rtx4090": {
+   "n_eligible": 18,
+   "cheapest_usd_h": 0.4147,
+   "median_of_cheapest_usd_h": 0.5105,
+   "offer_ids": [
+    55664939,
+    59155760,
+    53963452,
+    53044621,
+    47462759,
+    58694458,
+    51008170,
+    52376629,
+    59099568,
+    57613989
+   ]
+  }
+ },
+ "planning_price_usd_h": 0.1825,
+ "cap_factor": 1.3,
+ "t2_1_runtime_s": 945.8832235336304,
+ "t2_1_train_rows": 36054,
+ "t2_3_rows": 1800000,
+ "dem_projection_h": {
+  "20k": [
+   38.5,
+   67.0
+  ],
+  "50k": [
+   115.5,
+   418.6
+  ]
+ },
+ "jobs": {
+  "T7.2": {
+   "what": "DEM 20k pebbles, 6 passes (dem/bed.py, -j 4)",
+   "instance": ">= 32 cores, >= 64 GB (GPU attached, unused)",
+   "hours": 67.0,
+   "expected_usd": 12.23,
+   "cap_usd": 15.9
+  },
+  "T7.3": {
+   "what": "DEM 50k pebbles, 6 passes; gate: 1-pass jam check first (1/6 of the hours)",
+   "instance": ">= 32 cores, >= 64 GB (GPU attached, unused)",
+   "hours": 418.6,
+   "gpu_tier_usd_h": 0.5105,
+   "gpu_tier_expected_usd": 213.7,
+   "expected_usd": 76.39,
+   "cap_usd": 99.31
+  },
+  "T2.3": {
+   "what": "posterior (T2.1 MLP design) on T7.2/T7.3 histories; runs after them",
+   "instance": ">= 32 cores, >= 64 GB (GPU attached, unused)",
+   "hours": 13.1,
+   "expected_usd": 2.39,
+   "cap_usd": 3.11
+  }
+ },
+ "expected_total_usd": 91.01,
+ "total_cap_usd": 118.32,
+ "prerequisites": {
+  "passed": [
+   "T1.3",
+   "T2.1",
+   "T4.1",
+   "T4.2",
+   "T5.1",
+   "T6.1",
+   "T7.1"
+  ],
+  "not_passed": {
+   "T2.2": "failed: training defect suspected"
+  }
+ },
+ "t7_1_status": "10k run executed; jammed after about 1.03 passes (4-diameter chute, central reinsertion); 6 passes not reached",
+ "constants": {
+  "search_date": [
+   2026,
+   11,
+   4
+  ],
+  "offers_file_date": 20261104,
+  "vcpu": 32,
+  "ram_gb": 64,
+  "gpu_model_number": 4090,
+  "passes": 6,
+  "dem_threads": 4,
+  "t2_2_attempts": 3,
+  "jam_check_passes": 1
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "task": "TH.3",
+ "scale": "toy",
+ "design": "single-bit flips in stored weight and bias codes of the v2 MLP, bit-exact numpy emulation of hls4ml ap_fixed",
+ "fixed_point_type": "ap_fixed<12,4,AP_RND,AP_SAT>",
+ "type_total_bits": 12,
+ "type_int_bits_incl_sign": 4,
+ "type_frac_bits": 8,
+ "type_choice": "smallest type in the T5.2 report that keeps calibration (first failing width is ap_fixed<10,4,AP_RND,AP_SAT>); the T5.2 report states no single recommendation",
+ "n_params": 4546,
+ "total_stored_bits": 54552,
+ "n_weight_params": 4416,
+ "n_bias_params": 130,
+ "seed": 20261103,
+ "sets_per_k": 200,
+ "ks": [
+  1,
+  2,
+  4,
+  8,
+  16,
+  32,
+  64,
+  128
+ ],
+ "n_heldout": 8896,
+ "heldout": "test (a): mu 0.4 seed 3, odd pebble ids",
+ "coverage_definition": "nominal central 90% Gaussian interval (z = 1.6448536269514722) on real burnup units, as T5.2",
+ "threshold": 0.85,
+ "baseline_coverage90_no_fault": 0.8797212230215827,
+ "emulator_vs_t5_2": {
+  "max_abs_mu_diff": 0.0,
+  "max_abs_lv_diff": 0.0,
+  "n_mismatch": 0,
+  "n": 8896,
+  "coverage90_emulated": 0.8797212230215827,
+  "coverage90_t5_2": 0.8797212230215827
+ },
+ "csim_cross_check": {
+  "fault_set_seed": 20261104,
+  "hls4ml_minor": 1.3,
+  "built": true,
+  "type": "ap_fixed<12,4,AP_RND,AP_SAT>",
+  "hls4ml": "1.3.0",
+  "sets": [
+   {
+    "set": "a",
+    "k": 1,
+    "max_abs_mu_diff": 0.0,
+    "max_abs_lv_diff": 0.0,
+    "n_mismatch": 0
+   },
+   {
+    "set": "b",
+    "k": 8,
+    "max_abs_mu_diff": 0.0,
+    "max_abs_lv_diff": 0.0,
+    "n_mismatch": 0
+   },
+   {
+    "set": "c",
+    "k": 128,
+    "max_abs_mu_diff": 0.0,
+    "max_abs_lv_diff": 0.0,
+    "n_mismatch": 0
+   }
+  ]
+ },
+ "per_k": {
+  "1": {
+   "n_sets": 200,
+   "median": 0.8797212230215827,
+   "p05": 0.5831497302158274,
+   "p95": 0.882947392086331,
+   "mean": 0.8402197616906474,
+   "min": 0.0,
+   "max": 0.8992805755395683,
+   "frac_below_0p85": 0.175
+  },
+  "2": {
+   "n_sets": 200,
+   "median": 0.8783160971223021,
+   "p05": 0.47344874100719425,
+   "p95": 0.8902371852517985,
+   "mean": 0.8019120953237411,
+   "min": 0.0,
+   "max": 0.904001798561151,
+   "frac_below_0p85": 0.33
+  },
+  "4": {
+   "n_sets": 200,
+   "median": 0.8594312050359713,
+   "p05": 0.23735386690647486,
+   "p95": 0.8974482913669065,
+   "mean": 0.7414562724820144,
+   "min": 0.0,
+   "max": 0.9680755395683454,
+   "frac_below_0p85": 0.47
+  },
+  "8": {
+   "n_sets": 200,
+   "median": 0.6961555755395683,
+   "p05": 0.015456384892086342,
+   "p95": 0.8861960431654676,
+   "mean": 0.6127877697841726,
+   "min": 0.0,
+   "max": 0.9246852517985612,
+   "frac_below_0p85": 0.775
+  },
+  "16": {
+   "n_sets": 200,
+   "median": 0.4272706834532374,
+   "p05": 0.0004271582733812955,
+   "p95": 0.867232464028777,
+   "mean": 0.4377877697841727,
+   "min": 0.0,
+   "max": 1.0,
+   "frac_below_0p85": 0.925
+  },
+  "32": {
+   "n_sets": 200,
+   "median": 0.2660746402877698,
+   "p05": 0.008824190647482022,
+   "p95": 0.789484037769784,
+   "mean": 0.30539793165467627,
+   "min": 0.0,
+   "max": 0.9968525179856115,
+   "frac_below_0p85": 0.985
+  },
+  "64": {
+   "n_sets": 200,
+   "median": 0.06025179856115108,
+   "p05": 0.0,
+   "p95": 0.4581778327338128,
+   "mean": 0.12798785971223023,
+   "min": 0.0,
+   "max": 1.0,
+   "frac_below_0p85": 0.99
+  },
+  "128": {
+   "n_sets": 200,
+   "median": 0.020346223021582732,
+   "p05": 0.0,
+   "p95": 0.34993817446043124,
+   "mean": 0.07768098021582735,
+   "min": 0.0,
+   "max": 0.9893210431654677,
+   "frac_below_0p85": 0.99
+  }
+ },
+ "bits_to_85": 8,
+ "bits_to_85_note": "smallest k whose median coverage over the 200 sets is below 0.85",
+ "bits_to_85_band_p05_p95": [
+  0.015456384892086342,
+  0.8861960431654676
+ ],
+ "k1_by_bit_class_uniform_sets": {
+  "sign": {
+   "n_sets": 13,
+   "median": 0.8797212230215827,
+   "p05": 0.31099370503597124,
+   "p95": 0.8799910071942446,
+   "mean": 0.7588285141117876,
+   "min": 0.0,
+   "max": 0.8803956834532374,
+   "frac_below_0p85": 0.38461538461538464,
+   "share_of_sets": 0.065
+  },
+  "integer": {
+   "n_sets": 55,
+   "median": 0.8404901079136691,
+   "p05": 0.5122864208633093,
+   "p95": 0.887455035971223,
+   "mean": 0.7768578319162851,
+   "min": 0.2525854316546763,
+   "max": 0.8898381294964028,
+   "frac_below_0p85": 0.509090909090909,
+   "share_of_sets": 0.275
+  },
+  "fraction": {
+   "n_sets": 132,
+   "median": 0.8797212230215827,
+   "p05": 0.8689354766187051,
+   "p95": 0.8826832284172662,
+   "mean": 0.8746363704490951,
+   "min": 0.31452338129496404,
+   "max": 0.8992805755395683,
+   "frac_below_0p85": 0.015151515151515152,
+   "share_of_sets": 0.66
+  }
+ },
+ "k1_by_bit_class_stratified": {
+  "sign": {
+   "n_sets": 200,
+   "median": 0.8374550359712231,
+   "p05": 0.08840490107913672,
+   "p95": 0.8978023830935249,
+   "mean": 0.7062488758992805,
+   "min": 0.0,
+   "max": 1.0,
+   "frac_below_0p85": 0.545
+  },
+  "integer": {
+   "n_sets": 200,
+   "median": 0.8687050359712231,
+   "p05": 0.3931036420863309,
+   "p95": 0.8981283723021583,
+   "mean": 0.775064635791367,
+   "min": 0.0,
+   "max": 0.9440197841726619,
+   "frac_below_0p85": 0.44
+  },
+  "fraction": {
+   "n_sets": 200,
+   "median": 0.8797212230215827,
+   "p05": 0.8612747302158273,
+   "p95": 0.8825708183453238,
+   "mean": 0.8763646582733813,
+   "min": 0.7016636690647482,
+   "max": 0.8933228417266187,
+   "frac_below_0p85": 0.015
+  }
+ },
+ "bit_classes": {
+  "sign": "bit 11",
+  "integer": "bits 8 to 10 (3 non-sign integer bits)",
+  "fraction": "bits 0 to 7"
+ }
+}

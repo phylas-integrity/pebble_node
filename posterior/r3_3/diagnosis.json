@@ -1,0 +1,186 @@
+{
+ "task": "R3.3",
+ "scale": "toy",
+ "step": "diagnosis",
+ "conformal_q": 1.5826410942451907,
+ "bootstrap": {
+  "n": 2000,
+  "seed": 20261103,
+  "unit": "pebble"
+ },
+ "cal_seed": 31001,
+ "definition": "rho = sum over ordered within-pebble pass pairs of z_a z_b / n_pairs, divided by mean z^2; z = (y - mu)/sd from the T2.1 per-pass prediction",
+ "cal": {
+  "n_pebbles": 1050,
+  "n_pebble_passes": 5105,
+  "rho": 0.1940012680107971,
+  "rho_ci95": [
+   0.16659865336040458,
+   0.22132039679501025
+  ],
+  "ci_excludes_0": true,
+  "mean_z": 0.03070823411987863,
+  "sd_z": 0.9395987373923618,
+  "per_pass": {
+   "pass_1": {
+    "n": 1034,
+    "sd_z_indep": 0.8779657219855302,
+    "sd_z_seq": 0.8776002532403147,
+    "coverage_indep": 0.925531914893617,
+    "coverage_seq_independent_update": 0.9264990328820116,
+    "width_seq_over_indep": 1.0007565000729057,
+    "n_eff": 1.0,
+    "sd_inflation_implied": 1.0,
+    "coverage_implied_equicorrelated": 0.8864967085464062,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_2": {
+    "n": 1050,
+    "sd_z_indep": 0.9332978056755511,
+    "sd_z_seq": 0.9316305903068939,
+    "coverage_indep": 0.9104761904761904,
+    "coverage_seq_independent_update": 0.9142857142857143,
+    "width_seq_over_indep": 0.992396951707191,
+    "n_eff": 1.6750400971784514,
+    "sd_inflation_implied": 1.0927036505891234,
+    "coverage_implied_equicorrelated": 0.8524868877928358,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_3": {
+    "n": 1050,
+    "sd_z_indep": 0.9333071580450037,
+    "sd_z_seq": 0.9433957198039115,
+    "coverage_indep": 0.9066666666666666,
+    "coverage_seq_independent_update": 0.9047619047619048,
+    "width_seq_over_indep": 0.9915464318144527,
+    "n_eff": 2.1613793362358287,
+    "sd_inflation_implied": 1.1781351942886666,
+    "coverage_implied_equicorrelated": 0.820839457743461,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_4": {
+    "n": 1050,
+    "sd_z_indep": 0.9590804719923972,
+    "sd_z_seq": 0.9688813246966315,
+    "coverage_indep": 0.9028571428571428,
+    "coverage_seq_independent_update": 0.9028571428571428,
+    "width_seq_over_indep": 0.9891750178342396,
+    "n_eff": 2.528438926508486,
+    "sd_inflation_implied": 1.25777732688755,
+    "coverage_implied_equicorrelated": 0.7917109368959407,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_5": {
+    "n": 802,
+    "sd_z_indep": 0.9624769130406867,
+    "sd_z_seq": 0.9775369503861057,
+    "coverage_indep": 0.8790523690773068,
+    "coverage_seq_independent_update": 0.8753117206982544,
+    "width_seq_over_indep": 0.9773945877777764,
+    "n_eff": 2.8153072751350856,
+    "sd_inflation_implied": 1.3326684028831735,
+    "coverage_implied_equicorrelated": 0.7649983435214049,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_6": {
+    "n": 119,
+    "sd_z_indep": 0.9351032335573304,
+    "sd_z_seq": 0.9704846610953684,
+    "coverage_indep": 0.8487394957983193,
+    "coverage_seq_independent_update": 0.8571428571428571,
+    "width_seq_over_indep": 0.9482199907586292,
+    "n_eff": 3.045675477285813,
+    "sd_inflation_implied": 1.403569143310719,
+    "coverage_implied_equicorrelated": 0.7405040475628848,
+    "coverage_gaussian_reference": 0.8864967085464062
+   }
+  }
+ },
+ "test": {
+  "n_pebbles": 1579,
+  "n_pebble_passes": 7710,
+  "rho": 0.19209258109815072,
+  "rho_ci95": [
+   0.16706629135644302,
+   0.21749787859141725
+  ],
+  "ci_excludes_0": true,
+  "mean_z": 0.033511154397296315,
+  "sd_z": 0.954592872729444,
+  "per_pass": {
+   "pass_1": {
+    "n": 1552,
+    "sd_z_indep": 0.8759248723562134,
+    "sd_z_seq": 0.8757201891523282,
+    "coverage_indep": 0.9304123711340206,
+    "coverage_seq_independent_update": 0.9304123711340206,
+    "width_seq_over_indep": 1.0007603908518556,
+    "n_eff": 1.0,
+    "sd_inflation_implied": 1.0,
+    "coverage_implied_equicorrelated": 0.8864967085464062,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_2": {
+    "n": 1579,
+    "sd_z_indep": 0.9302429822034116,
+    "sd_z_seq": 0.9318794877492299,
+    "coverage_indep": 0.9132362254591514,
+    "coverage_seq_independent_update": 0.9081697276757441,
+    "width_seq_over_indep": 0.9923914595069708,
+    "n_eff": 1.677722042492378,
+    "sd_inflation_implied": 1.0918299231556858,
+    "coverage_implied_equicorrelated": 0.8528105926476606,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_3": {
+    "n": 1579,
+    "sd_z_indep": 0.9832690054271527,
+    "sd_z_seq": 0.9871829064209685,
+    "coverage_indep": 0.8910702976567447,
+    "coverage_seq_independent_update": 0.8904369854338189,
+    "width_seq_over_indep": 0.9916337153982819,
+    "n_eff": 2.1673400943265912,
+    "sd_inflation_implied": 1.1765139872505985,
+    "coverage_implied_equicorrelated": 0.8214378286298196,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_4": {
+    "n": 1579,
+    "sd_z_indep": 1.0142745284803036,
+    "sd_z_seq": 1.0227673528054568,
+    "coverage_indep": 0.8790373654211526,
+    "coverage_seq_independent_update": 0.8739708676377455,
+    "width_seq_over_indep": 0.9891750363296765,
+    "n_eff": 2.537623852786197,
+    "sd_inflation_implied": 1.2554990017098588,
+    "coverage_implied_equicorrelated": 0.7925352446121767,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_5": {
+    "n": 1213,
+    "sd_z_indep": 0.9384381800525651,
+    "sd_z_seq": 0.9560493030988414,
+    "coverage_indep": 0.9150865622423743,
+    "coverage_seq_independent_update": 0.910964550700742,
+    "width_seq_over_indep": 0.9776005940508383,
+    "n_eff": 2.8274620598586395,
+    "sd_inflation_implied": 1.3298008589230956,
+    "coverage_implied_equicorrelated": 0.7660062354351727,
+    "coverage_gaussian_reference": 0.8864967085464062
+   },
+   "pass_6": {
+    "n": 208,
+    "sd_z_indep": 0.9594424378097054,
+    "sd_z_seq": 0.9587974133155466,
+    "coverage_indep": 0.8701923076923077,
+    "coverage_seq_independent_update": 0.8653846153846154,
+    "width_seq_over_indep": 0.9473818642554702,
+    "n_eff": 3.0605016719242886,
+    "sd_inflation_implied": 1.400165313629342,
+    "coverage_implied_equicorrelated": 0.7416604661811352,
+    "coverage_gaussian_reference": 0.8864967085464062
+   }
+  }
+ },
+ "condition_cal_ci_excludes_0": true
+}

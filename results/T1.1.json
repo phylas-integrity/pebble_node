@@ -1,0 +1,352 @@
+{
+ "task": "T1.1",
+ "scale": "toy",
+ "model": {
+  "r_epi_per_lethargy_over_thermal": 0.025395126184193588,
+  "T_K": 1000.0,
+  "Ec_mult_kT": 5.0,
+  "P_spec_W_per_gHM": 85.64576909900651,
+  "Q_MeV": {
+   "U235": 194.076972267,
+   "Pu239": 198.578466942,
+   "Pu241": 201.975005
+  },
+  "validation_80GWd": {
+   "pu239_energy_share": 0.2670041438234392,
+   "pu239_cs137_share": 0.2769968006791791,
+   "pu239_cs134_share": 0.22808733908805823,
+   "cited": {
+    "energy": 0.267,
+    "cs137": 0.272,
+    "cs134": 0.232
+   }
+  },
+  "pu239_fission_fraction_at_discharge": {
+   "0.0": 0.0,
+   "50.0": 0.31595998276429,
+   "90.0": 0.5027948412631523
+  },
+  "sigma_eff_b": {
+   "U235": {
+    "c": 51.740897020018444,
+    "f": 267.5347505145309
+   },
+   "U238": {
+    "c": 8.6196082904885,
+    "f": 3.6689254479682654e-05
+   },
+   "Pu239": {
+    "c": 551.6533047128626,
+    "f": 917.4750573319161
+   },
+   "Pu240": {
+    "c": 396.8370618920919,
+    "f": 0.11863245424939999
+   },
+   "Pu241": {
+    "c": 316.67883731326356,
+    "f": 828.1366039315817
+   },
+   "Cs133": {
+    "c": 24.720395144736877,
+    "f": 0.0
+   },
+   "Cs134": {
+    "c": 69.21876582919498,
+    "f": 0.0
+   },
+   "Eu153": {
+    "c": 191.4085299689632,
+    "f": 0.0
+   },
+   "Eu154": {
+    "c": 1751.5696176412735,
+    "f": 0.0
+   }
+  },
+  "irradiation_days_at_90": 1050.84
+ },
+ "inventory_at_90GWd_Bq_per_gHM": {
+  "Cs137": 11096050000.0,
+  "Cs134": 10720640000.0,
+  "Eu154": 87371800.0,
+  "Ce144": 118355800000.0,
+  "Zr95": 143790200000.0,
+  "Nb95": 145869900000.0,
+  "Ru106": 54397600000.0
+ },
+ "cooling_checks": {
+  "Cs137": {
+   "a_90GWd_0h": 11096050000.0,
+   "a_90GWd_720h": 11075068518.948582,
+   "a_90GWd_8760h": 10843453182.166138
+  },
+  "Cs134": {
+   "a_90GWd_0h": 10720640000.0,
+   "a_90GWd_720h": 10429137257.755762,
+   "a_90GWd_8760h": 7665798015.350226
+  },
+  "Eu154": {
+   "a_90GWd_0h": 87371800.0,
+   "a_90GWd_720h": 86795375.67509174,
+   "a_90GWd_8760h": 80611280.20492534
+  },
+  "Ce144": {
+   "a_90GWd_0h": 118355800000.0,
+   "a_90GWd_720h": 110025198935.37552,
+   "a_90GWd_8760h": 48701019682.574936
+  },
+  "Zr95": {
+   "a_90GWd_0h": 143790200000.0,
+   "a_90GWd_720h": 103918292237.33879,
+   "a_90GWd_8760h": 2765512543.6010065
+  },
+  "Nb95": {
+   "a_90GWd_0h": 145869900000.0,
+   "a_90GWd_720h": 134643202329.43051,
+   "a_90GWd_8760h": 5973680454.607666
+  },
+  "Ru106": {
+   "a_90GWd_0h": 54397600000.0,
+   "a_90GWd_720h": 51438709888.84467,
+   "a_90GWd_8760h": 27545800794.772808
+  }
+ },
+ "sensitivity_ratio_to_base_at_90GWd": {
+  "T800_m5": {
+   "r": 0.028816493047303698,
+   "Cs137": 0.9998917028326786,
+   "Cs134": 1.0045739256901411,
+   "Eu154": 1.0690020054094949,
+   "Ce144": 0.9993547765683074,
+   "Zr95": 1.0004409486656711,
+   "Nb95": 1.0005848657013066,
+   "Ru106": 0.9932246166682053
+  },
+  "T1200_m5": {
+   "r": 0.02309742144368881,
+   "Cs137": 1.0001171594179665,
+   "Cs134": 0.9945198552136022,
+   "Eu154": 0.978706464274638,
+   "Ce144": 1.0000467168770975,
+   "Zr95": 0.9992416536081419,
+   "Nb95": 0.9989491786110639,
+   "Ru106": 1.008077054080603
+  },
+  "T1000_m3": {
+   "r": 0.025619420488896993,
+   "Cs137": 1.000012705451837,
+   "Cs134": 0.9989310149320767,
+   "Eu154": 1.0016276495117575,
+   "Ce144": 0.9999736495569761,
+   "Zr95": 0.9998879786788334,
+   "Nb95": 0.9998477720128248,
+   "Ru106": 1.0009593950691014
+  },
+  "T1000_m8": {
+   "r": 0.025046544471602872,
+   "Cs137": 0.9999512604619913,
+   "Cs134": 1.0053272060365297,
+   "Eu154": 0.9900829770154722,
+   "Ce144": 1.0003132058865645,
+   "Zr95": 1.0006477228575588,
+   "Nb95": 1.0008474373646745,
+   "Ru106": 0.9956391950747789
+  }
+ },
+ "xs_0.0253": {
+  "U235": {
+   "c_b": 99.39486231215191,
+   "f_b": 586.8095270416195,
+   "top_RRR_eV": 2250.0,
+   "urr": "urr_l0_LRF2"
+  },
+  "U238": {
+   "c_b": 2.682581272350324,
+   "f_b": 1.850923544659313e-05,
+   "top_RRR_eV": 20000.0,
+   "urr": "urr_l0_LRF2"
+  },
+  "Pu239": {
+   "c_b": 269.75866330853665,
+   "f_b": 746.9758211468364,
+   "top_RRR_eV": 2500.0,
+   "urr": "urr_l0_LRF2"
+  },
+  "Pu240": {
+   "c_b": 289.3474746243288,
+   "f_b": 0.05627843796041583,
+   "top_RRR_eV": 5700.0,
+   "urr": "none (RRR only to 5700 eV)"
+  },
+  "Pu241": {
+   "c_b": 363.06362720383976,
+   "f_b": 1011.8917096367172,
+   "top_RRR_eV": 300.0,
+   "urr": "urr_l0_LRF2"
+  },
+  "Cs133": {
+   "c_b": 29.044902228806553,
+   "f_b": 0.0,
+   "top_RRR_eV": 4000.0,
+   "urr": "urr_l0_LRF2"
+  },
+  "Cs134": {
+   "c_b": 139.67145790894588,
+   "f_b": 0.0,
+   "top_RRR_eV": 180.0,
+   "urr": "urr_l0_LRF2"
+  },
+  "Eu153": {
+   "c_b": 358.01421415754925,
+   "f_b": 0.0,
+   "top_RRR_eV": 98.0,
+   "urr": "urr_l0_LRF2"
+  },
+  "Eu154": {
+   "c_b": 1464.6586705496966,
+   "f_b": 0.0,
+   "top_RRR_eV": 27.5,
+   "urr": "urr_l0_LRF2"
+  }
+ },
+ "heldout": {
+  "Cs137": {
+   "max_rel_err": 0.00010773315025941599,
+   "at_B_GWd_tHM": 50.0,
+   "n_heldout": 35
+  },
+  "Cs134": {
+   "max_rel_err": 0.012877439801912144,
+   "at_B_GWd_tHM": 50.0,
+   "n_heldout": 35
+  },
+  "Eu154": {
+   "max_rel_err": 0.00860192656275772,
+   "at_B_GWd_tHM": 1.1,
+   "n_heldout": 35
+  },
+  "Ce144": {
+   "max_rel_err": 0.0035205820222212122,
+   "at_B_GWd_tHM": 50.0,
+   "n_heldout": 35
+  },
+  "Zr95": {
+   "max_rel_err": 0.0030146644079798233,
+   "at_B_GWd_tHM": 13.11,
+   "n_heldout": 35
+  },
+  "Nb95": {
+   "max_rel_err": 0.006844073107661876,
+   "at_B_GWd_tHM": 1.1,
+   "n_heldout": 35
+  },
+  "Ru106": {
+   "max_rel_err": 0.002375393684183723,
+   "at_B_GWd_tHM": 60.0,
+   "n_heldout": 35
+  },
+  "Nb95m": {
+   "max_rel_err": 0.0032393174840209906,
+   "at_B_GWd_tHM": 13.11,
+   "n_heldout": 35
+  }
+ },
+ "ratios_90GWd": {
+  "Cs134_over_Cs137": 0.9661672396934045,
+  "Eu154_over_Cs137": 0.007874135390521852
+ },
+ "acceptance": {
+  "passed": true,
+  "criterion": "delivered-grid scheme pre-registered in sources.md: linear interpolation error < 2 percent at every held-out (every other non-zero) grid point, all 7 isotopes, B >= 1.0 GWd/tHM; B = 0 is an exact anchor",
+  "threshold": 0.02,
+  "every_row_cited": true,
+  "rows": 73,
+  "valid_from_B_GWd_tHM": 1.0,
+  "worst_isotope": "Cs134",
+  "worst_rel_err": 0.012877439801912144,
+  "note": "values are model-computed from ENDF/B-VIII.0 (class c), not digitized or table-sourced"
+ },
+ "superseded_check": {
+  "note": "first version: uniform 5 GWd/tHM grid, held-out odd multiples of 5 interpolated from the 10 GWd/tHM grid, criterion applied B >= 15; kept for the record, FAILED",
+  "heldout": {
+   "Cs137": {
+    "max_rel_err_B_ge_15": 0.0003465464241887808,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.0006279926655045907,
+    "under_2pct_for_all_heldout_from_B": 5.0
+   },
+   "Cs134": {
+    "max_rel_err_B_ge_15": 0.11109264038088379,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.9756251095691317,
+    "under_2pct_for_all_heldout_from_B": 45.0
+   },
+   "Eu154": {
+    "max_rel_err_B_ge_15": 0.05380189313901301,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.7940961758876499,
+    "under_2pct_for_all_heldout_from_B": 25.0
+   },
+   "Ce144": {
+    "max_rel_err_B_ge_15": 0.020997442289611,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.07562830862973864,
+    "under_2pct_for_all_heldout_from_B": 25.0
+   },
+   "Zr95": {
+    "max_rel_err_B_ge_15": 0.03749781611483782,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.24192573433612932,
+    "under_2pct_for_all_heldout_from_B": 25.0
+   },
+   "Nb95": {
+    "max_rel_err_B_ge_15": 0.059357917907926536,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.18976435077544693,
+    "under_2pct_for_all_heldout_from_B": 25.0
+   },
+   "Ru106": {
+    "max_rel_err_B_ge_15": 0.016001349140707184,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.14992649966104693,
+    "under_2pct_for_all_heldout_from_B": 15.0
+   },
+   "Nb95m": {
+    "max_rel_err_B_ge_15": 0.04015645074667087,
+    "at_B_GWd_tHM": 15.0,
+    "rel_err_at_B_5": 0.20612137137662823,
+    "under_2pct_for_all_heldout_from_B": 25.0
+   }
+  },
+  "acceptance": {
+   "passed": false,
+   "criterion": "linear interpolation error < 2 percent at held-out points with B >= 15 GWd/tHM for all 7 isotopes (pre-registered in sources.md)",
+   "threshold": 0.02,
+   "every_row_cited": true,
+   "rows": 41,
+   "worst_isotope": "Cs134",
+   "worst_rel_err": 0.11109264038088379,
+   "note": "values are model-computed from ENDF/B-VIII.0 (class c), not digitized or table-sourced"
+  }
+ },
+ "validation_inet_formula": {
+  "gamma137_inet": 0.0634,
+  "lambda137_per_s": 7.302030887879003e-10,
+  "B10": {
+   "fima_model": 0.010956266204655257,
+   "fima_from_cs137_inet_formula": 0.010698364931473081,
+   "ratio_formula_over_true": 0.9764608427392358
+  },
+  "B50": {
+   "fima_model": 0.05458100634352409,
+   "fima_from_cs137_inet_formula": 0.05304782547765121,
+   "ratio_formula_over_true": 0.9719099927138887
+  },
+  "B90": {
+   "fima_model": 0.09785240671129318,
+   "fima_from_cs137_inet_formula": 0.09464045762195133,
+   "ratio_formula_over_true": 0.9671755739353608
+  }
+ }
+}

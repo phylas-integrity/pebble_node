@@ -1,0 +1,18 @@
+{
+ "rsd_before": {
+  "rsd_pct": 7.8504761526578895,
+  "mean_net": 256.65158771835564,
+  "sd_net": 20.148371689247355,
+  "true_peak": 293.8450078977682,
+  "bias_pct": -12.65749601992644,
+  "rsd_vs_true_pct": 6.856802446089942,
+  "paper_approx_pct": 3.8502131864588742,
+  "paper_approx_with_103_pct": 6.503173235884335,
+  "n_bins": 4096,
+  "n_window_bins": 61,
+  "ndraw": 5000,
+  "fwhm_est_keV": 1.9770103758837814,
+  "window_counts_mean": 4008.5702656352137
+ },
+ "elapsed_s": 43.31625771522522
+}

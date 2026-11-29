@@ -1,0 +1,32 @@
+{
+ "mode": "bench",
+ "particles_per_batch": 1000000,
+ "batches": 10,
+ "histories": 10000000,
+ "wall_s": 196.52891874313354,
+ "simulation_s": 193.39208324,
+ "threads": 2,
+ "ww": null,
+ "seed": 1,
+ "params_hash": "05eea9a37efb",
+ "units": "per source photon: fluence cm-2, dose Gy",
+ "tallies": {
+  "bench": {
+   "fluence_cm2": {
+    "mean": 8.844783210967303e-06,
+    "std_dev": 1.4471912881914312e-07,
+    "rel_err": 0.01636208885704458
+   },
+   "air_kerma_Gy": {
+    "mean": 1.673443241730984e-17,
+    "std_dev": 2.4891269371219156e-19,
+    "rel_err": 0.01487428360311283
+   },
+   "si_dose_Gy": {
+    "mean": 1.812049951492543e-17,
+    "std_dev": 2.538024808523597e-19,
+    "rel_err": 0.014006373314560592
+   }
+  }
+ }
+}

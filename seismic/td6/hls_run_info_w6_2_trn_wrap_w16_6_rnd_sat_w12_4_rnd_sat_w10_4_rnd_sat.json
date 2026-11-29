@@ -1,0 +1,170 @@
+{
+ "hls4ml": "1.3.0",
+ "backend": "Vivado",
+ "io_type": "io_parallel",
+ "strategy": "Latency",
+ "reuse_factor": 1,
+ "frontend": "pytorch",
+ "variants": {
+  "w6_2_trn_wrap": {
+   "type": "ap_fixed<6,2>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<6,2,TRN,WRAP,0>",
+     "weight": "fixed<6,2,TRN,WRAP,0>",
+     "bias": "fixed<6,2,TRN,WRAP,0>",
+     "accum": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<6,2,TRN,WRAP,0>",
+     "weight": "fixed<6,2,TRN,WRAP,0>",
+     "bias": "fixed<6,2,TRN,WRAP,0>",
+     "accum": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<6,2,TRN,WRAP,0>",
+     "weight": "fixed<6,2,TRN,WRAP,0>",
+     "bias": "fixed<6,2,TRN,WRAP,0>",
+     "accum": "fixed<6,2,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 387.0357174873352,
+   "max_abs_mu_diff_vs_f32": 2.147951900959015
+  },
+  "w16_6_rnd_sat": {
+   "type": "ap_fixed<16,6,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<16,6,RND,SAT,0>",
+     "weight": "fixed<16,6,RND,SAT,0>",
+     "bias": "fixed<16,6,RND,SAT,0>",
+     "accum": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<16,6,RND,SAT,0>",
+     "weight": "fixed<16,6,RND,SAT,0>",
+     "bias": "fixed<16,6,RND,SAT,0>",
+     "accum": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<16,6,RND,SAT,0>",
+     "weight": "fixed<16,6,RND,SAT,0>",
+     "bias": "fixed<16,6,RND,SAT,0>",
+     "accum": "fixed<16,6,RND,SAT,0>"
+    }
+   },
+   "wall_s": 107.52400279045105,
+   "max_abs_mu_diff_vs_f32": 0.007111966609954834
+  },
+  "w12_4_rnd_sat": {
+   "type": "ap_fixed<12,4,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<12,4,RND,SAT,0>",
+     "weight": "fixed<12,4,RND,SAT,0>",
+     "bias": "fixed<12,4,RND,SAT,0>",
+     "accum": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<12,4,RND,SAT,0>",
+     "weight": "fixed<12,4,RND,SAT,0>",
+     "bias": "fixed<12,4,RND,SAT,0>",
+     "accum": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<12,4,RND,SAT,0>",
+     "weight": "fixed<12,4,RND,SAT,0>",
+     "bias": "fixed<12,4,RND,SAT,0>",
+     "accum": "fixed<12,4,RND,SAT,0>"
+    }
+   },
+   "wall_s": 82.23444700241089,
+   "max_abs_mu_diff_vs_f32": 0.4272702932357788
+  },
+  "w10_4_rnd_sat": {
+   "type": "ap_fixed<10,4,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<10,4,RND,SAT,0>",
+     "weight": "fixed<10,4,RND,SAT,0>",
+     "bias": "fixed<10,4,RND,SAT,0>",
+     "accum": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<10,4,RND,SAT,0>",
+     "weight": "fixed<10,4,RND,SAT,0>",
+     "bias": "fixed<10,4,RND,SAT,0>",
+     "accum": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<10,4,RND,SAT,0>",
+     "weight": "fixed<10,4,RND,SAT,0>",
+     "bias": "fixed<10,4,RND,SAT,0>",
+     "accum": "fixed<10,4,RND,SAT,0>"
+    }
+   },
+   "wall_s": 30.95228672027588,
+   "max_abs_mu_diff_vs_f32": 0.4702390432357788
+  }
+ }
+}

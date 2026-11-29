@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<geometry>
+  <cell id="111" name="concrete" material="23" region="211 -212 213 -214 215 -216 (-203 | 204 | -205 | 206 | -207 | 208) (-209 | 210 | -205 | 206 | -207 | 208) (223 | -204 | 209)" universe="3"/>
+  <cell id="112" name="outside_air" material="24" region="217 -218 219 -220 221 -222 (-211 | 212 | -213 | 214 | -215 | 216) 240" universe="3"/>
+  <cell id="113" name="eq_air" material="24" region="203 -204 205 -206 207 -208 (228 | -229 | 230) (231 | -232 | 233) (227 | -234 | 235) (226 | -235 | 204) (-242 | 243 | -244 | 245 | -246 | 247) 237" universe="3"/>
+  <cell id="114" name="turntable" material="18" region="-231 232 -233 258 (227 | -234 | 235)" universe="3"/>
+  <cell id="115" name="counterbore_air" material="24" region="-227 234 -235" universe="3"/>
+  <cell id="116" name="flange" material="18" region="-226 235 -204 224" universe="3"/>
+  <cell id="117" name="taper_steel_up" material="18" region="233 -261 259 -228" universe="3"/>
+  <cell id="118" name="taper_steel_dn" material="18" region="262 -232 260 -228" universe="3"/>
+  <cell id="119" name="tube_steel_up" material="18" region="261 -230 263 -228" universe="3"/>
+  <cell id="120" name="tube_steel_dn" material="18" region="229 -262 263 -228" universe="3"/>
+  <cell id="121" name="pebble_0_fuel" material="17" region="-265" universe="3"/>
+  <cell id="122" name="pebble_0_shell" material="17" region="-264 265" universe="3"/>
+  <cell id="123" name="q_up_1_fuel" material="17" region="-267" universe="3"/>
+  <cell id="124" name="q_up_1_shell" material="17" region="-266 267" universe="3"/>
+  <cell id="125" name="q_up_2_fuel" material="17" region="-269" universe="3"/>
+  <cell id="126" name="q_up_2_shell" material="17" region="-268 269" universe="3"/>
+  <cell id="127" name="q_up_3_fuel" material="17" region="-271" universe="3"/>
+  <cell id="128" name="q_up_3_shell" material="17" region="-270 271" universe="3"/>
+  <cell id="129" name="q_up_4_fuel" material="17" region="-273" universe="3"/>
+  <cell id="130" name="q_up_4_shell" material="17" region="-272 273" universe="3"/>
+  <cell id="131" name="q_up_5_fuel" material="17" region="-275" universe="3"/>
+  <cell id="132" name="q_up_5_shell" material="17" region="-274 275" universe="3"/>
+  <cell id="133" name="q_dn_1_fuel" material="17" region="-277" universe="3"/>
+  <cell id="134" name="q_dn_1_shell" material="17" region="-276 277" universe="3"/>
+  <cell id="135" name="q_dn_2_fuel" material="17" region="-279" universe="3"/>
+  <cell id="136" name="q_dn_2_shell" material="17" region="-278 279" universe="3"/>
+  <cell id="137" name="chute_air_mid" material="24" region="-258 232 -233 264" universe="3"/>
+  <cell id="138" name="chute_air_taper_up" material="24" region="233 -261 -259" universe="3"/>
+  <cell id="139" name="chute_air_taper_dn" material="24" region="262 -232 -260" universe="3"/>
+  <cell id="140" name="chute_air_up" material="24" region="-263 261 -230 266 268 270 272 274" universe="3"/>
+  <cell id="141" name="chute_air_dn" material="24" region="-263 229 -262 276 278" universe="3"/>
+  <cell id="142" name="coll_bore_a" material="24" region="-224 235 -280" universe="3"/>
+  <cell id="143" name="coll_throat" material="24" region="-225 280 -281" universe="3"/>
+  <cell id="144" name="coll_bore_b" material="24" region="-224 281 -282" universe="3"/>
+  <cell id="145" name="collimator_W" material="19" region="-223 204 -282 (224 | -235 | 280) (225 | -280 | 281) (224 | -281 | 282)" universe="3"/>
+  <cell id="146" name="pb_front_plate" material="20" region="-283 223 285 -282" universe="3"/>
+  <cell id="147" name="pb_shell" material="20" region="-283 284 282 -286" universe="3"/>
+  <cell id="148" name="pb_back_plate" material="20" region="-283 286 -287" universe="3"/>
+  <cell id="149" name="al_cap" material="21" region="-288 289 -290 (291 | -292 | 293)" universe="3"/>
+  <cell id="150" name="ge_crystal" material="22" region="-294 295 -296 (297 | -298 | 296)" universe="3"/>
+  <cell id="151" name="cap_vacuum" material="void" region="-291 292 -293 (294 | -295 | 296 | (-297 298 -296))" universe="3"/>
+  <cell id="152" name="can_steel" material="18" region="-299 290 -300 (301 | -302 | 303)" universe="3"/>
+  <cell id="153" name="can_air" material="24" region="-301 302 -303" universe="3"/>
+  <cell id="154" name="pb_cavity_air" material="24" region="-284 282 -286 (288 | -289 | 290) (299 | -290 | 300)" universe="3"/>
+  <cell id="155" name="bums_air" material="24" region="209 -210 205 -206 207 -208 (223 | -209 | 282) (283 | -285 | 287) (-254 | 255 | -244 | 245 | -246 | 247) 236 238" universe="3"/>
+  <cell id="156" name="cabinet_steel" material="18" region="242 -243 244 -245 246 -247 (-248 | 249 | -250 | 251 | -252 | 253)" universe="3"/>
+  <cell id="157" name="cabinet_air" material="24" region="248 -249 250 -251 252 -253 239" universe="3"/>
+  <cell id="158" name="cabinet_P4b_steel" material="18" region="254 -255 244 -245 246 -247 (-256 | 257 | -250 | 251 | -252 | 253)" universe="3"/>
+  <cell id="159" name="cabinet_P4b_air" material="24" region="256 -257 250 -251 252 -253 241" universe="3"/>
+  <cell id="160" name="tally_P1" material="24" region="-236" universe="3"/>
+  <cell id="161" name="tally_P2" material="24" region="-237" universe="3"/>
+  <cell id="162" name="tally_P3" material="24" region="-238" universe="3"/>
+  <cell id="163" name="tally_P4_equipment_room" material="24" region="-239" universe="3"/>
+  <cell id="164" name="tally_P5" material="24" region="-240" universe="3"/>
+  <cell id="165" name="tally_P4b" material="24" region="-241" universe="3"/>
+  <surface id="203" type="x-plane" coeffs="-391.45"/>
+  <surface id="204" type="x-plane" coeffs="8.55"/>
+  <surface id="205" type="y-plane" coeffs="-200.0"/>
+  <surface id="206" type="y-plane" coeffs="200.0"/>
+  <surface id="207" type="z-plane" coeffs="-120.0"/>
+  <surface id="208" type="z-plane" coeffs="230.0"/>
+  <surface id="209" type="x-plane" coeffs="38.55"/>
+  <surface id="210" type="x-plane" coeffs="438.55"/>
+  <surface id="211" type="x-plane" coeffs="-421.45"/>
+  <surface id="212" type="x-plane" coeffs="468.55"/>
+  <surface id="213" type="y-plane" coeffs="-230.0"/>
+  <surface id="214" type="y-plane" coeffs="230.0"/>
+  <surface id="215" type="z-plane" coeffs="-140.0"/>
+  <surface id="216" type="z-plane" coeffs="260.0"/>
+  <surface id="217" type="x-plane" boundary="vacuum" coeffs="-471.45"/>
+  <surface id="218" type="x-plane" boundary="vacuum" coeffs="518.55"/>
+  <surface id="219" type="y-plane" boundary="vacuum" coeffs="-280.0"/>
+  <surface id="220" type="y-plane" boundary="vacuum" coeffs="280.0"/>
+  <surface id="221" type="z-plane" boundary="vacuum" coeffs="-190.0"/>
+  <surface id="222" type="z-plane" boundary="vacuum" coeffs="310.0"/>
+  <surface id="223" type="x-cylinder" coeffs="0.0 0.0 5.0"/>
+  <surface id="224" type="x-cylinder" coeffs="0.0 0.0 0.5"/>
+  <surface id="225" type="x-cylinder" coeffs="0.0 0.0 0.16"/>
+  <surface id="226" type="x-cylinder" coeffs="0.0 0.0 8.0"/>
+  <surface id="227" type="x-cylinder" coeffs="0.0 0.0 3.0"/>
+  <surface id="228" type="z-cylinder" coeffs="0.0 0.0 4.05"/>
+  <surface id="229" type="z-plane" coeffs="-58.0"/>
+  <surface id="230" type="z-plane" coeffs="133.0"/>
+  <surface id="231" type="z-cylinder" coeffs="0.0 0.0 6.55"/>
+  <surface id="232" type="z-plane" coeffs="-4.0"/>
+  <surface id="233" type="z-plane" coeffs="4.0"/>
+  <surface id="234" type="x-plane" coeffs="4.55"/>
+  <surface id="235" type="x-plane" coeffs="6.55"/>
+  <surface id="236" type="sphere" coeffs="77.55 22.0 0.0 5.0"/>
+  <surface id="237" type="sphere" coeffs="-10.0 0.0 50.0 5.0"/>
+  <surface id="238" type="sphere" coeffs="198.55 0.0 0.0 5.0"/>
+  <surface id="239" type="sphere" coeffs="-200.0 0.0 0.0 5.0"/>
+  <surface id="240" type="sphere" coeffs="500.0 0.0 0.0 5.0"/>
+  <surface id="241" type="sphere" coeffs="150.0 0.0 0.0 5.0"/>
+  <surface id="242" type="x-plane" coeffs="-230.0"/>
+  <surface id="243" type="x-plane" coeffs="-170.0"/>
+  <surface id="244" type="y-plane" coeffs="-30.0"/>
+  <surface id="245" type="y-plane" coeffs="30.0"/>
+  <surface id="246" type="z-plane" coeffs="-30.0"/>
+  <surface id="247" type="z-plane" coeffs="30.0"/>
+  <surface id="248" type="x-plane" coeffs="-229.7"/>
+  <surface id="249" type="x-plane" coeffs="-170.3"/>
+  <surface id="250" type="y-plane" coeffs="-29.7"/>
+  <surface id="251" type="y-plane" coeffs="29.7"/>
+  <surface id="252" type="z-plane" coeffs="-29.7"/>
+  <surface id="253" type="z-plane" coeffs="29.7"/>
+  <surface id="254" type="x-plane" coeffs="120.0"/>
+  <surface id="255" type="x-plane" coeffs="180.0"/>
+  <surface id="256" type="x-plane" coeffs="120.3"/>
+  <surface id="257" type="x-plane" coeffs="179.7"/>
+  <surface id="258" type="z-cylinder" coeffs="0.0 0.0 3.05"/>
+  <surface id="259" type="z-cone" coeffs="0.0 0.0 -26.5 0.010000000000000002"/>
+  <surface id="260" type="z-cone" coeffs="0.0 0.0 26.5 0.010000000000000002"/>
+  <surface id="261" type="z-plane" coeffs="6.0"/>
+  <surface id="262" type="z-plane" coeffs="-6.0"/>
+  <surface id="263" type="z-cylinder" coeffs="0.0 0.0 3.25"/>
+  <surface id="264" type="sphere" coeffs="0.0 0.0 0.0 3.0"/>
+  <surface id="265" type="sphere" coeffs="0.0 0.0 0.0 2.5"/>
+  <surface id="266" type="sphere" coeffs="0.0 0.0 25.0 3.0"/>
+  <surface id="267" type="sphere" coeffs="0.0 0.0 25.0 2.5"/>
+  <surface id="268" type="sphere" coeffs="0.0 0.0 50.0 3.0"/>
+  <surface id="269" type="sphere" coeffs="0.0 0.0 50.0 2.5"/>
+  <surface id="270" type="sphere" coeffs="0.0 0.0 75.0 3.0"/>
+  <surface id="271" type="sphere" coeffs="0.0 0.0 75.0 2.5"/>
+  <surface id="272" type="sphere" coeffs="0.0 0.0 100.0 3.0"/>
+  <surface id="273" type="sphere" coeffs="0.0 0.0 100.0 2.5"/>
+  <surface id="274" type="sphere" coeffs="0.0 0.0 125.0 3.0"/>
+  <surface id="275" type="sphere" coeffs="0.0 0.0 125.0 2.5"/>
+  <surface id="276" type="sphere" coeffs="0.0 0.0 -25.0 3.0"/>
+  <surface id="277" type="sphere" coeffs="0.0 0.0 -25.0 2.5"/>
+  <surface id="278" type="sphere" coeffs="0.0 0.0 -50.0 3.0"/>
+  <surface id="279" type="sphere" coeffs="0.0 0.0 -50.0 2.5"/>
+  <surface id="280" type="x-plane" coeffs="26.2"/>
+  <surface id="281" type="x-plane" coeffs="28.2"/>
+  <surface id="282" type="x-plane" coeffs="62.55"/>
+  <surface id="283" type="x-cylinder" coeffs="0.0 0.0 16.0"/>
+  <surface id="284" type="x-cylinder" coeffs="0.0 0.0 10.0"/>
+  <surface id="285" type="x-plane" coeffs="56.55"/>
+  <surface id="286" type="x-plane" coeffs="92.55"/>
+  <surface id="287" type="x-plane" coeffs="98.55"/>
+  <surface id="288" type="x-cylinder" coeffs="0.0 0.0 3.8"/>
+  <surface id="289" type="x-plane" coeffs="64.55"/>
+  <surface id="290" type="x-plane" coeffs="69.85"/>
+  <surface id="291" type="x-cylinder" coeffs="0.0 0.0 3.7"/>
+  <surface id="292" type="x-plane" coeffs="64.65"/>
+  <surface id="293" type="x-plane" coeffs="69.75"/>
+  <surface id="294" type="x-cylinder" coeffs="0.0 0.0 3.13"/>
+  <surface id="295" type="x-plane" coeffs="65.05"/>
+  <surface id="296" type="x-plane" coeffs="69.35"/>
+  <surface id="297" type="x-cylinder" coeffs="0.0 0.0 0.54"/>
+  <surface id="298" type="x-plane" coeffs="66.35"/>
+  <surface id="299" type="x-cylinder" coeffs="0.0 0.0 7.5"/>
+  <surface id="300" type="x-plane" coeffs="89.85"/>
+  <surface id="301" type="x-cylinder" coeffs="0.0 0.0 7.2"/>
+  <surface id="302" type="x-plane" coeffs="70.15"/>
+  <surface id="303" type="x-plane" coeffs="89.55"/>
+</geometry>

@@ -1,0 +1,57 @@
+{
+ "setup": {
+  "fima_pct": 9.2,
+  "burnup_gwd_per_thm": 83.8527458437024,
+  "cooling_h": 55.0,
+  "count_s": 10.0,
+  "detector": "hpge",
+  "n_bins": 4096,
+  "window_keV": [
+   646.0,
+   676.0
+  ],
+  "omega": 1.325e-09,
+  "rate_cap_cps": 15000.0,
+  "source": "tests/test_T1_3.py::test_table1_comparison_recomputed_from_generator via gen_spectra.table1_comparison arithmetic"
+ },
+ "lines": {
+  "nb97": {
+   "nuclide": "Nb97",
+   "energy_keV": 657.9,
+   "paper_counts": 77,
+   "sim_counts": 539.0218129854997,
+   "ratio": 7.00028328552597
+  },
+  "cs137": {
+   "nuclide": "Ba137m",
+   "energy_keV": 661.6,
+   "paper_counts": 103,
+   "sim_counts": 293.6524449698547,
+   "ratio": 2.8509946113578124
+  },
+  "ce143": {
+   "nuclide": "Ce143",
+   "energy_keV": 664.6,
+   "paper_counts": 12,
+   "sim_counts": 80.72730984635854,
+   "ratio": 6.727275820529878
+  },
+  "i132": {
+   "nuclide": "I132",
+   "energy_keV": 667.7,
+   "paper_counts": 150,
+   "sim_counts": 2627.990299873727,
+   "ratio": 17.519935332491514
+  }
+ },
+ "background": {
+  "paper_counts": 155,
+  "sim_counts": 467.1783979597735,
+  "ratio": 3.0140541803856356,
+  "window_total_sim": 4008.5702656352137
+ },
+ "live_fraction": 0.7600622166959676,
+ "recorded_rate_cps": 14996.111456502022,
+ "ratio_max": 17.519935332491514,
+ "ratio_min": 2.8509946113578124
+}

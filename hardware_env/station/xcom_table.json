@@ -1,0 +1,261 @@
+{
+ "E_MeV": 0.661657,
+ "E_eV": 661657.0,
+ "source": "NIST XCOM, https://physics.nist.gov/cgi-bin/Xcom/xcom3_1-t, column TOTAL ATTENUATION WITHOUT COHERENT SCATT.",
+ "elements": {
+  "H": {
+   "Z": 1,
+   "coherent": 6.313e-06,
+   "incoherent": 0.1531,
+   "photoelectric": 2.889e-09,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.1532,
+   "total_without_coherent_cm2_g": 0.1531
+  },
+  "C": {
+   "Z": 6,
+   "coherent": 8.795e-05,
+   "incoherent": 0.07708,
+   "photoelectric": 3.289e-06,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07718,
+   "total_without_coherent_cm2_g": 0.07709
+  },
+  "N": {
+   "Z": 7,
+   "coherent": 0.0001137,
+   "incoherent": 0.07711,
+   "photoelectric": 6.067e-06,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07723,
+   "total_without_coherent_cm2_g": 0.07712
+  },
+  "O": {
+   "Z": 8,
+   "coherent": 0.0001438,
+   "incoherent": 0.07712,
+   "photoelectric": 1.026e-05,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07727,
+   "total_without_coherent_cm2_g": 0.07713
+  },
+  "Na": {
+   "Z": 11,
+   "coherent": 0.0002467,
+   "incoherent": 0.07377,
+   "photoelectric": 3.401e-05,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07405,
+   "total_without_coherent_cm2_g": 0.0738
+  },
+  "Mg": {
+   "Z": 12,
+   "coherent": 0.0002946,
+   "incoherent": 0.07612,
+   "photoelectric": 4.931e-05,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07647,
+   "total_without_coherent_cm2_g": 0.07617
+  },
+  "Al": {
+   "Z": 13,
+   "coherent": 0.000328,
+   "incoherent": 0.07428,
+   "photoelectric": 6.566e-05,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07468,
+   "total_without_coherent_cm2_g": 0.07435
+  },
+  "Si": {
+   "Z": 14,
+   "coherent": 0.0003833,
+   "incoherent": 0.07684,
+   "photoelectric": 9.045e-05,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07731,
+   "total_without_coherent_cm2_g": 0.07693
+  },
+  "Ar": {
+   "Z": 18,
+   "coherent": 0.0005258,
+   "incoherent": 0.0694,
+   "photoelectric": 0.0002133,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07014,
+   "total_without_coherent_cm2_g": 0.06962
+  },
+  "K": {
+   "Z": 19,
+   "coherent": 0.0006185,
+   "incoherent": 0.07484,
+   "photoelectric": 0.0002824,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07574,
+   "total_without_coherent_cm2_g": 0.07512
+  },
+  "Ca": {
+   "Z": 20,
+   "coherent": 0.0006883,
+   "incoherent": 0.07684,
+   "photoelectric": 0.0003521,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07788,
+   "total_without_coherent_cm2_g": 0.0772
+  },
+  "Mn": {
+   "Z": 25,
+   "coherent": 0.00091,
+   "incoherent": 0.07001,
+   "photoelectric": 0.0007376,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07166,
+   "total_without_coherent_cm2_g": 0.07075
+  },
+  "Fe": {
+   "Z": 26,
+   "coherent": 0.0009965,
+   "incoherent": 0.07161,
+   "photoelectric": 0.0008724,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07348,
+   "total_without_coherent_cm2_g": 0.07248
+  },
+  "Ge": {
+   "Z": 32,
+   "coherent": 0.001364,
+   "incoherent": 0.06771,
+   "photoelectric": 0.001763,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.07083,
+   "total_without_coherent_cm2_g": 0.06947
+  },
+  "W": {
+   "Z": 74,
+   "coherent": 0.005551,
+   "incoherent": 0.06127,
+   "photoelectric": 0.031,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.09782,
+   "total_without_coherent_cm2_g": 0.09227
+  },
+  "Pb": {
+   "Z": 82,
+   "coherent": 0.006674,
+   "incoherent": 0.06015,
+   "photoelectric": 0.04338,
+   "pair_nuc": 0.0,
+   "pair_el": 0.0,
+   "total_with_coherent_cm2_g": 0.1102,
+   "total_without_coherent_cm2_g": 0.1035
+  }
+ },
+ "materials": {
+  "graphite": {
+   "mass_fractions": {
+    "C": 1.0
+   },
+   "mass_fraction_sum": 1.0,
+   "density_g_cm3": 1.75,
+   "mu_over_rho_cm2_g": 0.07709,
+   "mu_per_cm": 0.1349075
+  },
+  "steel": {
+   "mass_fractions": {
+    "Fe": 0.985,
+    "Mn": 0.01,
+    "C": 0.005
+   },
+   "mass_fraction_sum": 1.0,
+   "density_g_cm3": 7.85,
+   "mu_over_rho_cm2_g": 0.07248575,
+   "mu_per_cm": 0.5690131374999999
+  },
+  "tungsten": {
+   "mass_fractions": {
+    "W": 1.0
+   },
+   "mass_fraction_sum": 1.0,
+   "density_g_cm3": 19.3,
+   "mu_over_rho_cm2_g": 0.09227,
+   "mu_per_cm": 1.7808110000000001
+  },
+  "lead": {
+   "mass_fractions": {
+    "Pb": 1.0
+   },
+   "mass_fraction_sum": 1.0,
+   "density_g_cm3": 11.35,
+   "mu_over_rho_cm2_g": 0.1035,
+   "mu_per_cm": 1.1747249999999998
+  },
+  "aluminium": {
+   "mass_fractions": {
+    "Al": 1.0
+   },
+   "mass_fraction_sum": 1.0,
+   "density_g_cm3": 2.7,
+   "mu_over_rho_cm2_g": 0.07435,
+   "mu_per_cm": 0.200745
+  },
+  "germanium": {
+   "mass_fractions": {
+    "Ge": 1.0
+   },
+   "mass_fraction_sum": 1.0,
+   "density_g_cm3": 5.32,
+   "mu_over_rho_cm2_g": 0.06947,
+   "mu_per_cm": 0.36958040000000003
+  },
+  "concrete": {
+   "mass_fractions": {
+    "H": 0.01,
+    "O": 0.532,
+    "Na": 0.029,
+    "Mg": 0.002,
+    "Al": 0.034,
+    "Si": 0.337,
+    "K": 0.013,
+    "Ca": 0.044,
+    "Fe": 0.014
+   },
+   "mass_fraction_sum": 1.0150000000000001,
+   "density_g_cm3": 2.3,
+   "mu_over_rho_cm2_g": 0.07753506403940887,
+   "mu_per_cm": 0.17833064729064038
+  },
+  "air": {
+   "mass_fractions": {
+    "C": 0.000124,
+    "N": 0.755268,
+    "O": 0.231781,
+    "Ar": 0.012827
+   },
+   "mass_fraction_sum": 1.0,
+   "density_g_cm3": 0.001205,
+   "mu_over_rho_cm2_g": 0.07702611159,
+   "mu_per_cm": 9.281646446595e-05
+  },
+  "void": {
+   "mass_fractions": {},
+   "mass_fraction_sum": 0.0,
+   "density_g_cm3": 0.0,
+   "mu_over_rho_cm2_g": 0.0,
+   "mu_per_cm": 0.0
+  }
+ }
+}

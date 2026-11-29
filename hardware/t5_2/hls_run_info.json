@@ -1,0 +1,451 @@
+{
+ "hls4ml": "1.3.0",
+ "backend": "Vivado",
+ "io_type": "io_parallel",
+ "strategy": "Latency",
+ "reuse_factor": 1,
+ "frontend": "pytorch",
+ "variants": {
+  "ref_wide_32_12": {
+   "type": "ap_fixed<32,12>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<32,12,TRN,WRAP,0>",
+     "weight": "fixed<32,12,TRN,WRAP,0>",
+     "bias": "fixed<32,12,TRN,WRAP,0>",
+     "accum": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<32,12,TRN,WRAP,0>",
+     "weight": "fixed<32,12,TRN,WRAP,0>",
+     "bias": "fixed<32,12,TRN,WRAP,0>",
+     "accum": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<32,12,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<32,12,TRN,WRAP,0>",
+     "weight": "fixed<32,12,TRN,WRAP,0>",
+     "bias": "fixed<32,12,TRN,WRAP,0>",
+     "accum": "fixed<32,12,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 2.4057095050811768,
+   "max_abs_mu_diff_vs_f32": 8.249282836914062e-05
+  },
+  "w16_6_trn_wrap": {
+   "type": "ap_fixed<16,6>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<16,6,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<16,6,TRN,WRAP,0>",
+     "weight": "fixed<16,6,TRN,WRAP,0>",
+     "bias": "fixed<16,6,TRN,WRAP,0>",
+     "accum": "fixed<16,6,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<16,6,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<16,6,TRN,WRAP,0>",
+     "weight": "fixed<16,6,TRN,WRAP,0>",
+     "bias": "fixed<16,6,TRN,WRAP,0>",
+     "accum": "fixed<16,6,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<16,6,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<16,6,TRN,WRAP,0>",
+     "weight": "fixed<16,6,TRN,WRAP,0>",
+     "bias": "fixed<16,6,TRN,WRAP,0>",
+     "accum": "fixed<16,6,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 7.526366233825684,
+   "max_abs_mu_diff_vs_f32": 0.09532022476196289
+  },
+  "w12_4_trn_wrap": {
+   "type": "ap_fixed<12,4>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<12,4,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<12,4,TRN,WRAP,0>",
+     "weight": "fixed<12,4,TRN,WRAP,0>",
+     "bias": "fixed<12,4,TRN,WRAP,0>",
+     "accum": "fixed<12,4,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<12,4,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<12,4,TRN,WRAP,0>",
+     "weight": "fixed<12,4,TRN,WRAP,0>",
+     "bias": "fixed<12,4,TRN,WRAP,0>",
+     "accum": "fixed<12,4,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<12,4,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<12,4,TRN,WRAP,0>",
+     "weight": "fixed<12,4,TRN,WRAP,0>",
+     "bias": "fixed<12,4,TRN,WRAP,0>",
+     "accum": "fixed<12,4,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 7.123981714248657,
+   "max_abs_mu_diff_vs_f32": 0.3305175304412842
+  },
+  "w10_4_trn_wrap": {
+   "type": "ap_fixed<10,4>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<10,4,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<10,4,TRN,WRAP,0>",
+     "weight": "fixed<10,4,TRN,WRAP,0>",
+     "bias": "fixed<10,4,TRN,WRAP,0>",
+     "accum": "fixed<10,4,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<10,4,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<10,4,TRN,WRAP,0>",
+     "weight": "fixed<10,4,TRN,WRAP,0>",
+     "bias": "fixed<10,4,TRN,WRAP,0>",
+     "accum": "fixed<10,4,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<10,4,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<10,4,TRN,WRAP,0>",
+     "weight": "fixed<10,4,TRN,WRAP,0>",
+     "bias": "fixed<10,4,TRN,WRAP,0>",
+     "accum": "fixed<10,4,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 7.073209762573242,
+   "max_abs_mu_diff_vs_f32": 1.1769423484802246
+  },
+  "w8_3_trn_wrap": {
+   "type": "ap_fixed<8,3>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<8,3,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<8,3,TRN,WRAP,0>",
+     "weight": "fixed<8,3,TRN,WRAP,0>",
+     "bias": "fixed<8,3,TRN,WRAP,0>",
+     "accum": "fixed<8,3,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<8,3,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<8,3,TRN,WRAP,0>",
+     "weight": "fixed<8,3,TRN,WRAP,0>",
+     "bias": "fixed<8,3,TRN,WRAP,0>",
+     "accum": "fixed<8,3,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<8,3,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<8,3,TRN,WRAP,0>",
+     "weight": "fixed<8,3,TRN,WRAP,0>",
+     "bias": "fixed<8,3,TRN,WRAP,0>",
+     "accum": "fixed<8,3,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 7.0927815437316895,
+   "max_abs_mu_diff_vs_f32": 4.348164319992065
+  },
+  "w6_2_trn_wrap": {
+   "type": "ap_fixed<6,2>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<6,2,TRN,WRAP,0>",
+     "weight": "fixed<6,2,TRN,WRAP,0>",
+     "bias": "fixed<6,2,TRN,WRAP,0>",
+     "accum": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<6,2,TRN,WRAP,0>",
+     "weight": "fixed<6,2,TRN,WRAP,0>",
+     "bias": "fixed<6,2,TRN,WRAP,0>",
+     "accum": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<6,2,TRN,WRAP,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<6,2,TRN,WRAP,0>",
+     "weight": "fixed<6,2,TRN,WRAP,0>",
+     "bias": "fixed<6,2,TRN,WRAP,0>",
+     "accum": "fixed<6,2,TRN,WRAP,0>"
+    }
+   },
+   "wall_s": 7.164016246795654,
+   "max_abs_mu_diff_vs_f32": 5.535749912261963
+  },
+  "w16_6_rnd_sat": {
+   "type": "ap_fixed<16,6,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<16,6,RND,SAT,0>",
+     "weight": "fixed<16,6,RND,SAT,0>",
+     "bias": "fixed<16,6,RND,SAT,0>",
+     "accum": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<16,6,RND,SAT,0>",
+     "weight": "fixed<16,6,RND,SAT,0>",
+     "bias": "fixed<16,6,RND,SAT,0>",
+     "accum": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<16,6,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<16,6,RND,SAT,0>",
+     "weight": "fixed<16,6,RND,SAT,0>",
+     "bias": "fixed<16,6,RND,SAT,0>",
+     "accum": "fixed<16,6,RND,SAT,0>"
+    }
+   },
+   "wall_s": 7.512182950973511,
+   "max_abs_mu_diff_vs_f32": 0.010031461715698242
+  },
+  "w12_4_rnd_sat": {
+   "type": "ap_fixed<12,4,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<12,4,RND,SAT,0>",
+     "weight": "fixed<12,4,RND,SAT,0>",
+     "bias": "fixed<12,4,RND,SAT,0>",
+     "accum": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<12,4,RND,SAT,0>",
+     "weight": "fixed<12,4,RND,SAT,0>",
+     "bias": "fixed<12,4,RND,SAT,0>",
+     "accum": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<12,4,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<12,4,RND,SAT,0>",
+     "weight": "fixed<12,4,RND,SAT,0>",
+     "bias": "fixed<12,4,RND,SAT,0>",
+     "accum": "fixed<12,4,RND,SAT,0>"
+    }
+   },
+   "wall_s": 7.914546966552734,
+   "max_abs_mu_diff_vs_f32": 0.038318634033203125
+  },
+  "w10_4_rnd_sat": {
+   "type": "ap_fixed<10,4,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<10,4,RND,SAT,0>",
+     "weight": "fixed<10,4,RND,SAT,0>",
+     "bias": "fixed<10,4,RND,SAT,0>",
+     "accum": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<10,4,RND,SAT,0>",
+     "weight": "fixed<10,4,RND,SAT,0>",
+     "bias": "fixed<10,4,RND,SAT,0>",
+     "accum": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<10,4,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<10,4,RND,SAT,0>",
+     "weight": "fixed<10,4,RND,SAT,0>",
+     "bias": "fixed<10,4,RND,SAT,0>",
+     "accum": "fixed<10,4,RND,SAT,0>"
+    }
+   },
+   "wall_s": 7.794044256210327,
+   "max_abs_mu_diff_vs_f32": 0.13230568170547485
+  },
+  "w8_3_rnd_sat": {
+   "type": "ap_fixed<8,3,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<8,3,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<8,3,RND,SAT,0>",
+     "weight": "fixed<8,3,RND,SAT,0>",
+     "bias": "fixed<8,3,RND,SAT,0>",
+     "accum": "fixed<8,3,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<8,3,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<8,3,RND,SAT,0>",
+     "weight": "fixed<8,3,RND,SAT,0>",
+     "bias": "fixed<8,3,RND,SAT,0>",
+     "accum": "fixed<8,3,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<8,3,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<8,3,RND,SAT,0>",
+     "weight": "fixed<8,3,RND,SAT,0>",
+     "bias": "fixed<8,3,RND,SAT,0>",
+     "accum": "fixed<8,3,RND,SAT,0>"
+    }
+   },
+   "wall_s": 9.52362322807312,
+   "max_abs_mu_diff_vs_f32": 0.8310885429382324
+  },
+  "w6_2_rnd_sat": {
+   "type": "ap_fixed<6,2,AP_RND,AP_SAT>",
+   "layer_precisions": {
+    "x": {
+     "class": "Input",
+     "out": "fixed<6,2,RND,SAT,0>"
+    },
+    "net_0": {
+     "class": "Dense",
+     "out": "fixed<6,2,RND,SAT,0>",
+     "weight": "fixed<6,2,RND,SAT,0>",
+     "bias": "fixed<6,2,RND,SAT,0>",
+     "accum": "fixed<6,2,RND,SAT,0>"
+    },
+    "net_1": {
+     "class": "Activation",
+     "out": "fixed<6,2,RND,SAT,0>"
+    },
+    "net_2": {
+     "class": "Dense",
+     "out": "fixed<6,2,RND,SAT,0>",
+     "weight": "fixed<6,2,RND,SAT,0>",
+     "bias": "fixed<6,2,RND,SAT,0>",
+     "accum": "fixed<6,2,RND,SAT,0>"
+    },
+    "net_3": {
+     "class": "Activation",
+     "out": "fixed<6,2,RND,SAT,0>"
+    },
+    "net_4": {
+     "class": "Dense",
+     "out": "fixed<6,2,RND,SAT,0>",
+     "weight": "fixed<6,2,RND,SAT,0>",
+     "bias": "fixed<6,2,RND,SAT,0>",
+     "accum": "fixed<6,2,RND,SAT,0>"
+    }
+   },
+   "wall_s": 8.37440538406372,
+   "max_abs_mu_diff_vs_f32": 2.098249912261963
+  }
+ },
+ "compiler": "zig c++ (clang 21.1.0 from pip ziglang), target x86_64-windows-gnu, libc++, -O3 -std=c++11, via g++ shim; Docker engine unavailable on host (API returned HTTP 500 / hung)"
+}

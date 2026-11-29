@@ -1,0 +1,1 @@
+Generated before A2 was written and explained (procedure violation); superseded by the *_postA2 directories. Kept for history.

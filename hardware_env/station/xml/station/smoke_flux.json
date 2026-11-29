@@ -1,0 +1,36 @@
+{
+ "variant": "station",
+ "particles": 100000,
+ "batches": 10,
+ "units": "photons per cm2 per source photon (track-length flux / cell volume)",
+ "P1": {
+  "fluence_per_src_cm2": 1.937256901644758e-08,
+  "std_dev": 1.2921263059582885e-08,
+  "rel_err": 0.666987586861224
+ },
+ "P2": {
+  "fluence_per_src_cm2": 1.1254884489999264e-05,
+  "std_dev": 5.780000915503235e-07,
+  "rel_err": 0.051355488549341945
+ },
+ "P3": {
+  "fluence_per_src_cm2": 0.0,
+  "std_dev": 0.0,
+  "rel_err": null
+ },
+ "P4_equipment_room": {
+  "fluence_per_src_cm2": 1.4616101881656055e-06,
+  "std_dev": 1.1152511454628332e-07,
+  "rel_err": 0.07630291267075318
+ },
+ "P4b": {
+  "fluence_per_src_cm2": 1.3153931641977695e-08,
+  "std_dev": 1.3153931641977695e-08,
+  "rel_err": 1.0
+ },
+ "P5": {
+  "fluence_per_src_cm2": 0.0,
+  "std_dev": 0.0,
+  "rel_err": null
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "task": "T2.2",
+ "scale": "toy",
+ "attempt": 3,
+ "model": "1D CNN on HPGe 1024-bin spectra",
+ "params": 36834,
+ "pool_len": 16,
+ "conformal": {
+  "q": 1.5400209665109155,
+  "alpha": 0.1,
+  "n_cal_rows": 1400,
+  "n_cal_clusters": 1050,
+  "clustered": "cluster-equal-weight quantile, finite-sample level 0.9009"
+ },
+ "per_sensitivity": {
+  "0.70": {
+   "n_rows": 2071,
+   "n_pebbles": 1579,
+   "coverage": 0.4944471269917914,
+   "coverage_ci95": [
+    0.4734270764877511,
+    0.5160373365936236
+   ],
+   "in_band": false,
+   "nll": 4.262191801960459,
+   "rmse": 6.95944519304347,
+   "mean_interval_halfwidth": 4.649507999420166
+  },
+  "0.85": {
+   "n_rows": 2071,
+   "n_pebbles": 1579,
+   "coverage": 0.8536938676967648,
+   "coverage_ci95": [
+    0.8383926262088377,
+    0.8684878271325556
+   ],
+   "in_band": false,
+   "nll": 2.5830658744080788,
+   "rmse": 3.7652621752251365,
+   "mean_interval_halfwidth": 4.788668632507324
+  },
+  "1.00": {
+   "n_rows": 2071,
+   "n_pebbles": 1579,
+   "coverage": 0.8749396426846934,
+   "coverage_ci95": [
+    0.8610162969485003,
+    0.8885645820624469
+   ],
+   "in_band": true,
+   "nll": 2.5136966590859324,
+   "rmse": 3.6238727805318844,
+   "mean_interval_halfwidth": 4.735954284667969
+  },
+  "1.15": {
+   "n_rows": 2071,
+   "n_pebbles": 1579,
+   "coverage": 0.8691453404152584,
+   "coverage_ci95": [
+    0.8540729434334313,
+    0.8839056151495176
+   ],
+   "in_band": false,
+   "nll": 2.500859005955978,
+   "rmse": 3.577606067046838,
+   "mean_interval_halfwidth": 4.568876266479492
+  },
+  "1.30": {
+   "n_rows": 2071,
+   "n_pebbles": 1579,
+   "coverage": 0.7725736359246741,
+   "coverage_ci95": [
+    0.7547584851857003,
+    0.7913397260482807
+   ],
+   "in_band": false,
+   "nll": 2.806511163714304,
+   "rmse": 4.492662224300665,
+   "mean_interval_halfwidth": 4.307137966156006
+  }
+ },
+ "train": {
+  "params": 36834,
+  "pool_len": 16,
+  "k_aug": 6,
+  "gen_seconds": 289.6713924407959,
+  "train_seconds": 1100.2598528862,
+  "total_seconds": 1389.9312484264374,
+  "best_epoch": 29,
+  "best_val_nll_scaled": -3.0495684146881104,
+  "epochs_run": 30,
+  "n_fit": 31710,
+  "n_val": 4344
+ },
+ "input": "ATTEMPT3: net = counts - count_s*live*bg_cps*bg_shape_nb; x=asinh(net/(s_meas*live*count_s))/3; trained on 6 regenerations of train rows; x=log1p(counts_hpge/(s_meas*live_fraction_hpge*count_s))/3; FC gets 5*(s_meas-1) and log1p(sum raw counts)-12.5 (one-input deviation from spec); target burnup GWd/tHM",
+ "mean_nll_over_five": 2.9332649010249505,
+ "t2_1_comparison": {
+  "source": "results/T2.1.json",
+  "t2_1_mean_nll": 1.957099906054958,
+  "t2_1_per_sensitivity_nll": {
+   "0.70": 2.0711238888948755,
+   "0.85": 1.977819454279087,
+   "1.00": 1.944023231766702,
+   "1.15": 1.8878465839097047,
+   "1.30": 1.9046863714244215
+  },
+  "t2_1_runtime_s": 945.8832235336304,
+  "t2_1_model": "MLP 6-256-256-256-2, Gaussian NLL, sensitivity-corrected rate features",
+  "same_test_split": true,
+  "t2_2_better_mean": false,
+  "t2_2_better_per_sensitivity": {
+   "0.70": false,
+   "0.85": false,
+   "1.00": false,
+   "1.15": false,
+   "1.30": false
+  }
+ },
+ "superseded_attempts": [
+  {
+   "task": "T2.2",
+   "scale": "toy",
+   "model": "1D CNN on HPGe 1024-bin spectra",
+   "params": 36770,
+   "pool_len": 16,
+   "conformal": {
+    "q": 1.6075321187623897,
+    "alpha": 0.1,
+    "n_cal_rows": 1400,
+    "n_cal_clusters": 1050,
+    "clustered": "cluster-equal-weight quantile, finite-sample level 0.9009"
+   },
+   "per_sensitivity": {
+    "0.70": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.7638821825205215,
+     "coverage_ci95": [
+      0.7450504607012264,
+      0.7814731731849234
+     ],
+     "in_band": false,
+     "nll": 3.083870784757345,
+     "rmse": 5.767487148282773,
+     "mean_interval_halfwidth": 5.825263500213623
+    },
+    "0.85": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.895702559150169,
+     "coverage_ci95": [
+      0.8823814075498934,
+      0.9090920193631478
+     ],
+     "in_band": true,
+     "nll": 2.633770736046937,
+     "rmse": 4.338070964991208,
+     "mean_interval_halfwidth": 5.352962017059326
+    },
+    "1.00": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.9043940125543216,
+     "coverage_ci95": [
+      0.8916467780429594,
+      0.9174683890225118
+     ],
+     "in_band": true,
+     "nll": 2.533747463176585,
+     "rmse": 4.071606412424378,
+     "mean_interval_halfwidth": 5.024312496185303
+    },
+    "1.15": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.876871076774505,
+     "coverage_ci95": [
+      0.8614193735040726,
+      0.8912223930927147
+     ],
+     "in_band": true,
+     "nll": 2.5767294659867335,
+     "rmse": 4.130938985171468,
+     "mean_interval_halfwidth": 4.795046329498291
+    },
+    "1.30": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.8174794785127958,
+     "coverage_ci95": [
+      0.7999007224876911,
+      0.833335322195704
+     ],
+     "in_band": false,
+     "nll": 2.7641206059789085,
+     "rmse": 4.551183716582637,
+     "mean_interval_halfwidth": 4.638426780700684
+    }
+   },
+   "train": {
+    "params": 36770,
+    "pool_len": 16,
+    "train_seconds": 425.7691774368286,
+    "best_epoch": 59,
+    "best_val_nll_scaled": -2.9648361868913318,
+    "epochs_run": 60,
+    "n_fit": 5264,
+    "n_val": 745
+   },
+   "input": "counts_hpge (1024 bins) -> log1p(counts/count_s)/3; sensitivity_measured concatenated at FC as 5*(s-1); target burnup GWd/tHM",
+   "t2_1_nll_comparison": null,
+   "acceptance": {
+    "coverage_all_in_band": false,
+    "nll_better_than_T2_1": null,
+    "param_ok": true,
+    "passed": false,
+    "note": "passed=null means T2.1 NLL not yet available for comparison"
+   }
+  },
+  {
+   "task": "T2.2",
+   "scale": "toy",
+   "attempt": 2,
+   "model": "1D CNN on HPGe 1024-bin spectra",
+   "params": 36834,
+   "pool_len": 16,
+   "conformal": {
+    "q": 1.7075041165199405,
+    "alpha": 0.1,
+    "n_cal_rows": 1400,
+    "n_cal_clusters": 1050,
+    "clustered": "cluster-equal-weight quantile, finite-sample level 0.9009"
+   },
+   "per_sensitivity": {
+    "0.70": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.6755190729116369,
+     "coverage_ci95": [
+      0.6556571242020343,
+      0.6961519698909217
+     ],
+     "in_band": false,
+     "nll": 3.580409303826795,
+     "rmse": 6.073967678812303,
+     "mean_interval_halfwidth": 5.569391250610352
+    },
+    "0.85": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.8913568324480927,
+     "coverage_ci95": [
+      0.8776506717353608,
+      0.9056271371411154
+     ],
+     "in_band": true,
+     "nll": 2.6556714269488704,
+     "rmse": 4.799739879222733,
+     "mean_interval_halfwidth": 5.648069381713867
+    },
+    "1.00": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.9179140511830034,
+     "coverage_ci95": [
+      0.905660145565806,
+      0.9292715950370336
+     ],
+     "in_band": true,
+     "nll": 2.552974388871981,
+     "rmse": 4.652723654794905,
+     "mean_interval_halfwidth": 5.615689754486084
+    },
+    "1.15": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.9058425881216804,
+     "coverage_ci95": [
+      0.8923884190200724,
+      0.9182316475794737
+     ],
+     "in_band": true,
+     "nll": 2.5826692022197135,
+     "rmse": 4.79103215190313,
+     "mean_interval_halfwidth": 5.5037126541137695
+    },
+    "1.30": {
+     "n_rows": 2071,
+     "n_pebbles": 1579,
+     "coverage": 0.8947368421052632,
+     "coverage_ci95": [
+      0.8811248159214145,
+      0.9082462183378114
+     ],
+     "in_band": true,
+     "nll": 2.62491383401252,
+     "rmse": 5.021098748129271,
+     "mean_interval_halfwidth": 5.3296356201171875
+    }
+   },
+   "train": {
+    "params": 36834,
+    "pool_len": 16,
+    "train_seconds": 330.9269723892212,
+    "best_epoch": 59,
+    "best_val_nll_scaled": -2.943859088077419,
+    "epochs_run": 60,
+    "n_fit": 5264,
+    "n_val": 745
+   },
+   "input": "x=log1p(counts_hpge/(s_meas*live_fraction_hpge*count_s))/3; FC gets 5*(s_meas-1) and log1p(sum raw counts)-12.5 (one-input deviation from spec); target burnup GWd/tHM",
+   "mean_nll_over_five": 2.7993276311759763,
+   "t2_1_comparison": {
+    "source": "results/T2.1.json",
+    "t2_1_mean_nll": 2.360105737254176,
+    "t2_1_per_sensitivity_nll": {
+     "0.70": 2.6331741941741122,
+     "0.85": 2.256213228785818,
+     "1.00": 2.294966352188435,
+     "1.15": 2.2848764449745524,
+     "1.30": 2.3312984661479628
+    },
+    "t2_1_runtime_s": 784.8409316539764,
+    "t2_1_model": "MLP 4-128-128-128-2, Gaussian NLL, inputs [arcsinh Cs137 tmpl, arcsinh Cs134 tmpl, pass/10, sens_measured]",
+    "same_test_split": true,
+    "t2_2_better_mean": false,
+    "t2_2_better_per_sensitivity": {
+     "0.70": false,
+     "0.85": false,
+     "1.00": false,
+     "1.15": false,
+     "1.30": false
+    }
+   },
+   "acceptance": {
+    "coverage_all_in_band": false,
+    "nll_better_than_T2_1": false,
+    "param_ok": true,
+    "passed": false
+   }
+  }
+ ],
+ "acceptance": {
+  "coverage_all_in_band": false,
+  "nll_better_than_T2_1": false,
+  "param_ok": true,
+  "passed": false
+ },
+ "spectrum_model": "unreconciled",
+ "spectrum_model_note": "R3.2 failed (commit 1defbe2): Nabielek Table-1 absolute counts 2.85-17.52x the paper; relative uncertainty in band"
+}

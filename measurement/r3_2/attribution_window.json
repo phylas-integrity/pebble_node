@@ -1,0 +1,60 @@
+{
+ "window_total": 4008.5702656352137,
+ "ambient": 0.08112190791771527,
+ "four_main_peaks_in_window": 3541.3918676754383,
+ "other_photopeaks_in_window_total": 308.19425157940634,
+ "other_photopeaks_top": [
+  {
+   "nuclide": "I132",
+   "energy_keV": 669.8,
+   "window_counts": 123.2822739186031
+  },
+  {
+   "nuclide": "I132",
+   "energy_keV": 671.4,
+   "window_counts": 91.66499334741594
+  },
+  {
+   "nuclide": "I132",
+   "energy_keV": 650.5,
+   "window_counts": 69.45997782003138
+  },
+  {
+   "nuclide": "Te131m",
+   "energy_keV": 665.05,
+   "window_counts": 8.359186878793627
+  },
+  {
+   "nuclide": "Sr91",
+   "energy_keV": 652.9,
+   "window_counts": 5.013630062529267
+  },
+  {
+   "nuclide": "Eu156",
+   "energy_keV": 646.29,
+   "window_counts": 3.0517896428818285
+  },
+  {
+   "nuclide": "Sr91",
+   "energy_keV": 652.3,
+   "window_counts": 1.8606187028937002
+  },
+  {
+   "nuclide": "Sb127",
+   "energy_keV": 667.5,
+   "window_counts": 1.4619590936240803
+  }
+ ],
+ "continuum_in_window_total": 157.44671651084758,
+ "continuum_top_nuclides": {
+  "La140": 112.44846655383459,
+  "I132": 31.934286991243898,
+  "I133": 2.849778252249754,
+  "Te131m": 2.316857966383914,
+  "Rh106": 1.1938869101583243,
+  "Eu156": 1.0290109373808243
+ },
+ "continuum_over_paper_background": 1.01578526781192,
+ "continuum_plus_ambient_over_paper_background": 1.016308634959776,
+ "la140_continuum_over_paper_background": 0.7254739777666748
+}

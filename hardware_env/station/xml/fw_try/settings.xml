@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<settings>
+  <run_mode>fixed source</run_mode>
+  <particles>1000</particles>
+  <batches>5</batches>
+  <output>
+    <tallies>false</tallies>
+  </output>
+  <energy_mode>multi-group</energy_mode>
+  <photon_transport>false</photon_transport>
+  <seed>1</seed>
+  <cutoff>
+    <energy_photon>10000.0</energy_photon>
+  </cutoff>
+  <weight_window_generators>
+    <weight_windows_generator>
+      <mesh>1</mesh>
+      <particle_type>photon</particle_type>
+      <max_realizations>5</max_realizations>
+      <update_interval>1</update_interval>
+      <on_the_fly>true</on_the_fly>
+      <method>fw_cadis</method>
+    </weight_windows_generator>
+  </weight_window_generators>
+  <mesh id="1" name="ww_room">
+    <dimension>44 23 20</dimension>
+    <lower_left>-421.45 -230.0 -140.0</lower_left>
+    <upper_right>468.55 230.0 260.0</upper_right>
+  </mesh>
+  <random_ray>
+    <distance_inactive>10.0</distance_inactive>
+    <distance_active>100.0</distance_active>
+    <ray_source>
+      <source type="independent" strength="1.0" particle="neutron">
+        <space type="box">
+          <parameters>-420 -230 -140 470 230 260</parameters>
+        </space>
+      </source>
+    </ray_source>
+  </random_ray>
+</settings>

@@ -1,0 +1,137 @@
+{
+ "assumed": {
+  "model": "irradiation model Z2 (short_lived.py docstring; sources_T1_3.md:87) on top of the T1.1 one-group depletion (inventory.py)",
+  "specific_power_W_per_gHM": 85.64576909900651,
+  "specific_power_formula": "P_SPEC = P_CORE_W / (N_PEBBLES x HM_G)",
+  "P_CORE_W": 250000000.0,
+  "N_PEBBLES": 420000,
+  "HM_G": 6.95,
+  "enrichment_percent": 8.6,
+  "specific_power_constant_in_time": true,
+  "number_of_passes_modelled": 1,
+  "passes_note": "no pass structure: one continuous irradiation from fresh fuel to discharge; no out-of-core time between passes",
+  "last_pass_is_distinct": false,
+  "last_pass_note": "the last pass is not modelled separately; the last pass is the whole irradiation at P_SPEC; short-lived activity at discharge is set by the fission rate at discharge, which is P_SPEC / energy per fission",
+  "duration_formula": "T = B x 8.64e7 / P_SPEC seconds",
+  "duration_days_benchmark_88p41": 1032.27516,
+  "duration_days_table1_9p2_FIMA": 979.0646604710689,
+  "burnup_table1_GWd_per_tHM": 83.8527458437024,
+  "cooling_h_benchmark": 100.0,
+  "cooling_h_table1": 55.0,
+  "cooling_model": "cooling starts immediately at the end of the single irradiation; analytic Bateman decay after discharge",
+  "code_refs": [
+   "measurement/inventory.py:34 P_CORE_W = 250e6; :35 N_PEBBLES = 420000; :36 HM_G = 6.95; :42 P_SPEC = P_CORE_W / (N_PEBBLES * HM_G); :43 GWD_J_PER_G = 8.64e7",
+   "measurement/inventory.py:157 tout = [b * GWD_J_PER_G / P_SPEC for b in bgrid] (T1.1 depletion time for each burnup, constant power)",
+   "measurement/short_lived.py:136-150 _fvec: fission rates per gHM at discharge, phi = INV.P_SPEC / Fe (line 147)",
+   "measurement/short_lived.py:188-198 n_discharge: T = b * INV.GWD_J_PER_G / INV.P_SPEC (line 194), chain atoms at end of irradiation from expm(M*T)",
+   "measurement/short_lived.py:207-212 np239_activity: R*(1-exp(-l*T))*exp(-l*cool) with T at line 210",
+   "measurement/short_lived.py:201-204 activity_screen and 284-293 activity: cooling_h x 3600 s analytic Bateman decay from the discharge atoms (lines 287, 292)",
+   "measurement/gen_spectra.py:186-189 _act: T1.1 isotopes via INV.activity plus SL.activities at (burnup, cooling_h); gen_spectra.py:39 HM_G; gen_spectra.py:314 COOL_NAB = 55.0",
+   "hardware_env/th1a/source_spectrum.py:14 A = G.activities(b, h) for the benchmark source (88.41, 100.0)"
+  ],
+  "repo_self_description": [
+   "measurement/sources_T1_3.md:87: \"an APPROXIMATION; a real pebble has about 15 passes with a varying power history and the last pass differs\"",
+   "measurement/sources.md:33 (S2): 15 passes, 70.5 days average residence per pass (INL Virtual Test Bed); 15 x 70.5 = 1057.5 days",
+   "measurement/sources.md:31 (S1): HTR-PM two 250 MWth modules, 420000 pebbles recirculated up to 16 times, discharge 15 to 17 passes"
+  ],
+  "D1_last_pass_diagnostic": {
+   "source": "measurement/r3_2/ablations.json D1_diagnostic_last_pass_not_applied; code measurement/r3_2/run_r3_2.py:141-155",
+   "status": "diagnostic only, not applied",
+   "parent_half_life_h": {
+    "nb97": 16.749,
+    "ce143": 33.039,
+    "i132": 76.89599999999999
+   },
+   "best_fit": {
+    "T_last_h": 47.5,
+    "r": 0.5288677269766024,
+    "spread_log": 0.16744739325729688,
+    "r_needed_per_line": {
+     "nb97": 0.47528869933262746,
+     "ce143": 0.6699334109004197,
+     "i132": 0.46457097393822094
+    }
+   },
+   "definition": "per code: needed factor for each of Nb97, Ce143, I132 relative to Cs137 = r x (1 - 2^(-T/t_half_parent)); T and r fitted to minimise the log spread; T = last-pass irradiation hours, r = last-pass fission rate relative to the model",
+   "fitted_to": "Nabielek Table 1 counts, not to a published irradiation history"
+  }
+ },
+ "published": {
+  "ornl_spr_2023_2988": {
+   "file": "logs/ST.2/ornl_spr_2023_2988.pdf",
+   "n_pdf_pages": 78,
+   "printed_page_offset": 2,
+   "reactor": "PBMR-400 (model of the ORNL study; not HTR-PM, not 200 MWth MODUL)",
+   "pdf_text_extractor": "pypdf; quotes are whitespace-normalised substrings of the extracted page text",
+   "passes": {
+    "text": "in the multi-pass scheme adopted in the PBMR-400, a pebble passes the core six times on average before achieving a burnup of 90 GWd/tHM and then being retired as spent fuel.",
+    "pdf_page": 36
+   },
+   "transit_and_inter_pass": {
+    "text": "the uncertainties of the pebble transit time (\u00b12 days) and pebble power (\u00b12%) were considered at each pass. The average transit time was about 152.4 days and was calculated considering the target burnup value of 90 GWd/tHM. After each pass, a non-irradiation (cooling) time of 4.5 days is considered based on the expected operational practice.",
+    "pdf_page": 40
+   },
+   "power_trend": {
+    "text": "The pebbles generated the highest average power in the first pass and gradually decreased with the number of passes.",
+    "pdf_page": 39
+   },
+   "pebble_definition": {
+    "text": "The pebbles represent pebbles that have had three or six passes through the core, referred to as Pebble 3 and Pebble 6, respectively.",
+    "pdf_page": 45
+   },
+   "pebble6_burnup": {
+    "text": "Pebble 6 had a burnup value of 88.41 GWd/tHM.",
+    "pdf_page": 45
+   },
+   "cooling": {
+    "text": "The cooling time was assumed to be 100 h after the pebble's final exit from the core when the gamma measurements were simulated (based on the non-irradiation period when each pebble is at the bottom of the core outside the neutron flux).",
+    "pdf_page": 45
+   },
+   "dose": {
+    "text": "The dose rate in the detector at 100 cm away from Pebble 6 was estimated to be 33.5 R/h based on a simple Monte Carlo N-Particle Transport calculation without attenuation or collimation applied",
+    "pdf_page": 49
+   },
+   "heavy_metal": {
+    "text": "Based on an initial loading of approximately 9 g total uranium at an enrichment of 9.6%",
+    "pdf_page": 11
+   },
+   "specific_power_numeric": "not stated in the text (per-pass power is shown only in Figure 11, an image titled Average pebble power in each pass from the simulation; no number in the extracted text)",
+   "thermal_power_of_reactor": "not stated in the text for PBMR-400",
+   "derived": {
+    "irradiation_days_6_passes": 914.4000000000001,
+    "pass_days": 152.4,
+    "passes": 6,
+    "inter_pass_cooling_days_each": 4.5,
+    "inter_pass_cooling_total_days": 22.5,
+    "mean_specific_power_W_per_gHM_for_90": 98.42519685039369,
+    "mean_specific_power_W_per_gHM_for_88p41": 96.68635170603673,
+    "ratio_to_assumed_P_SPEC": 1.1289098425196848,
+    "assumed_total_irradiation_days_88p41": 1032.27516,
+    "note": "derived here from the quoted 152.4 d, 6 passes and burnup; the study does not state this mean power"
+   }
+  },
+  "nabielek_2018": {
+   "file": "measurement/refs/Nabielek_Liu_Liu_HTR2018-0034.pdf",
+   "n_pdf_pages": 6,
+   "nabielek_2020_ned_in_repo": false,
+   "note": "the 2020 NED paper is not in the repo; the 2018 HTR paper (same authors and result per measurement/refs/NABIELEK_2018_extract.md) is quoted instead",
+   "reactor_and_cooling": {
+    "text": "The Siemens-Interatom 200 MWth MODUL1 employs a Ge gamma measurement system with 55h cooling time and 10s measurement time",
+    "pdf_page": 2
+   },
+   "multipass": {
+    "text": "HTRs with a multi-pass system of spherical fuel element circulation need a fast and efficient burn-up measurement.",
+    "pdf_page": 1
+   },
+   "final_burnup": {
+    "text": "The data here represent the reference case for the 9.2% FIMA final burnup spherical fuel element.",
+    "pdf_page": 2
+   },
+   "burnup_distribution": {
+    "text": "When having completed all core passages, fuel elements will have a distribution of burnups given by 9.2 \u00b1 0.4% FIMA one-sigma standard deviation18.",
+    "pdf_page": 4
+   },
+   "irradiation_history_power_duration_passes": "not stated (no specific power, irradiation days, number of passes or last-pass description; only 200 MWth MODUL, 55 h cooling, 9.2 FIMA percent final burnup)"
+  }
+ }
+}

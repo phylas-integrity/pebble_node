@@ -1,0 +1,244 @@
+{
+ "task": "R3.3-F6",
+ "scale": "toy",
+ "spectrum_model": "unreconciled",
+ "source_predictions": "posterior/t3_1/t3_1_preds.npz",
+ "refit": "posterior/r3_3/common.filt_equi with cal-only rho, unchanged",
+ "rho_used": 0.1940012680107971,
+ "conformal_q": 1.5826410942451907,
+ "bootstrap": {
+  "n": 2000,
+  "seed": 20261104,
+  "unit": "test pebble",
+  "ci": "percentile 95%"
+ },
+ "clopper_pearson": "exact 95%, treats pebble-passes as independent (they are not)",
+ "new_test_evaluations": 0,
+ "regenerated_predictions": false,
+ "results": {
+  "pooled": {
+   "n_pebble_passes": 7710,
+   "n_covered_refit": 6963,
+   "coverage_refit_bootstrap": [
+    0.9031128404669261,
+    [
+     0.8960038021814934,
+     0.9098349554995584
+    ]
+   ],
+   "coverage_refit_clopper_pearson": [
+    0.9031128404669261,
+    [
+     0.8962920057782201,
+     0.9096271546411484
+    ]
+   ],
+   "coverage_indep_bootstrap": [
+    0.9042801556420234,
+    [
+     0.8972004530682384,
+     0.910960997260138
+    ]
+   ],
+   "width_ratio_refit_over_indep_bootstrap": [
+    0.99277324347656,
+    [
+     0.9924581587337953,
+     0.9930840591837954
+    ]
+   ]
+  },
+  "pass_1": {
+   "n_pebble_passes": 1552,
+   "n_covered_refit": 1444,
+   "coverage_refit_bootstrap": [
+    0.9304123711340206,
+    [
+     0.9176319176319176,
+     0.9427661928929814
+    ]
+   ],
+   "coverage_refit_clopper_pearson": [
+    0.9304123711340206,
+    [
+     0.916597778955041,
+     0.9425697765923612
+    ]
+   ],
+   "coverage_indep_bootstrap": [
+    0.9304123711340206,
+    [
+     0.9176319176319176,
+     0.9427661928929814
+    ]
+   ],
+   "width_ratio_refit_over_indep_bootstrap": [
+    1.0007603908518545,
+    [
+     1.000752833868052,
+     1.0007681769461565
+    ]
+   ]
+  },
+  "pass_2": {
+   "n_pebble_passes": 1579,
+   "n_covered_refit": 1444,
+   "coverage_refit_bootstrap": [
+    0.9145028499050032,
+    [
+     0.9005699810006333,
+     0.9278024065864471
+    ]
+   ],
+   "coverage_refit_clopper_pearson": [
+    0.9145028499050032,
+    [
+     0.8996110677722695,
+     0.9278308263871645
+    ]
+   ],
+   "coverage_indep_bootstrap": [
+    0.9132362254591514,
+    [
+     0.8993033565547816,
+     0.9271690943635212
+    ]
+   ],
+   "width_ratio_refit_over_indep_bootstrap": [
+    0.997627012015222,
+    [
+     0.997588890785779,
+     0.9976644540086211
+    ]
+   ]
+  },
+  "pass_3": {
+   "n_pebble_passes": 1579,
+   "n_covered_refit": 1401,
+   "coverage_refit_bootstrap": [
+    0.8872704243191893,
+    [
+     0.8720709309689677,
+     0.9012191260291322
+    ]
+   ],
+   "coverage_refit_clopper_pearson": [
+    0.8872704243191893,
+    [
+     0.8706293488586886,
+     0.9024553057769851
+    ]
+   ],
+   "coverage_indep_bootstrap": [
+    0.8910702976567447,
+    [
+     0.8758708043065231,
+     0.9050189993666877
+    ]
+   ],
+   "width_ratio_refit_over_indep_bootstrap": [
+    0.9952187598394111,
+    [
+     0.9951765319420017,
+     0.9952596523551472
+    ]
+   ]
+  },
+  "pass_4": {
+   "n_pebble_passes": 1579,
+   "n_covered_refit": 1384,
+   "coverage_refit_bootstrap": [
+    0.876504116529449,
+    [
+     0.8594046865104497,
+     0.8923369221025966
+    ]
+   ],
+   "coverage_refit_clopper_pearson": [
+    0.876504116529449,
+    [
+     0.8592567789711767,
+     0.8923371462644425
+    ]
+   ],
+   "coverage_indep_bootstrap": [
+    0.8790373654211526,
+    [
+     0.863204559848005,
+     0.8948701709943002
+    ]
+   ],
+   "width_ratio_refit_over_indep_bootstrap": [
+    0.9924269696460711,
+    [
+     0.99224864224215,
+     0.9926016294704026
+    ]
+   ]
+  },
+  "pass_5": {
+   "n_pebble_passes": 1213,
+   "n_covered_refit": 1106,
+   "coverage_refit_bootstrap": [
+    0.9117889530090684,
+    [
+     0.8956949931723851,
+     0.9268338721558357
+    ]
+   ],
+   "coverage_refit_clopper_pearson": [
+    0.9117889530090684,
+    [
+     0.8944014340173023,
+     0.9271474646153472
+    ]
+   ],
+   "coverage_indep_bootstrap": [
+    0.9150865622423743,
+    [
+     0.8991903848258502,
+     0.9301609250379164
+    ]
+   ],
+   "width_ratio_refit_over_indep_bootstrap": [
+    0.9832268134104932,
+    [
+     0.9826026405156025,
+     0.9838350581433744
+    ]
+   ]
+  },
+  "pass_6": {
+   "n_pebble_passes": 208,
+   "n_covered_refit": 184,
+   "coverage_refit_bootstrap": [
+    0.8846153846153846,
+    [
+     0.8413381410256411,
+     0.9245306722290699
+    ]
+   ],
+   "coverage_refit_clopper_pearson": [
+    0.8846153846153846,
+    [
+     0.8331947677507834,
+     0.924655251436212
+    ]
+   ],
+   "coverage_indep_bootstrap": [
+    0.8701923076923077,
+    [
+     0.8240530303030303,
+     0.9150943396226415
+    ]
+   ],
+   "width_ratio_refit_over_indep_bootstrap": [
+    0.9621912376232231,
+    [
+     0.9605300938527873,
+     0.9638069227582735
+    ]
+   ]
+  }
+ }
+}

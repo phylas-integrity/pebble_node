@@ -1,0 +1,27 @@
+{
+ "type_bits": [
+  12,
+  4
+ ],
+ "first_failing_type_bits": [
+  10,
+  4
+ ],
+ "sign_bit": 11,
+ "integer_bits": [
+  8,
+  10
+ ],
+ "n_nonsign_integer_bits": 3,
+ "fraction_bits": [
+  0,
+  7
+ ],
+ "z_90_two_sided": 1.6448536269514722,
+ "model_layers": [
+  3,
+  64,
+  64,
+  2
+ ]
+}

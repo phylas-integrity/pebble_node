@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <material id="1" name="graphite">
+    <density value="1.75" units="g/cm3"/>
+    <nuclide name="C12" wo="0.9880068450856866"/>
+    <nuclide name="C13" wo="0.011993154914313475"/>
+  </material>
+  <material id="7" name="concrete">
+    <density value="2.3" units="g/cm3"/>
+    <nuclide name="H1" wo="0.009996888076484954"/>
+    <nuclide name="H2" wo="3.111923515045644e-06"/>
+    <nuclide name="O16" wo="0.5305885363346181"/>
+    <nuclide name="O17" wo="0.0002142281207104676"/>
+    <nuclide name="O18" wo="0.001197235544671438"/>
+    <nuclide name="Na23" wo="0.029"/>
+    <nuclide name="Mg24" wo="0.00155819283398886"/>
+    <nuclide name="Mg25" wo="0.00020600829761596463"/>
+    <nuclide name="Mg26" wo="0.0002357988683951754"/>
+    <nuclide name="Al27" wo="0.034"/>
+    <nuclide name="Si28" wo="0.3096137532431599"/>
+    <nuclide name="Si29" wo="0.016282998486690153"/>
+    <nuclide name="Si30" wo="0.01110324827014996"/>
+    <nuclide name="K39" wo="0.012081818126847573"/>
+    <nuclide name="K40" wo="1.5546773081324046e-06"/>
+    <nuclide name="K41" wo="0.0009166271958442917"/>
+    <nuclide name="Ca40" wo="0.042531188977142385"/>
+    <nuclide name="Ca42" wo="0.0002980381407470517"/>
+    <nuclide name="Ca43" wo="6.366957659320949e-05"/>
+    <nuclide name="Ca44" wo="0.001006638966121805"/>
+    <nuclide name="Ca46" wo="2.018025974341998e-06"/>
+    <nuclide name="Ca48" wo="9.844631342120591e-05"/>
+    <nuclide name="Fe54" wo="0.0007903781511789598"/>
+    <nuclide name="Fe56" wo="0.012866214029138744"/>
+    <nuclide name="Fe57" wo="0.0003024516059144491"/>
+    <nuclide name="Fe58" wo="4.0956213767848236e-05"/>
+  </material>
+  <material id="8" name="air">
+    <density value="0.001205" units="g/cm3"/>
+    <nuclide name="C12" wo="0.00012251284879062516"/>
+    <nuclide name="C13" wo="1.4871512093748708e-06"/>
+    <nuclide name="N14" wo="0.752305244741685"/>
+    <nuclide name="N15" wo="0.002962755258314888"/>
+    <nuclide name="O16" wo="0.23116605552664304"/>
+    <nuclide name="O17" wo="9.333460159096407e-05"/>
+    <nuclide name="O18" wo="0.0005216098717659597"/>
+    <nuclide name="Ar36" wo="3.8527345040032535e-05"/>
+    <nuclide name="Ar38" wo="7.667262798076369e-06"/>
+    <nuclide name="Ar40" wo="0.012780805392161892"/>
+  </material>
+</materials>

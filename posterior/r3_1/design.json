@@ -1,0 +1,4 @@
+{"task":"R3.1","reference_nll_mean_over_five":1.957099906054958,"reference_source":"results/T2.1.json nll_test_mean_over_five",
+"tolerance":0.05,"epochs":30,"seed":3303,"k_aug":6,"batch":128,"lr":0.002,"val_hash_percent":12,"alpha":0.1,"band":[0.87,0.93],
+"t2_1_input_count":6,"scalars_added_from_t2_1":4,"pass_scale":10,"conv_features":512,"fc_inputs_attempt3":514,"fc_inputs_hybrid":519,
+"t2_2_attempt3_params":36834,"n_test_sets":5,"t2_2_attempt":3,"assumption_items":[20,21]}
