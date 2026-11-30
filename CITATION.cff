@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "pebble_node: on-line burnup inference for pebble-bed reactor fuel"
+type: software
+authors:
+  - family-names: Ratnaswamy
+    given-names: Vish
+repository-code: "https://github.com/phylas-integrity/pebble_node"
+url: "https://phylas-integrity.github.io/pebble_node/"
+version: 0.1.0
+keywords:
+  - pebble-bed reactor
+  - burnup measurement
+  - gamma spectroscopy
+  - simulation-based inference
+  - uncertainty quantification
+  - FPGA

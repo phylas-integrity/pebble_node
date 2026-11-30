@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://phylas-integrity.github.io/pebble_node/
+    about: Setup, architecture, task results and API reference.

@@ -1,0 +1,17 @@
+name: Question about a result
+description: A number, figure or verdict that looks wrong or unclear
+labels: [question]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Task ID, file and line, or figure name.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true

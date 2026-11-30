@@ -1,0 +1,21 @@
+name: Bug report
+description: Something does not run or gives a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command you ran, what you expected, what you got (paste the traceback).
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`.
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, whether ENDF data, Docker/OpenMC and the sibling checkouts are present.

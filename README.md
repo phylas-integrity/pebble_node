@@ -356,7 +356,7 @@ change is ready when the suite gives the same pass and fail set as before, apart
 
 ## How to cite
 
-If you use this code, please cite it as:
+If you use this code, please cite it. GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff); the equivalent BibTeX is:
 
 ```bibtex
 @software{ratnaswamy_pebble_node_2026,
