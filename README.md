@@ -83,7 +83,7 @@ of such a measurement chain in simulation, and records where it holds and where 
 ## Results at a glance
 
 <p align="center">
-  <img src="docs/_static/img/task_status.svg" alt="Task status overview" width="800">
+  <img src="docs/_static/img/task_status.png" alt="Task status overview" width="800">
 </p>
 
 Each task has an acceptance test in `tests/`. The latest verified state of every task is in
@@ -118,6 +118,26 @@ cannot silently change. Analysis of each failure, and the decisions that would u
 started.
 
 <!-- RESULT FIGURES -->
+
+![T3.1 multi-pass update after the R3.3 refit](docs/_static/img/results_t3_1_coverage_per_pass.png)
+
+*T3.1 multi-pass update after the R3.3 refit: coverage per pass against the acceptance band. Pass 1 sits just above the band, so T3.1 fails.*
+
+![Amortised posteriors](docs/_static/img/results_t2_nll_by_sensitivity.png)
+
+*Amortised posteriors: test negative log-likelihood by detector sensitivity. The spectral CNNs, including the R3.1 hybrid, do not beat the T2.1 MLP at any sensitivity.*
+
+![TH.3 single-bit upsets in the fixed-point MLP](docs/_static/img/results_th3_bitflips.png)
+
+*TH.3 single-bit upsets in the fixed-point MLP: median coverage over fault sets falls below the 0.85 threshold at k = 8 flipped bits.*
+
+![T6.1 CUSUM detection rate against step size. No cadence or throughput reaches the required true-positive rate.](docs/_static/img/results_t6_cusum_tpr.png)
+
+*T6.1 CUSUM detection rate against step size. No cadence or throughput reaches the required true-positive rate.*
+
+![R3.2 reconciliation with Nabielek Table 1](docs/_static/img/results_r3_2_line_ratios.png)
+
+*R3.2 reconciliation with Nabielek Table 1: simulated over published counts per line.*
 
 ## Quick start
 
