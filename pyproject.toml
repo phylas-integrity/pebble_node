@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Toy-scale pebble-bed burnup measurement chain: inventory, detector response, amortised posteriors, monitoring"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 # Runtime dependencies are pinned in requirements.txt (PyTorch CPU wheels need an extra index).
 
 [tool.pytest.ini_options]

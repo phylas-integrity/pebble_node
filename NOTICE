@@ -1,0 +1,17 @@
+pebble_node
+Copyright 2026 Vish Ratnaswamy
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+--------------------
+The license above covers the original work in this repository only. The following remain the
+material of their respective authors and are included as short extracts or citations for
+reference and verification:
+
+- measurement/refs/NABIELEK_2018_extract.md: extract from Nabielek, Liu, Liu, "Burnup Measurement
+  Error Analysis of HTR Fuel Using Ab-initio Monte-Carlo Simulations", Proceedings of HTR 2018,
+  paper HTR 2018-0034. The paper itself is not redistributed (see measurement/refs/README.md).
+- hardware_env/station/refs/SOURCES.md: descriptions of and quotations from the published sources
+  [S1] to [S8] used for the station geometry.
+- Nuclear data (ENDF/B-VIII.0) is not redistributed; tools/fetch_endf.sh downloads it from NNDC.

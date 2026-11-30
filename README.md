@@ -6,7 +6,7 @@
 [![CI](https://github.com/phylas-integrity/pebble_node/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phylas-integrity/pebble_node/actions/workflows/ci.yml)
 [![Docs](https://github.com/phylas-integrity/pebble_node/actions/workflows/docs.yml/badge.svg?branch=main)](https://phylas-integrity.github.io/pebble_node/)
 [![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-orange)](#results-at-a-glance)
-[![License: not yet chosen](https://img.shields.io/badge/license-not%20yet%20chosen-lightgrey)](#license)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-261230?logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
 
 <p align="center">
@@ -369,4 +369,4 @@ If you use this code, please cite it. GitHub's "Cite this repository" button rea
 
 ## License
 
-No license has been chosen yet. All rights reserved.
+Licensed under the [Apache License, Version 2.0](LICENSE). Third-party extracts and cited sources remain their authors' material; see [NOTICE](NOTICE).
