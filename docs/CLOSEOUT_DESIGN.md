@@ -32,5 +32,5 @@ T5.2 held-out inputs. "Bits to 85% coverage" = smallest k whose median coverage 
 
 ## Common rules
 One evaluation per design on the test sets; selection on train/cal only. Every number in any .md traces to a JSON
-(tools/orphan_numbers.py). Workers do not commit or write STATUS.md or the sheet. A fable verifier checks each task before
+(tools/orphan_numbers.py). Only the integration step commits and writes STATUS.md or the sheet. An independent verifier checks each task before
 the conductor commits it.
