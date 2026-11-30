@@ -31,6 +31,7 @@ domain (seismic) reuses the same amortised-inference and monitoring machinery.
 - [Results at a glance](#results-at-a-glance)
 - [Quick start](#quick-start)
 - [Running the tests](#running-the-tests)
+- [Demos](#demos)
 - [Documentation](#documentation)
 - [Repository layout](#repository-layout)
 - [Reproducing results](#reproducing-results)
@@ -229,6 +230,24 @@ unresponsive Docker engine, not by the code under test. See [`docs/FREEZE.md`](d
 
 CI runs `ruff` (informational) and the self-contained traceability tests (`tests/test_orphans.py`), because the full
 suite needs ENDF data, Docker with OpenMC and the sibling checkouts.
+
+## Demos
+
+Runnable Jupyter notebooks in [`demos/`](demos/) use only files committed in this repository (no data download,
+no Docker). Each runs on a laptop CPU in under a minute and is saved with its outputs, so they also read as static
+pages on GitHub.
+
+| Notebook | What it shows |
+|---|---|
+| [`01_quickstart_posterior`](demos/01_quickstart_posterior.ipynb) | Burnup inference with 90% intervals from the T2.1 amortised posterior, and its coverage |
+| [`02_multipass_update`](demos/02_multipass_update.ipynb) | Combining a pebble's measurements across passes (T3.1 filter and R3.3 refit) |
+| [`03_drift_monitoring`](demos/03_drift_monitoring.ipynb) | CUSUM statistic and alarms through a detector-sensitivity step (T6.1) |
+| [`04_quantisation`](demos/04_quantisation.ipynb) | Float against fixed-point coverage across hls4ml bit widths, and bit-flip sensitivity |
+
+```bash
+pip install -r requirements.txt jupyter --extra-index-url https://download.pytorch.org/whl/cpu
+jupyter lab demos/
+```
 
 ## Documentation
 

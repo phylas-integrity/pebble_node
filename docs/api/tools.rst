@@ -9,7 +9,6 @@ Record keeping, number traceability, file times and figures. ``tools/orphan_numb
    tools.status
    tools.closeout_status
    tools.mtimes
-   tools.make_figures
 
 tools.orphans
 -------------
@@ -30,9 +29,3 @@ tools.mtimes
 ------------
 
 .. automodule:: tools.mtimes
-
-tools.make_figures
-------------------
-
-.. automodule:: tools.make_figures
-
