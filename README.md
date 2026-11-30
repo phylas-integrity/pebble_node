@@ -3,8 +3,8 @@
 **On-line burnup inference for pebble-bed reactor fuel: from fission-product inventory to calibrated posteriors on fixed-point hardware, at toy scale.**
 
 [![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
-[![CI](https://img.shields.io/github/actions/workflow/status/phylas-integrity/pebble_node/ci.yml?branch=main&label=ci)](https://github.com/phylas-integrity/pebble_node/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/github/actions/workflow/status/phylas-integrity/pebble_node/docs.yml?branch=main&label=docs)](https://github.com/phylas-integrity/pebble_node/actions/workflows/docs.yml)
+[![CI](https://github.com/phylas-integrity/pebble_node/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phylas-integrity/pebble_node/actions/workflows/ci.yml)
+[![Docs](https://github.com/phylas-integrity/pebble_node/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/phylas-integrity/pebble_node/actions/workflows/docs.yml)
 [![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-orange)](#results-at-a-glance)
 [![License: not yet chosen](https://img.shields.io/badge/license-not%20yet%20chosen-lightgrey)](#license)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-261230?logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
