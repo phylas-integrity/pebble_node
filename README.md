@@ -4,7 +4,7 @@
 
 [![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![CI](https://github.com/phylas-integrity/pebble_node/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phylas-integrity/pebble_node/actions/workflows/ci.yml)
-[![Docs](https://github.com/phylas-integrity/pebble_node/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/phylas-integrity/pebble_node/actions/workflows/docs.yml)
+[![Docs](https://github.com/phylas-integrity/pebble_node/actions/workflows/docs.yml/badge.svg?branch=main)](https://phylas-integrity.github.io/pebble_node/)
 [![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-orange)](#results-at-a-glance)
 [![License: not yet chosen](https://img.shields.io/badge/license-not%20yet%20chosen-lightgrey)](#license)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-261230?logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
@@ -20,6 +20,8 @@ domain (seismic) reuses the same amortised-inference and monitoring machinery.
 
 > [!NOTE]
 > Everything here runs at toy scale on a laptop. Results are research evidence, not plant-qualified numbers.
+
+**Documentation: [phylas-integrity.github.io/pebble_node](https://phylas-integrity.github.io/pebble_node/)**
 
 ## Contents
 
