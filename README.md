@@ -121,6 +121,25 @@ started.
 
 <!-- RESULT FIGURES -->
 
+### The chain in pictures
+
+![Simulated gamma spectrum of one pebble seen by NaI(Tl) and HPGe](docs/_static/img/fig_spectrum.png)
+
+*Simulated gamma spectrum of one pebble seen by NaI(Tl) and HPGe, with the caesium lines used by the peak estimator highlighted.*
+
+![Detector response](docs/_static/img/fig_detector_response.png)
+
+*Detector response: total and full-energy-peak efficiency, energy resolution, and the response to a single 661.7 keV line.*
+
+![Amortised posterior for one test pebble against its true burnup](docs/_static/img/fig_posterior_example.png)
+
+*Amortised posterior for one test pebble against its true burnup, and posterior mean against truth for all test rows.*
+
+![Seismic second domain](docs/_static/img/fig_seismic.png)
+
+*Seismic second domain: predicted damage fraction with 90% intervals, and coverage against fixed-point bit width.*
+
+
 ![T3.1 multi-pass update after the R3.3 refit](docs/_static/img/results_t3_1_coverage_per_pass.png)
 
 *T3.1 multi-pass update after the R3.3 refit: coverage per pass against the acceptance band. Pass 1 sits just above the band, so T3.1 fails.*

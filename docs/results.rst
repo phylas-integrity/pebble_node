@@ -65,3 +65,30 @@ Study evidence
 The evidence packages for studies A to D are in ``studies/A`` to ``studies/D``. Each ``claims.md`` lists the claims,
 the JSON fields that support them, the test that checks them and a status (supported, partial, contradicted or not
 yet tested); ``gaps.md`` lists what is missing.
+
+The chain in pictures
+---------------------
+
+.. figure:: _static/img/fig_spectrum.png
+   :width: 100%
+   :alt: Simulated gamma spectrum of one pebble seen by NaI(Tl) and HPGe
+
+   Simulated gamma spectrum of one pebble seen by NaI(Tl) and HPGe, with the caesium lines used by the peak estimator highlighted.
+
+.. figure:: _static/img/fig_detector_response.png
+   :width: 100%
+   :alt: Detector response: total and full-energy-peak efficiency
+
+   Detector response: total and full-energy-peak efficiency, energy resolution, and the response to a single 661.7 keV line.
+
+.. figure:: _static/img/fig_posterior_example.png
+   :width: 100%
+   :alt: Amortised posterior for one test pebble against its true burnup
+
+   Amortised posterior for one test pebble against its true burnup, and posterior mean against truth for all test rows.
+
+.. figure:: _static/img/fig_seismic.png
+   :width: 100%
+   :alt: Seismic second domain: predicted damage fraction with 90% intervals
+
+   Seismic second domain: predicted damage fraction with 90% intervals, and coverage against fixed-point bit width.
