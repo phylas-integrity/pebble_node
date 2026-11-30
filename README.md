@@ -13,6 +13,10 @@
   <img src="docs/_static/img/pipeline.svg" alt="pebble_node pipeline: depletion inventory, detector response, spectrum generation, amortised posterior, calibration, fixed-point deployment, drift monitoring" width="900">
 </p>
 
+<p align="center">
+  <img src="docs/_static/img/anim_pebble_measurement.gif" alt="A pebble advances to the measurement position and its HPGe spectrum builds up over the count time" width="800">
+</p>
+
 pebble_node is a toy-scale, end-to-end simulation chain for measuring the burnup of fuel pebbles in a pebble-bed
 reactor. A pebble leaving the core passes a gamma station. The chain predicts its fission-product inventory, simulates
 the detector spectrum, and infers burnup with calibrated uncertainty fast enough to run on FPGA-class hardware. A second
@@ -31,6 +35,7 @@ domain (seismic) reuses the same amortised-inference and monitoring machinery.
 - [Results at a glance](#results-at-a-glance)
 - [Quick start](#quick-start)
 - [Running the tests](#running-the-tests)
+- [3D views](#3d-views)
 - [Demos](#demos)
 - [Documentation](#documentation)
 - [Repository layout](#repository-layout)
@@ -230,6 +235,38 @@ unresponsive Docker engine, not by the code under test. See [`docs/FREEZE.md`](d
 
 CI runs `ruff` (informational) and the self-contained traceability tests (`tests/test_orphans.py`), because the full
 suite needs ENDF data, Docker with OpenMC and the sibling checkouts.
+
+## 3D views
+
+Every dimension is read from `hardware_env/station/params.yaml` or `dem/bed.py` and tagged with its published source or as assumed. Regenerate with `python tools/render_3d.py` (dependencies in `tools/requirements-viz.txt`).
+
+![Measurement station](docs/_static/img/3d_station_cutaway.png)
+
+*Measurement station, half-section: pebble queue, turntable stop, tungsten collimator through the shared wall, lead chamber and HPGe detector.*
+
+![Rotating three-quarter cutaway of the station.](docs/_static/img/anim_station_orbit.gif)
+
+*Rotating three-quarter cutaway of the station.*
+
+![HPGe crystal](docs/_static/img/3d_detector_closeup.png)
+
+*HPGe crystal, end-cap, lead chamber and collimator exit.*
+
+![The measured pebble at the turntable stop](docs/_static/img/3d_pebble_stop.png)
+
+*The measured pebble at the turntable stop, with the steel in the beam path and the collimator bore.*
+
+![Two-zone fuel pebble as the station and dose models build it (TRISO particles are not modelled).](docs/_static/img/3d_pebble.png)
+
+*Two-zone fuel pebble as the station and dose models build it (TRISO particles are not modelled).*
+
+![Equipment and measurement rooms with the station](docs/_static/img/3d_building.png)
+
+*Equipment and measurement rooms with the station, cabinets and dose tally points (room dimensions assumed).*
+
+![DEM vessel geometry with a schematic pebble packing (not DEM output).](docs/_static/img/3d_pebble_bed.png)
+
+*DEM vessel geometry with a schematic pebble packing (not DEM output).*
 
 ## Demos
 

@@ -1,0 +1,11 @@
+# Dependencies of tools/render_3d.py only (3D renders and GIFs in docs/_static/img/).
+# Install into a separate environment; they are not needed by the measurement chain or its tests.
+# Versions below are the ones the committed images were rendered with.
+pyvista==0.49.3
+vtk==9.7.2
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+PyYAML==6.0.4
+h5py==3.16.0
+pillow==13.0.0

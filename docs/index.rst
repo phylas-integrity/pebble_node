@@ -56,6 +56,7 @@ What is in this documentation
    architecture
    tasks
    results
+   gallery
    conventions
 
 .. toctree::
