@@ -6,7 +6,7 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = os.path.join(ROOT, "seismic", "td1")
 J = os.path.join(H, "results_TD_1.json")
-ST = r"..\seismic_toy"
+ST = os.environ.get("SEISMIC_TOY_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "seismic_toy"))
 
 
 @pytest.fixture(scope="module")

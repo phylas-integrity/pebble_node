@@ -4,7 +4,7 @@ import numpy as np, torch, h5py
 from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ST = r"..\seismic_toy"
+ST = os.environ.get("SEISMIC_TOY_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "seismic_toy"))
 sys.path[:0] = [os.path.join(ST, "sim"), os.path.join(ST, "feat")]
 import params as P
 import building

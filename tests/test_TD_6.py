@@ -65,7 +65,7 @@ def test_curve_recomputed_from_saved_predictions(r, d):
 
 
 def test_float32_reproduced_and_reference(r, d):
-    pub = json.load(open(r"..\seismic_toy\ml\results_seismic.json"))
+    pub = json.load(open(os.path.join(os.environ.get("SEISMIC_TOY_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "seismic_toy")), "ml", "results_seismic.json")))
     assert r["float32"]["test_in"]["coverage90"] == pytest.approx(pub["test_in"]["coverage90"], abs=1e-9)
     assert r["float32"]["test_ood"]["coverage90"] == pytest.approx(pub["test_ood"]["coverage90"], abs=1e-9)
     assert abs(r["ref_hls_ap_fixed_32_12"]["test_in"]["coverage90"] - r["float32"]["test_in"]["coverage90"]) < 0.002

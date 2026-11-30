@@ -1,6 +1,6 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.13.1, pytest-9.0.2, pluggy-1.7.0
-rootdir: ..\_pn_freeze_clone
+rootdir: <clean clone>
 collected 141 items
 
 tests\test_R3_1.py .....                                                 [  3%]

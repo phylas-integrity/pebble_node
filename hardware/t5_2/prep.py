@@ -2,7 +2,7 @@
 import json, os, sys
 import numpy as np, torch, h5py
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = r"..\pebble_twin\yade_demo"
+SRC = os.path.join(os.environ.get("PEBBLE_TWIN_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "pebble_twin")), "yade_demo")
 RUNS = os.path.join(SRC, "runs_scaled")
 torch.set_num_threads(2)
 sys.path.insert(0, SRC)

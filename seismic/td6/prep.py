@@ -1,7 +1,7 @@
 """TD.6 step 1: freeze the seismic model weights and the two evaluation sets into npz (reads seismic_toy read only)."""
 import os, sys
 import numpy as np, torch
-ST = r"..\seismic_toy"
+ST = os.environ.get("SEISMIC_TOY_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "seismic_toy"))
 sys.path[:0] = [os.path.join(ST, "sim")]
 def _load_seismic_amortized(st):
     import importlib.util

@@ -143,7 +143,7 @@ for k in SETS:
     out["t51_rule"][k] = d
 # acceptance
 f32_in = out["float32"]["test_in"]["coverage90"]
-res0 = json.load(open(r"..\seismic_toy\ml\results_seismic.json"))
+res0 = json.load(open(os.path.join(os.environ.get("SEISMIC_TOY_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "seismic_toy")), "ml", "results_seismic.json")))
 a1 = abs(f32_in - res0["test_in"]["coverage90"]) < 1e-9 and abs(out["float32"]["test_ood"]["coverage90"] - res0["test_ood"]["coverage90"]) < 1e-9
 a1b = abs(out["ref_hls_ap_fixed_32_12"]["test_in"]["coverage90"] - f32_in) < 0.002
 a2 = all(np.isfinite(v[k][f]) for v in out["types"].values() for k in SETS for f in ("rms_mu_pert", "rms_sigma_pert", "max_abs_mu_pert_over_sigma", "median_abs_mu_pert_over_sigma") if v["family"] != "x") and \
