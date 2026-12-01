@@ -32,3 +32,6 @@ docs/_build/
 
 # Third-party papers (obtain from the publisher; see measurement/refs/README.md)
 measurement/refs/*.pdf
+
+# Demo notebooks copied into the docs at build time by docs/conf.py
+docs/demos/
