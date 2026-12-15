@@ -94,7 +94,7 @@ of such a measurement chain in simulation, and records where it holds and where 
   <img src="docs/_static/img/task_status.png" alt="Task status overview" width="800">
 </p>
 
-Each task has an acceptance test in `tests/`. The latest verified state of every task is in
+Status as of 2026-12-01 (release v0.1.0, last regenerated from `CLOSEOUT_STATUS.md`). Each task has an acceptance test in `tests/`. The latest verified state of every task is in
 [`CLOSEOUT_STATUS.md`](CLOSEOUT_STATUS.md) (generated), and the full append-only history is in
 [`STATUS.md`](STATUS.md). Every figure below is copied from `CLOSEOUT_STATUS.md`.
 
@@ -353,6 +353,7 @@ Resume commands for open work (R3.2 follow-up, TH.1a, T1.3b, T3.1, ST.2 FOM) are
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the development setup, the rules for results and the commit style. A
 change is ready when the suite gives the same pass and fail set as before, apart from tests the change is meant to fix.
+Release history is in [`CHANGELOG.md`](CHANGELOG.md); security reports go through [`SECURITY.md`](SECURITY.md).
 
 ## How to cite
 
