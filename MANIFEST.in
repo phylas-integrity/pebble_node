@@ -1,0 +1,4 @@
+include LICENSE NOTICE CITATION.cff CHANGELOG.md SECURITY.md CONTRIBUTING.md requirements.txt
+recursive-include tests *.py
+recursive-include tools *.py *.sh
+recursive-include docs *.rst *.md *.py *.txt
